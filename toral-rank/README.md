@@ -10,13 +10,22 @@ Let $L$ be a finite-dimensional nilpotent Lie algebra over a field of characteri
 
 $$\dim H^*(L) \ge 2^{\dim Z}.$$
 
-The note claims a proof when $\dim L/Z \le 10$ or $\dim L \le 18$. **It does not prove the full conjecture**, which remains open.
+The note claims a proof when $\dim L/Z \le 10$ or $\dim L \le 18$. **It does not prove the full conjecture**, which remains open. For nilpotency class at most 3, these cases were already covered by an earlier preprint of Peng and Wu (see below), so what may be new is class 4 and higher.
 
 It also claims that, for every nilpotent $L$, the inequality holds up to a constant factor depending only on $\dim L/Z$.
 
 ## What was known before
 
-Cairns and Jessup (*Comm. Algebra* 25, 1997) proved the conjecture when $\dim Z \le 5$, when $\dim L/Z \le 7$, when $\dim L/Z = 8$ and $\dim Z \le 7$, and when $\dim L \le 14$. This note builds on their method. No later improvement of those bounds was found, but the search was not exhaustive.
+Cairns and Jessup (*Comm. Algebra* 25, 1997) proved the conjecture when $\dim Z \le 5$, when $\dim L/Z \le 7$, when $\dim L/Z = 8$ and $\dim Z \le 7$, and when $\dim L \le 14$. This note builds on their method.
+
+Two preprints by Qian Peng and Peiwei Wu, both dated December 13, 2026, overlap with this note:
+
+- [*Halperin's Toral Rank Conjecture in Rank Four*](https://doi.org/10.5281/zenodo.25142216), Theorem 1.4, proves the inequality for nilpotency class at most 3 when $\dim Q/[Q,Q] \le 16$ (with $Q = L/Z$) or $\dim Z \le 120$. This contains the class 3 part of the claim above.
+- [*The Toral Rank Conjecture for c-Symplectic Spaces through Dimension 16 and Rank 6*](https://doi.org/10.5281/zenodo.25132266) covers symplectic nilpotent Lie algebras over $\mathbb{Q}$ when $\dim L \le 16$ or $\dim Z \le 6$.
+
+No earlier proof was found for the remaining cases in class 4 and higher, but the search was not exhaustive.
+
+**Correction, December 23, 2026.** The first version of this page said that no later improvement of the Cairns and Jessup bounds had been found. That was wrong: it missed the two preprints above.
 
 ## The idea
 

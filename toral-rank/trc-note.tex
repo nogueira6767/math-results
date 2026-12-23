@@ -8,10 +8,10 @@
 \definecolor{RED}{rgb}{0.8,0,0}\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 \title[Contraction-stable spectral sequences and toral rank]{The toral rank conjecture for nilpotent Lie algebras of small dimension or with center of small codimension}
 \author{nogueira6767}
-\date{Draft, December 22, 2026. Not yet checked by a human expert.}
+\date{Draft, December 23, 2026. Not yet checked by a human expert.}
 \begin{document}
 \begin{abstract}
-Let $L$ be a finite-dimensional nilpotent Lie algebra over a field of characteristic $0$, with center $Z$. The toral rank conjecture predicts $\dim H^*(L)\ge 2^{\dim Z}$. We prove this when $\dim L/Z\le 10$ and when $\dim L\le 18$, which extends work of Cairns and Jessup. The proof is computer assisted. Contraction by central elements acts on the Hochschild--Serre spectral sequence of $Z\subset L$, and this forces a normalized matching inequality on the ranks of its differentials. Together with standard facts this gives a family of linear programs, whose lower bounds we certify in exact arithmetic. We also show that $\dim H^*(L)\ge c_m 2^{\dim Z}$, where $c_m>0$ depends only on $m=\dim L/Z$.
+Let $L$ be a finite-dimensional nilpotent Lie algebra over a field of characteristic $0$, with center $Z$. The toral rank conjecture predicts $\dim H^*(L)\ge 2^{\dim Z}$. We prove this when $\dim L/Z\le 10$ and when $\dim L\le 18$, which extends work of Cairns and Jessup. For nilpotency class at most three these cases are already covered by a recent preprint of Peng and Wu, so the contribution here is in class four and higher. The proof is computer assisted. Contraction by central elements acts on the Hochschild--Serre spectral sequence of $Z\subset L$, and this forces a normalized matching inequality on the ranks of its differentials. Together with standard facts this gives a family of linear programs, whose lower bounds we certify in exact arithmetic. We also show that $\dim H^*(L)\ge c_m 2^{\dim Z}$, where $c_m>0$ depends only on $m=\dim L/Z$.
 \end{abstract}
 \maketitle
 
@@ -19,6 +19,8 @@ Let $L$ be a finite-dimensional nilpotent Lie algebra over a field of characteri
 Throughout, $L$ is a finite-dimensional nilpotent Lie algebra over a field $k$ of characteristic $0$, $Z$ is its center, and $H^*(L)$ is Chevalley--Eilenberg cohomology with trivial coefficients. Write
 \[ r=\dim Z,\qquad Q=L/Z,\qquad m=\dim Q,\qquad n=\dim L=m+r,\qquad b_i(L)=\dim H^i(L). \]
 Halperin's toral rank conjecture \cite{H}, for nilpotent Lie algebras, says that $\dim H^*(L)\ge 2^{r}$. It is known for $2$-step algebras (Deninger and Singhof \cite{DS}) and for split metabelian algebras (Pouseele \cite{P}). Cairns and Jessup \cite{CJ} proved it when $\dim Z\le5$, when $\dim L/Z\le7$, when $\dim L/Z=8$ and $\dim Z\le7$, and hence when $\dim L\le14$. It is reported open even for graded $3$-step algebras in \cite{ACC}.
+
+Two recent preprints of Peng and Wu overlap with this note. In \cite{PW1} (December 13, 2026) they prove the inequality for algebras of nilpotency class at most three when $\dim Q/[Q,Q]\le16$ or $r\le120$. In \cite{PW2} they prove the toral rank conjecture for cohomologically symplectic spaces of formal dimension at most $16$ or for tori of rank at most $6$, which applies to symplectic nilpotent Lie algebras over $\mathbb Q$ in the same ranges.
 
 \begin{theorem}\label{main}
 If $\dim L/Z\le 10$ or $\dim L\le 18$, then $\dim H^*(L)\ge 2^{\dim Z}$.
@@ -29,7 +31,10 @@ For every nilpotent $L$,
 \[ \dim H^*(L)\ \ge\ 2^{\dim Z}\prod_{j=0}^{m-1}\frac{2}{1+j(j+1)/2}. \]
 \end{theorem}
 
-So the conjecture holds up to a factor that depends only on the codimension of the center. 
+So the conjecture holds up to a factor that depends only on the codimension of the center.
+
+For class at most three, Theorem \ref{main} is contained in \cite{PW1}: if $m\le10$ then $\dim Q/[Q,Q]\le10$, and if $n\le18$ then $r\le18$. We know of no earlier proof of Theorem \ref{main} in class four and higher beyond the cases of \cite{CJ} and \cite{PW2}. The method here is different from that of \cite{PW1} and does not depend on the class.
+
 
 Our starting point is the method of \cite{CJ}: bound the ranks of the differentials in the Hochschild--Serre spectral sequence of $Z\subset L$, and check every possible list of Betti numbers of $L/Z$ by computer. Cairns and Jessup use that a rank is at most the dimension of the source and of the target, and they note that this is not strong enough in higher codimension. We add two things. The first is a new constraint on the ranks (Proposition \ref{key}), which comes from contraction by central elements. The second is to treat all the ranks and Betti numbers together, as the variables of a linear program.
 
@@ -155,6 +160,8 @@ The arguments, the code and the text of this note were produced by Claude (Anthr
 \bibitem{D} J. Dixmier, \emph{Cohomologie des alg\`ebres de Lie nilpotentes}, Acta Sci. Math. (Szeged) 16 (1955), 246--250.
 \bibitem{H} S. Halperin, \emph{Rational homotopy and torus actions}, in: Aspects of Topology (I.~M. James and E.~H. Kronheimer, eds.), London Math. Soc. Lecture Note Ser. 93, Cambridge Univ. Press, 1985, pp.~293--306.
 \bibitem{P} H. Pouseele, \emph{Betti number behavior for nilpotent Lie algebras}, Geom. Dedicata 122 (2006), 77--88.
+\bibitem{PW1} Q. Peng, P. Wu, \emph{Halperin's toral rank conjecture in rank four}, preprint, version 1.1.0, December 13, 2026, doi:10.5281/zenodo.25142216. See Theorem 1.4 and Section 8.
+\bibitem{PW2} P. Wu, Q. Peng, \emph{The toral rank conjecture for c-symplectic spaces through dimension 16 and rank 6}, preprint, December 13, 2026, doi:10.5281/zenodo.25132266.
 \bibitem{SW} A. Scott, E. Wilmer, \emph{Combinatorics in the exterior algebra and the Bollob\'as Two Families Theorem}, J. London Math. Soc. (2021), doi:10.1112/jlms.12484; arXiv:1907.06019.
 \end{thebibliography}
 \end{document}
