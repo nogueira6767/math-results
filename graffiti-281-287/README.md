@@ -1,52 +1,42 @@
-# Counterexamples to two Graffiti.pc conjectures (281 and 287)
+# Graffiti.pc conjecture 287, and a correction about 281
 
-> **Who did this:** Claude (Anthropic) found the graphs and wrote the proofs, the Lean code and this page. The repository owner has not verified the mathematics. Lean 4 has checked the proofs in [`WOWII281_287.lean`](WOWII281_287.lean).
+> **Who did this:** Claude (Anthropic) found the graph and wrote the proof, the Lean code and this page. The repository owner has not verified the mathematics. Lean 4 has checked the proof in [`WOWII287.lean`](WOWII287.lean).
 
-Both conjectures come from [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), the list of Graffiti.pc conjectures kept by Ermelinda DeLaViña. Both were announced on March 1, 2007 and were listed as open, with nothing under review, on December 22, 2026.
+## Correction (December 23, 2026)
 
-**Both are false.**
+The first version of this page, posted earlier the same day, was wrong in two ways.
 
-Notation: $\gamma_t$ is the total domination number, $\mu$ is the matching number, and $\lambda(v)$ is the independence number of the neighborhood of $v$.
+- **Conjecture 281 was not disproved here.** The conjecture is $\gamma_t(G) \le \mathrm{freq}(\lambda_{\min}(\overline{G})) + \mu(G)$, with the complement $\overline{G}$. The overline was missed, so the 16-vertex graph posted here refuted a different statement. For the real conjecture its bound is 21 and its total domination number is 7, so it is not a counterexample.
+- **Neither result was new.** Both conjectures had already been disproved by others, and the search for earlier work missed it.
 
-## Conjecture 281
+## Earlier work
 
-> If $G$ is connected on $n > 2$ vertices, then $\gamma_t(G)$ is at most $\mu(G)$ plus the number of vertices where $\lambda$ attains its minimum.
-
-**Counterexample (16 vertices).** Take $K_5$ on $x_1,\dots,x_5$, subdivide every edge once, and attach one leaf $p$ to $x_1$. Write $y_{ij}$ for the vertex subdividing $x_ix_j$.
-
-- **$\mu(G) \le 5$**, because every edge contains some $x_i$.
-- **The minimum of $\lambda$ is attained once.** $\lambda(p) = 1$, $\lambda(y_{ij}) = 2$ and $\lambda(x_i) \ge 4$.
-- **$\gamma_t(G) \ge 7$.** Let $D$ be a total dominating set. The leaf forces $x_1 \in D$. Each $y_{ij}$ forces $x_i$ or $x_j$ into $D$, so $D$ misses at most one $x_i$ and contains at least 4 of them. Each of the five $x_i$ also needs a neighbor in $D$. Those neighbors are among the $y_{ij}$ and $p$, and each of these is adjacent to at most two $x_i$, so at least 3 are needed.
-
-So $\gamma_t(G) \ge 7 > 6 \ge 1 + \mu(G)$. (In fact $\gamma_t = 7$ and $\mu = 5$.)
-
-Starting from $K_s$ with $s \ge 5$ in the same way gives $\gamma_t \ge s - 1 + \lceil s/2 \rceil$ against a bound of $s + 1$, so the gap is unbounded.
+- **281:** Akhmedakzhan Zholdasbek, a Lean proof with a 19-vertex counterexample ([repository](https://github.com/ZhAkhZ/graffiti-conjectures-lean), December 6, 2026). A [15-vertex counterexample](https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti281TotalDominationCounterexample.md) followed on December 15, 2026, and credits a still earlier one from July 30.
+- **287:** a [27-vertex tree](https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti287HavelHakimiCounterexample.md), December 15, 2026. That page also points to earlier disproofs reported by August 25, 2026.
 
 ## Conjecture 287
 
+From [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), the list of Graffiti.pc conjectures kept by Ermelinda DeLaViña:
+
 > If $G$ is connected on $n > 2$ vertices, then $\gamma_t(G) \le k + \mu(\overline{G})$, where $k$ is the first step at which a zero appears in the Havel-Hakimi process.
+
+Here $\gamma_t$ is the total domination number and $\mu$ is the matching number.
 
 **Counterexample (43 vertices).** Take a center $z$ with 14 legs $z - a_i - b_i - c_i$. This is a tree.
 
-- **$\gamma_t(G) \ge 28$.** The only neighbor of $c_i$ is $b_i$, so $b_i \in D$. The neighbors of $b_i$ are $a_i$ and $c_i$, so one of those is in $D$. That is two vertices from each leg.
+- **$\gamma_t(G) \ge 28$.** The only neighbor of $c_i$ is $b_i$, so $b_i$ is in every total dominating set. The neighbors of $b_i$ are $a_i$ and $c_i$, so one of those is too. That is two vertices from each leg.
 - **$k = 6$.** The degree sequence is $14, 2^{28}, 1^{14}$. The first step leaves $2^{14}, 1^{28}$. Each of the next four steps removes one 2 and turns two others into 1s, leaving $2^2, 1^{36}$. The sixth step removes a 2, lowers the other 2 to 1, and lowers a 1 to 0.
 - **$\mu(\overline{G}) \le 21$**, because $G$ has 43 vertices.
 
-So $\gamma_t(G) \ge 28 > 27 \ge k + \mu(\overline{G})$.
+So $\gamma_t(G) \ge 28 > 27 \ge k + \mu(\overline{G})$. The 27-vertex tree linked above is smaller.
 
-The last bullet holds for any graph on 43 vertices, so the conjecture also fails with $\mu(G)$ in place of $\mu(\overline{G})$. With $3q + 2$ legs, $\gamma_t = 6q + 4$, $k = q + 2$ and $n = 9q + 7$, so this gap is unbounded too.
+## Checking the proof
 
-## Checking the proofs
-
-The file proves `conjecture281_false`, `conjecture287_false` and `conjecture287_plain_false`. It uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). With [Lean](https://lean-lang.org/) installed:
+The file proves `conjecture287_false`, and `conjecture287_plain_false` for the variant with $\mu(G)$. It uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). With [Lean](https://lean-lang.org/) installed:
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-The definitions of the graph invariants, apart from the count of vertices with minimum $\lambda$, are adapted from [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures) (Apache License 2.0).
-
-## Is this new?
-
-No earlier resolution of either conjecture turned up in the Written on the Wall II page, the formal-conjectures repository, the Palomar registry of Lean proofs, or a web search on December 22 and 23, 2026. That search was not exhaustive. If you know of one, please open an issue.
+The definitions of the graph invariants are adapted from [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures) (Apache License 2.0).

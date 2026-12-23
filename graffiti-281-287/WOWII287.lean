@@ -1,22 +1,19 @@
 import Mathlib
 
 /-!
-# Counterexamples to Written on the Wall II, Conjectures 281 and 287
+# A counterexample to Written on the Wall II, Conjecture 287
 
-Conjectures of Graffiti.pc, list kept by E. DeLaViña:
+Conjecture of Graffiti.pc, list kept by E. DeLaViña:
 https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
 
-* **281**: for connected `G` on `n > 2` vertices,
-  `γ_t(G) ≤ (number of vertices of minimum local independence) + μ(G)`.
-* **287**: for connected `G` on `n > 2` vertices, `γ_t(G) ≤ k + μ(Gᶜ)`, where `k` is the first
-  Havel-Hakimi step at which a zero appears.
+**287**: for connected `G` on `n > 2` vertices, `γ_t(G) ≤ k + μ(Gᶜ)`, where `k` is the first
+Havel-Hakimi step at which a zero appears.
 
-Both are false.
+This is false: take a centre with 14 legs of length 3 (43 vertices). Then `γ_t = 28`, `k = 6`, and
+any graph on 43 vertices has matching number at most 21. Others disproved it earlier; see the README.
 
-* 281: subdivide every edge of `K₅` once and hang one leaf on one of the five original vertices
-  (16 vertices). Then `γ_t = 7`, one vertex attains the minimum local independence, `μ = 5`.
-* 287: a centre with 14 legs of length 3 (43 vertices). Then `γ_t = 28`, `k = 6`, and any graph on
-  43 vertices has matching number at most 21. So `μ(G)` in place of `μ(Gᶜ)` fails too.
+An earlier version of this file also claimed to refute Conjecture 281. That was a mistake: it used
+the local independence of `G`, but the conjecture uses that of the complement.
 
 The definitions in the first section are copied from google-deepmind/formal-conjectures
 (Apache License 2.0).
@@ -45,15 +42,6 @@ open scoped Classical in
 /-- The size of a maximum matching. -/
 noncomputable def matchingNumber (G : SimpleGraph α) : ℝ :=
   sSup (Set.image (fun M : Subgraph G => (M.edgeSet.toFinset.card : ℝ)) {M | M.IsMatching})
-
-/-- Local independence `λ(v)`: the independence number of the neighbourhood of `v`. -/
-noncomputable def indepNeighborsCard (G : SimpleGraph α) (v : α) : ℕ :=
-  (G.induce (G.neighborSet v)).indepNum
-
-open scoped Classical in
-/-- The number of vertices at which `λ` attains its minimum. -/
-noncomputable def freqMinLocalIndep (G : SimpleGraph α) : ℕ :=
-  (univ.filter fun v => ∀ u, indepNeighborsCard G v ≤ indepNeighborsCard G u).card
 
 /-- One Havel-Hakimi step on a descending list. -/
 def havelHakimiStep (s : List ℕ) : List ℕ :=
@@ -95,27 +83,6 @@ lemma matching_edge_unique {G : SimpleGraph α} {M : Subgraph G} (hM : M.IsMatch
   rw [Subgraph.mem_edgeSet] at he hf
   rw [(hM (M.edge_vert he)).unique he hf]
 
-/-- If every edge meets `C`, the matching number is at most `|C|`. -/
-lemma matchingNumber_le_cover {G : SimpleGraph α} (C : Finset α)
-    (hC : ∀ u v, G.Adj u v → u ∈ C ∨ v ∈ C) : matchingNumber G ≤ C.card := by
-  classical
-  apply csSup_le
-  · exact ⟨_, ⊥, by intro v hv; simp at hv, rfl⟩
-  · rintro x ⟨M, hM, rfl⟩
-    have key : ∀ e ∈ M.edgeSet.toFinset, ∃ v ∈ C, v ∈ e := by
-      intro e he
-      rw [Set.mem_toFinset] at he
-      induction e with
-      | _ a b =>
-        rcases hC a b (M.adj_sub (Subgraph.mem_edgeSet.1 he)) with h | h
-        · exact ⟨a, h, by simp⟩
-        · exact ⟨b, h, by simp⟩
-    have : M.edgeSet.toFinset.card ≤ C.card := by
-      refine Finset.card_le_card_of_forall_subsingleton (fun e v => v ∈ e) key ?_
-      rintro v _ e ⟨he, hve⟩ f ⟨hf, hvf⟩
-      exact matching_edge_unique hM (Set.mem_toFinset.1 he) (Set.mem_toFinset.1 hf) hve hvf
-    exact Nat.cast_le.2 this
-
 /-- A matching has at most `n / 2` edges. -/
 lemma matchingNumber_le_half {G : SimpleGraph α} {m : ℕ} (h : Fintype.card α ≤ 2 * m + 1) :
     matchingNumber G ≤ m := by
@@ -140,43 +107,6 @@ lemma matchingNumber_le_half {G : SimpleGraph α} {m : ℕ} (h : Fintype.card α
     have : M.edgeSet.toFinset.card ≤ m := by omega
     exact Nat.cast_le.2 this
 
-lemma indepNeighborsCard_le_one {G : SimpleGraph α} {v c : α} (h : ∀ w, G.Adj v w → w = c) :
-    indepNeighborsCard G v ≤ 1 := by
-  obtain ⟨s, hs⟩ := (G.induce (G.neighborSet v)).exists_isNIndepSet_indepNum
-  rw [indepNeighborsCard, ← hs.card_eq, Finset.card_le_one]
-  rintro ⟨a, ha⟩ _ ⟨b, hb⟩ _
-  rw [Subtype.mk.injEq, h a ha, h b hb]
-
-lemma two_le_indepNeighborsCard {G : SimpleGraph α} {v a b : α} (ha : G.Adj v a)
-    (hb : G.Adj v b) (hab : a ≠ b) (hn : ¬ G.Adj a b) : 2 ≤ indepNeighborsCard G v := by
-  classical
-  have hs : (G.induce (G.neighborSet v)).IsIndepSet
-      (({⟨a, ha⟩, ⟨b, hb⟩} : Finset (G.neighborSet v)) : Set (G.neighborSet v)) := by
-    intro x hx y hy hxy
-    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
-      Set.mem_singleton_iff] at hx hy
-    rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
-    · exact absurd rfl hxy
-    · exact hn
-    · exact fun h => hn h.symm
-    · exact absurd rfl hxy
-  have := hs.card_le_indepNum
-  rwa [Finset.card_pair (fun h => hab (congrArg Subtype.val h))] at this
-
-lemma freqMinLocalIndep_le_one {G : SimpleGraph α} (c : α) (hc : indepNeighborsCard G c ≤ 1)
-    (h : ∀ v, v ≠ c → 2 ≤ indepNeighborsCard G v) : freqMinLocalIndep G ≤ 1 := by
-  classical
-  have hc' : ∀ v, (∀ u, indepNeighborsCard G v ≤ indepNeighborsCard G u) → v = c := by
-    intro v hv
-    by_contra hne
-    have h1 := hv c
-    have h2 := h v hne
-    omega
-  unfold freqMinLocalIndep
-  rw [Finset.card_le_one]
-  intro a ha b hb
-  rw [hc' a (Finset.mem_filter.1 ha).2, hc' b (Finset.mem_filter.1 hb).2]
-
 /-- A graph on `Fin (n+1)` in which every nonzero vertex has a smaller neighbour is connected. -/
 lemma connected_of_parent {n : ℕ} {G : SimpleGraph (Fin (n + 1))}
     (h : ∀ v, v ≠ 0 → ∃ w, w < v ∧ G.Adj v w) : G.Connected := by
@@ -200,112 +130,6 @@ lemma step_eq {s t : List ℕ} {d : ℕ} (hs : t.Pairwise (· ≥ ·))
     (by intro a b c; simp; omega) (by intro a b; simp; omega) _
 
 end Tools
-
-/-! ### Conjecture 281 -/
-
-/-- The ten pairs of `{0,…,4}`, joined to the subdivision vertices `5,…,14`; `15` is a leaf at `0`. -/
-def ends : List (ℕ × ℕ) :=
-  [(0,1),(0,2),(0,3),(0,4),(1,2),(1,3),(1,4),(2,3),(2,4),(3,4),(0,0)]
-
-/-- `y` is one of the vertices `5,…,15` and `x` is one of its ends. -/
-def isEnd (x y : Fin 16) : Bool :=
-  decide (5 ≤ y.val) && (decide (x.val = (ends.getD (y.val - 5) (99, 99)).1) ||
-    decide (x.val = (ends.getD (y.val - 5) (99, 99)).2))
-
-/-- `K₅` with every edge subdivided once, plus one leaf. -/
-def H : SimpleGraph (Fin 16) where
-  Adj x y := isEnd x y = true ∨ isEnd y x = true
-  symm := ⟨fun _ _ h => h.symm⟩
-  loopless := ⟨by decide⟩
-
-instance : DecidableRel H.Adj := fun x y => inferInstanceAs (Decidable (_ ∨ _))
-
-lemma H_connected : H.Connected := by
-  have h0 : ∀ v, H.Reachable v 0 := by
-    have h1 : ∀ v : Fin 16, v ≠ 0 → v.val < 5 → ∃ w, H.Adj v w ∧ H.Adj w 0 := by decide +kernel
-    have h2 : ∀ v : Fin 16, 5 ≤ v.val → ∃ w : Fin 16, w.val < 5 ∧ H.Adj v w := by decide +kernel
-    have h3 : ∀ v : Fin 16, v.val < 5 → H.Reachable v 0 := by
-      intro v hv
-      by_cases h : v = 0
-      · rw [h]
-      · obtain ⟨w, a, b⟩ := h1 v h hv
-        exact a.reachable.trans b.reachable
-    intro v
-    by_cases hv : v.val < 5
-    · exact h3 v hv
-    · obtain ⟨w, hw, a⟩ := h2 v (by omega)
-      exact a.reachable.trans (h3 w hw)
-  exact ⟨fun u v => (h0 u).trans (h0 v).symm⟩
-
-lemma H_gt : 7 ≤ totalDominationNumber H := by
-  apply le_totalDominationNumber (by decide +kernel)
-  intro D hD
-  let f : Fin 16 → ℕ := fun v => if v ∈ D then 1 else 0
-  have hf1 : ∀ v, f v ≤ 1 := by intro v; simp only [f]; split <;> omega
-  have hcard : D.card = ∑ v, f v := by simp [f]
-  have hdom : ∀ v, 1 ≤ ∑ w, if H.Adj v w then f w else 0 := by
-    intro v
-    obtain ⟨w, hw, ha⟩ := hD v
-    calc 1 = (if H.Adj v w then f w else 0) := by
-            rw [ite_eq_left ha]; simp only [f]; rw [ite_eq_left (by simpa using hw)]
-      _ ≤ _ := Finset.single_le_sum (f := fun w => if H.Adj v w then f w else 0)
-            (fun _ _ => Nat.zero_le _) (mem_univ w)
-  have e : ∀ v, (∑ w, if H.Adj v w then f w else 0) = ∑ w ∈ univ.filter (H.Adj v), f w := by
-    intro v; rw [Finset.sum_filter]
-  have c0 := hdom 0; have c1 := hdom 1; have c2 := hdom 2; have c3 := hdom 3
-  have c4 := hdom 4; have c5 := hdom 5; have c6 := hdom 6; have c7 := hdom 7
-  have c8 := hdom 8; have c9 := hdom 9; have c10 := hdom 10; have c11 := hdom 11
-  have c12 := hdom 12; have c13 := hdom 13; have c14 := hdom 14; have c15 := hdom 15
-  rw [e, show univ.filter (H.Adj 0) = {5,6,7,8,15} by decide +kernel] at c0
-  rw [e, show univ.filter (H.Adj 1) = {5,9,10,11} by decide +kernel] at c1
-  rw [e, show univ.filter (H.Adj 2) = {6,9,12,13} by decide +kernel] at c2
-  rw [e, show univ.filter (H.Adj 3) = {7,10,12,14} by decide +kernel] at c3
-  rw [e, show univ.filter (H.Adj 4) = {8,11,13,14} by decide +kernel] at c4
-  rw [e, show univ.filter (H.Adj 9) = {1,2} by decide +kernel] at c9
-  rw [e, show univ.filter (H.Adj 10) = {1,3} by decide +kernel] at c10
-  rw [e, show univ.filter (H.Adj 11) = {1,4} by decide +kernel] at c11
-  rw [e, show univ.filter (H.Adj 12) = {2,3} by decide +kernel] at c12
-  rw [e, show univ.filter (H.Adj 13) = {2,4} by decide +kernel] at c13
-  rw [e, show univ.filter (H.Adj 14) = {3,4} by decide +kernel] at c14
-  rw [e, show univ.filter (H.Adj 15) = {0} by decide +kernel] at c15
-  have hX : 4 ≤ f 0 + f 1 + f 2 + f 3 + f 4 := by
-    have := hf1 1; have := hf1 2; have := hf1 3; have := hf1 4
-    simp at c9 c10 c11 c12 c13 c14 c15
-    omega
-  have hY : 3 ≤ f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 + f 12 + f 13 + f 14 + f 15 := by
-    simp at c0 c1 c2 c3 c4
-    omega
-  rw [hcard]
-  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero]
-  change 7 ≤ f 0 + (f 1 + (f 2 + (f 3 + (f 4 + (f 5 + (f 6 + (f 7 + (f 8 + (f 9 + (f 10 +
-    (f 11 + (f 12 + (f 13 + (f 14 + (f 15 + 0)))))))))))))))
-  omega
-
-lemma H_mu : matchingNumber H ≤ 5 := by
-  have := matchingNumber_le_cover (G := H) {0, 1, 2, 3, 4} (by decide +kernel)
-  simpa using this
-
-lemma H_other : ∀ v : Fin 16, v ≠ 15 → ∃ a b, H.Adj v a ∧ H.Adj v b ∧ a ≠ b ∧ ¬ H.Adj a b := by
-  decide +kernel
-
-lemma H_leaf : ∀ w, H.Adj 15 w → w = 0 := by decide +kernel
-
-lemma H_freq : freqMinLocalIndep H ≤ 1 :=
-  freqMinLocalIndep_le_one 15 (indepNeighborsCard_le_one H_leaf) fun v hv => by
-    obtain ⟨a, b, ha, hb, hab, hn⟩ := H_other v hv
-    exact two_le_indepNeighborsCard ha hb hab hn
-
-/-- **Conjecture 281 of Written on the Wall II is false.** -/
-theorem conjecture281_false :
-    ¬ ∀ (α : Type) [Fintype α] [DecidableEq α] (G : SimpleGraph α),
-      G.Connected → 2 < Fintype.card α →
-      (totalDominationNumber G : ℝ) ≤ freqMinLocalIndep G + matchingNumber G := by
-  intro h
-  have h1 := h (Fin 16) H H_connected (by simp)
-  have h2 : (7 : ℝ) ≤ totalDominationNumber H := by exact_mod_cast H_gt
-  have h3 : (freqMinLocalIndep H : ℝ) ≤ 1 := by exact_mod_cast H_freq
-  have h4 := H_mu
-  linarith
 
 /-! ### Conjecture 287 -/
 
@@ -424,6 +248,5 @@ theorem conjecture287_plain_false :
 
 end WOWII
 
-#print axioms WOWII.conjecture281_false
 #print axioms WOWII.conjecture287_false
 #print axioms WOWII.conjecture287_plain_false
