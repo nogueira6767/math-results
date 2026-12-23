@@ -1,0 +1,26 @@
+import Trc
+#print axioms TRC.prod_primitiveRoots_eval_eq_resultant
+#print axioms TRC.one_le_prod_norm_one_sub_pow
+#print axioms TRC.exists_primitiveRoot_two_pow_le_norm
+#print axioms TRC.BCC.euler_eq_sum_H
+#print axioms TRC.BCC.abs_euler_le
+#print axioms TRC.F1
+#print axioms TRC.BCC.totalH_pi
+#print axioms TRC.F1_full
+#print axioms TRC.F2_instance
+#print axioms TRC.F2_instance_rpow
+#print axioms TRC.small_center_table
+#print axioms TRC.small_center_table_fails_at_five
+#print axioms TRC.signed_subset_sum
+#print axioms TRC.prod_group_by_degree
+#print axioms TRC.graded_bound
+#print axioms TRC.sum_range_signed_card
+#print axioms TRC.exterior_bound
+#print axioms TRC.exists_primitiveRoot_prod_ge
+#print axioms TRC.graded_bound_general
+#print axioms TRC.smallcenter_binomial_tail
+#print axioms TRC.prod_units_one_sub_pow_eq_cyclotomic
+#print axioms TRC.grading_lemma_2_1
+#print axioms TRC.grading_lemma_2_1_prime_pow
+#print axioms TRC.grading_lemma_2_1_not_prime_pow
+#print axioms TRC.smallcenter_binomial_tail'

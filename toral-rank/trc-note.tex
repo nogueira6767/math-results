@@ -1,0 +1,160 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,booktabs,hyperref,xcolor}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+\renewcommand{\L}{\Lambda}
+\definecolor{RED}{rgb}{0.8,0,0}\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\title[Contraction-stable spectral sequences and toral rank]{The toral rank conjecture for nilpotent Lie algebras of small dimension or with center of small codimension}
+\author{nogueira6767}
+\date{Draft, December 22, 2026. Not yet checked by a human expert.}
+\begin{document}
+\begin{abstract}
+Let $L$ be a finite-dimensional nilpotent Lie algebra over a field of characteristic $0$, with center $Z$. The toral rank conjecture predicts $\dim H^*(L)\ge 2^{\dim Z}$. We prove this when $\dim L/Z\le 10$ and when $\dim L\le 18$, which extends work of Cairns and Jessup. The proof is computer assisted. Contraction by central elements acts on the Hochschild--Serre spectral sequence of $Z\subset L$, and this forces a normalized matching inequality on the ranks of its differentials. Together with standard facts this gives a family of linear programs, whose lower bounds we certify in exact arithmetic. We also show that $\dim H^*(L)\ge c_m 2^{\dim Z}$, where $c_m>0$ depends only on $m=\dim L/Z$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Throughout, $L$ is a finite-dimensional nilpotent Lie algebra over a field $k$ of characteristic $0$, $Z$ is its center, and $H^*(L)$ is Chevalley--Eilenberg cohomology with trivial coefficients. Write
+\[ r=\dim Z,\qquad Q=L/Z,\qquad m=\dim Q,\qquad n=\dim L=m+r,\qquad b_i(L)=\dim H^i(L). \]
+Halperin's toral rank conjecture \cite{H}, for nilpotent Lie algebras, says that $\dim H^*(L)\ge 2^{r}$. It is known for $2$-step algebras (Deninger and Singhof \cite{DS}) and for split metabelian algebras (Pouseele \cite{P}). Cairns and Jessup \cite{CJ} proved it when $\dim Z\le5$, when $\dim L/Z\le7$, when $\dim L/Z=8$ and $\dim Z\le7$, and hence when $\dim L\le14$. It is reported open even for graded $3$-step algebras in \cite{ACC}.
+
+\begin{theorem}\label{main}
+If $\dim L/Z\le 10$ or $\dim L\le 18$, then $\dim H^*(L)\ge 2^{\dim Z}$.
+\end{theorem}
+
+\begin{theorem}\label{ladder}
+For every nilpotent $L$,
+\[ \dim H^*(L)\ \ge\ 2^{\dim Z}\prod_{j=0}^{m-1}\frac{2}{1+j(j+1)/2}. \]
+\end{theorem}
+
+So the conjecture holds up to a factor that depends only on the codimension of the center. 
+
+Our starting point is the method of \cite{CJ}: bound the ranks of the differentials in the Hochschild--Serre spectral sequence of $Z\subset L$, and check every possible list of Betti numbers of $L/Z$ by computer. Cairns and Jessup use that a rank is at most the dimension of the source and of the target, and they note that this is not strong enough in higher codimension. We add two things. The first is a new constraint on the ranks (Proposition \ref{key}), which comes from contraction by central elements. The second is to treat all the ranks and Betti numbers together, as the variables of a linear program.
+
+\section{Standard facts and reductions}
+\begin{lemma}[Dixmier \cite{D}]\label{dix}
+Let $N$ be nilpotent of dimension $d\ge1$. There are integers $\beta_0,\dots,\beta_{d-1}\ge1$ with $b_i(N)=\beta_{i-1}+\beta_i$, where $\beta_{-1}=\beta_d=0$. Hence $b_i(N)\ge2$ for $0<i<d$, $\dim H^*(N)\ge 2d$, and $\sum_{q\le p}(-1)^{p-q}b_q(N)=\beta_p\ge1$ for $0\le p<d$.
+\end{lemma}
+\begin{proof}
+Let $I$ be an ideal of codimension $1$ and $x\in N\setminus I$. The derivation $\theta$ of $H^*(I)$ induced by $\operatorname{ad}x$ is nilpotent, and there are exact sequences $0\to\operatorname{coker}(\theta|H^{i-1}(I))\to H^i(N)\to\ker(\theta|H^i(I))\to0$. Put $\beta_i=\dim\ker(\theta|H^i(I))=\dim\operatorname{coker}(\theta|H^i(I))$. By induction $H^i(I)\ne0$ for $0\le i\le d-1$, so $\beta_i\ge1$.
+\end{proof}
+
+\noindent\textbf{Reduction to $Z\subset[L,L]$.} If $z\in Z\setminus[L,L]$, choose a hyperplane $I\supset[L,L]$ with $z\notin I$. Then $L=I\oplus kz$ as Lie algebras, $\dim H^*(L)=2\dim H^*(I)$, $Z(L)=Z(I)\oplus kz$ and $L/Z(L)\cong I/Z(I)$. So $(m,n,r)$ becomes $(m,n-1,r-1)$, and both hypotheses of Theorem \ref{main} are inherited. By induction on $n$ (starting at $L=0$) we may assume $Z\subset[L,L]$.
+
+\medskip
+\noindent\textbf{Reduction to $Q$ non-abelian.} If $Q$ is abelian, choose a complement $V$ of $Z$ and give $V$ weight $1$ and $Z$ weight $2$. The cochain complex splits by weight, and the Euler characteristics $\chi_w$ of its pieces satisfy $\sum_w\chi_wt^w=(1-t)^m(1-t^2)^r$. Evaluating at $t=\sqrt{-1}$ gives $\dim H^*(L)\ge\sum_w|\chi_w|\ge 2^{m/2+r}$. This is the argument of \cite{DS}. So assume $Q$ is non-abelian. Then $m\ge3$, and $g:=b_1(Q)$ satisfies $2\le g\le m-1$.
+
+\begin{lemma}[{\cite[Lemma 9]{CJ}}]\label{ext}
+Suppose $Z\subset[L,L]$ and $\dim H^*(L)<2^r$. Then there is a nilpotent $L'$ with $L'/Z(L')\cong Q$, $Z(L')\subset[L',L']$, $\dim Z(L')=b_2(Q)$ and $\dim H^*(L')<2^{\dim Z(L')}$.
+\end{lemma}
+\begin{proof}
+The extension $L$ of $Q$ corresponds to an injective map $Z^*\to H^2(Q)$ (see (C3) below). Extend it to an isomorphism $Z^*\oplus W^*\cong H^2(Q)$. This defines a central extension $L'$ of $L$ by $W$, and its center is $Z\oplus W$. The Hochschild--Serre spectral sequence of $W\subset L'$ has $E_2=H^*(L)\otimes\L W^*$, so $\dim H^*(L')\le2^{\dim W}\dim H^*(L)<2^{\dim W+r}$.
+\end{proof}
+
+\section{The spectral sequence and the key inequality}
+Choose a vector space splitting $L=Q\oplus Z$, so that $\L L^*=\L Q^*\otimes\L Z^*$, and filter by $F^a=\L^{\ge a}Q^*\otimes\L Z^*$. Since $Z$ is central,
+\[ E_2^{a,b}=H^a(Q)\otimes\L^bZ^*,\qquad d_s:E_s^{a,b}\to E_s^{a+s,b-s+1}\quad(s\ge2). \]
+Put $h_a=b_a(Q)$ and $f(a,b,s)=\operatorname{rank}(d_s \text{ on }E_s^{a,b})$. This is $0$ unless $2\le s\le\min(b+1,m-a)$. Counting dimensions,
+\begin{equation}\label{T}
+\dim H^*(L)=2^r\sum_ah_a-2\sum_{a,b,s}f(a,b,s).
+\end{equation}
+For $S\ge2$ let $Z_S(a,b)\subset E_2^{a,b}$ be the subspace of elements killed by $d_2,\dots,d_S$, and let $B_S(a,b)\subset E_2^{a,b}$ be the subspace hit by $d_2,\dots,d_S$. Then
+\begin{equation}\label{ZB}
+\dim Z_S(a,b)=h_a\tbinom rb-\sum_{s=2}^Sf(a,b,s),\qquad \dim B_S(a,b)=\sum_{s=2}^Sf(a-s,b+s-1,s).
+\end{equation}
+
+The next lemma is a version with coefficients of the local LYM inequality in the exterior algebra, for which see \cite[Theorem 2.9]{SW}. We include a proof.\begin{lemma}\label{lym}
+Let $V$ be a finite-dimensional vector space and $K=\bigoplus_bK_b\subset V\otimes\L Z^*$ a graded subspace stable under $1\otimes\iota_z$ for all $z\in Z$. Then $b\dim K_b\le(r-b+1)\dim K_{b-1}$ for $1\le b\le r$.
+\end{lemma}
+\begin{proof}
+Fix bases $(v_i)$ of $V$ and $(e_j)$ of $Z^*$, and integer weights on the $v_i$ and $e_j$ for which the monomials $v_i\otimes e_B$ of each fixed degree have distinct total weights. Order monomials by weight. If $x\in K_b$ has leading monomial $v_i\otimes e_B$ and $j\in B$, then contraction by the dual vector of $e_j$ kills the monomials not containing $e_j$ and preserves the order of the others, so $v_i\otimes e_{B\setminus j}$ is the leading monomial of an element of $K_{b-1}$. Let $\mathcal F_i$ be the family of sets $B$ such that $v_i\otimes e_B$ is a leading monomial of $K$. Then $\mathcal F_i$ is closed under taking subsets, and $\dim K_b=\sum_i|\mathcal F_i^{(b)}|$, where $\mathcal F_i^{(b)}$ consists of the $b$-element sets in $\mathcal F_i$. Count pairs $(B,B\setminus j)$: each $B\in\mathcal F_i^{(b)}$ gives $b$ of them, and each $(b-1)$-set lies in at most $r-b+1$ sets of size $b$. So $b|\mathcal F_i^{(b)}|\le(r-b+1)|\mathcal F_i^{(b-1)}|$. Sum over $i$.
+\end{proof}
+
+\begin{proposition}\label{key}
+For fixed $a$ and $S$, let $z_b$ be $\dim Z_S(a,b)$ or $\dim B_S(a,b)$. Then $b\,z_b\le(r-b+1)\,z_{b-1}$ for $1\le b\le r$. Equivalently, $z_b/\binom rb$ is non-increasing in $b$.
+\end{proposition}
+\begin{proof}
+For $z\in Z$, Cartan's formula gives $d\iota_z+\iota_zd=\mathcal L_z=0$ on $\L L^*$, because $z$ is central. Also $\iota_z$ kills $Q^*$, so $\iota_zF^a\subset F^a$. Now $Z_S(a,b)$ is the set of classes in $E_2^{a,b}$ of leading terms of elements $x\in F^a$ of degree $a+b$ with $dx\in F^{a+S+1}$, and then $\iota_zx\in F^a$ and $d\iota_zx=-\iota_zdx\in F^{a+S+1}$. Similarly $B_S(a,b)$ is the set of classes of leading terms of elements $dw\in F^a$ with $w\in F^{a-S}$, and $\iota_zdw=-d(\iota_zw)$. On $E_2=H^*(Q)\otimes\L Z^*$ the induced operator is $\pm1\otimes\iota_z$. So Lemma \ref{lym} applies with $V=H^a(Q)$.
+\end{proof}
+
+\section{The linear programs}
+Assume $Z\subset[L,L]$ and $Q$ non-abelian. The numbers $h_a$ and $f(a,b,s)$ are non-negative and satisfy:
+\begin{enumerate}
+\item[(C1)] $\dim E_\infty^{a,b}=h_a\binom rb-\sum_sf(a,b,s)-\sum_sf(a-s,b+s-1,s)\ge0$.
+\item[(C2)] $h_0=h_m=1$, $h_1=h_{m-1}=g$, $h_a=h_{m-a}$, $2\le h_a\le\binom ma$ for $0<a<m$, $\sum_a(-1)^ah_a=0$, and $h_2\le\binom m2-(m-g)$.
+\item[(C3)] $h_2\ge r$, $f(0,b,2)=\binom rb$ for $b\ge1$, and $f(0,b,s)=0$ for $s>2$.
+\item[(C4)] The inequalities of Proposition \ref{key}, with dimensions given by \eqref{ZB}.
+\end{enumerate}
+In (C2), the coboundaries in $\L^2Q^*$ have dimension $m-g$. For (C3), if $d_2z^*=0$ for some $z^*\in Z^*$ then $z^*-q^*$ is closed for some $q^*\in Q^*$, so it vanishes on $[L,L]\supset Z$ and $z^*=0$. Thus $d_2:Z^*\to H^2(Q)$ is injective. On $\L^bZ^*$, $d_2$ is the comultiplication $\L^bZ^*\to Z^*\otimes\L^{b-1}Z^*$ followed by this injection, so it is injective for $b\ge1$.
+
+Let $\mathrm{LP}(m,r,g)$ be the minimum of the right side of \eqref{T} over real points satisfying (C1)--(C4), with $\mathrm{LP}=+\infty$ if there are none. Then $\dim H^*(L)\ge\mathrm{LP}(m,r,g)$.
+
+\begin{proposition}[computer assisted]\label{comp}
+$\mathrm{LP}(m,r,g)\ge2^r$ for all $2\le g\le m-1$ if $3\le m\le9$ and $1\le r\le\binom m2-1$, and if $(m,r)=(11,6)$.
+\end{proposition}
+This is $611$ linear programs. For each one the ancillary files contain integer dual multipliers, and a solver-free checker verifies the bound by weak duality in exact arithmetic. Table \ref{tab} shows the smallest certified values.
+
+\begin{table}[h]
+\caption{Smallest certified value of (lower bound for $\dim H^*(L)$)$/2^r$, rounded down.}\label{tab}
+\begin{tabular}{lcccccccc}
+\toprule
+$m$ or $(m,r)$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & (11,6)\\
+\midrule
+ratio & 3.00 & 3.00 & 3.00 & 3.00 & 2.33 & 2.29 & 1.56 & 1.10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{The remaining cases.} Here we use four more facts.
+\begin{enumerate}
+\item[(C5)] $h_2\ge\binom g2-(m-g)$. Products of closed $1$-forms are closed, and the coboundaries in $\L^2Q^*$ have dimension $m-g$.
+\item[(C6)] The $h_a$ are integers.
+\item[(C7)] $b_p(L)=\sum_{a+b=p}\dim E_\infty^{a,b}\ge2$ for $0<p<n$, by Lemma \ref{dix}.
+\item[(C8)] $\sum_{q\le p}(-1)^{p-q}b_q(L)\ge1$ for $0\le p<n$, by Lemma \ref{dix}.
+\end{enumerate}
+\begin{proposition}[computer assisted]\label{comp10}
+Let $m=10$ and $5\le r\le44$. If $h_2=r$, then (C1)--(C6) and (C8) imply $\dim H^*(L)\ge2^r$.
+\end{proposition}
+\begin{proposition}[computer assisted]\label{comp18}
+For $(m,r)=(12,6)$ and $(11,7)$, conditions (C1)--(C4), (C6) and (C7) imply $\dim H^*(L)\ge2^r$.
+\end{proposition}
+In both propositions $g$ runs over $2\le g\le m-1$. In Proposition \ref{comp10}, integrality is used, by branching on the $h_a$, only for $g=6$ and $r=11,12,13,14$, and (C8) only for $(r,g)=(13,6)$. The smallest certified value of $\dim H^*(L)/2^r$ is $1.00008$, at $(r,g)=(14,6)$. In Proposition \ref{comp18}, only $(12,6)$ with $g=3$ needs branching, and the smallest certified bounds are $64.01$ and $132.56$, against $64$ and $128$. Every leaf has an exact certificate.
+
+\begin{proof}[Proof of Theorem \ref{main}]
+By the reductions assume $Z\subset[L,L]$ and $Q$ non-abelian, so $m\ge3$. By (C2) and (C3), $r\le h_2\le\binom m2-1$. If $m\le9$, use Proposition \ref{comp}. Let $m=10$. If $r\le4$ then $2n\ge2^r$, and Lemma \ref{dix} suffices. If $r\ge5$, then by Lemma \ref{ext} we may assume $r=h_2$, and Proposition \ref{comp10} applies. Finally let $n\le18$ and $m\ge11$, so $r\le7$. If $r\le4$, then $2n\ge2^r$ again. If $r=5$, then $n\ge16$ and $2n\ge2^5$. The remaining pairs are $(11,6)$, covered by Proposition \ref{comp}, and $(12,6),(11,7)$, covered by Proposition \ref{comp18}.
+\end{proof}
+
+\begin{remark}
+The inequalities (C4) are essential. Without them the bound fails for many pairs with $m=9$. The same method did not settle all pairs with $n=19$: for $(m,r,g)=(13,6,3)$ the best bound found was $62$, and $64$ is needed.
+\end{remark}
+
+\begin{remark}\label{cjrem}
+Cairns and Jessup \cite[p.~429]{CJ} illustrate the limit of their estimates with $\dim L/Z=8$, $\dim Z=9$ and the list $(1,5,9,14,18,14,9,5,1)$ of possible Betti numbers of $L/Z$, where they obtain $426$ and $2^9=512$ is needed. For this list (C1)--(C4) give $\dim H^*(L)\ge2418$.
+\end{remark}
+
+\section{Proof of Theorem \ref{ladder}}
+\begin{lemma}\label{nil}
+Let $J$ be nilpotent, $Z\subset J$ central, $I\supset Z$ an ideal of $J$ of codimension $1$, $x\in J\setminus I$ and $a=\dim I/Z$. The derivation $\Theta$ of $\L I^*$ induced by $\operatorname{ad}x$ satisfies $\Theta^N=0$ for $N=1+a(a+1)/2$.
+\end{lemma}
+\begin{proof}
+Let $A^*\subset I^*$ be the annihilator of $Z$ and choose a complement $C^*$. Since $x$ commutes with $Z$, $\Theta(I^*)\subset A^*$. Choose a Jordan basis of $A^*$ for $\Theta$, and give a basis vector weight $i$ if it is $\Theta^i$ of the start of its Jordan string. The weights add up to $\sum_i\binom{\lambda_i}2\le\binom a2$, where $\lambda$ is the Jordan type. Expand $\Theta^N(f_1\wedge\dots\wedge f_p)$, with each $f_i$ in $A^*$ or $C^*$, by the Leibniz rule into terms $\Theta^{n_1}f_1\wedge\dots\wedge\Theta^{n_p}f_p$ with $\sum n_i=N$. In a non-zero term the factors in $A^*$ are linearly independent, so there are at most $a$ of them. A factor with $f_i\in A^*$ lies in the span of weights $\ge n_i$, and one with $f_i\in C^*$, $n_i\ge1$, lies in the span of weights $\ge n_i-1$. Linearly independent vectors lying in the spans of weights $\ge\mu_1,\dots,\ge\mu_t$ satisfy $\sum\mu_i\le\binom a2$. Hence $N\le\binom a2+a=a(a+1)/2$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{ladder}]
+Choose ideals $Z=I_0\subset I_1\subset\dots\subset I_m=L$ of $L$ with $\dim I_{j+1}/I_j=1$. By the proof of Lemma \ref{dix}, $\dim H^*(I_{j+1})$ is twice the number of Jordan blocks of $\theta$ on $H^*(I_j)$. By Lemma \ref{nil} with $a=j$, the blocks have size at most $1+j(j+1)/2$. So $\dim H^*(I_{j+1})\ge\frac{2}{1+j(j+1)/2}\dim H^*(I_j)$. Start from $\dim H^*(I_0)=2^r$ and multiply.
+\end{proof}
+
+\section*{Computations and use of AI tools}
+The arguments, the code and the text of this note were produced by Claude (Anthropic), working from the author's prompts. The author has not verified the mathematics, and no human expert has checked it. The linear programs were implemented twice, the second time from the mathematical statement alone, and both versions certify every case. The inequalities (C1)--(C4) were also tested against the actual spectral sequences of more than a thousand explicit nilpotent Lie algebras.
+
+\begin{thebibliography}{9}
+\bibitem{ACC} G. Ames, L. Cagliero, M. Cruz, \emph{Some remarks on graded nilpotent Lie algebras and the Toral Rank Conjecture}, J. Algebra Appl. 14 (2015), 1550024; arXiv:1208.6588.
+\bibitem{CJ} G. Cairns, B. Jessup, \emph{New bounds on the Betti numbers of nilpotent Lie algebras}, Comm. Algebra 25 (1997), no.~2, 415--430.
+\bibitem{DS} Ch. Deninger, W. Singhof, \emph{On the cohomology of nilpotent Lie algebras}, Bull. Soc. Math. France 116 (1988), no.~1, 3--14.
+\bibitem{D} J. Dixmier, \emph{Cohomologie des alg\`ebres de Lie nilpotentes}, Acta Sci. Math. (Szeged) 16 (1955), 246--250.
+\bibitem{H} S. Halperin, \emph{Rational homotopy and torus actions}, in: Aspects of Topology (I.~M. James and E.~H. Kronheimer, eds.), London Math. Soc. Lecture Note Ser. 93, Cambridge Univ. Press, 1985, pp.~293--306.
+\bibitem{P} H. Pouseele, \emph{Betti number behavior for nilpotent Lie algebras}, Geom. Dedicata 122 (2006), 77--88.
+\bibitem{SW} A. Scott, E. Wilmer, \emph{Combinatorics in the exterior algebra and the Bollob\'as Two Families Theorem}, J. London Math. Soc. (2021), doi:10.1112/jlms.12484; arXiv:1907.06019.
+\end{thebibliography}
+\end{document}
