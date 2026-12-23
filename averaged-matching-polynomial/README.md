@@ -25,12 +25,12 @@ $$d(v)=\sum_{x\ne v}c(G-v-x).$$
 
 **Step 1: the possible values of $c$.** Write $s_g=2+2t_{g-1}$ for even $g\ge4$.
 
-*Claim: if a graph $K$ of even order has at most one cycle, then $c(K)\in\{0,1\}$ or $c(K)=s_g$, where $g$ is the length of its cycle. Also $c(K)>0$ exactly when $K$ has a perfect matching.*
+Claim: if a graph $K$ of even order has at most one cycle, then $c(K)\in\lbrace 0,1\rbrace$ or $c(K)=s_g$, where $g$ is the length of its cycle. Also $c(K)>0$ exactly when $K$ has a perfect matching.
 
 - Suppose $K$ has an even cycle $Z$ and $K-Z$ has a perfect matching. Every tree attached to $Z$ then has even order, and it is joined to $Z$ by a single edge. A perfect matching of $K$ cannot use that edge, because it would leave an odd number of vertices in the tree. So $K$ has exactly 2 perfect matchings, the matching of the forest $K-Z$ being unique, and $c(K)=2+2t_{g-1}=s_g$.
 - Otherwise $c(K)$ is the number of perfect matchings of $K$. Two different ones would differ along an even cycle, which must be the only cycle $Z$, and then $K-Z$ would have a perfect matching. So the number is 0 or 1.
 
-*Claim: $1<s_g<3$ and $s_g\ne2$.* From $\tanh'=1-\tanh^2$, for odd $N\ge3$ we have $Nt_N=-\sum t_it_{N-1-i}$ over odd $i$ with $1\le i\le N-2$. That is $(N-1)/2$ terms, all nonzero with the same sign. By induction $0<|t_N|\le\frac{N-1}{2N}<\frac12$.
+Claim: $1<s_g<3$ and $s_g\ne2$. From $\tanh'=1-\tanh^2$, for odd $N\ge3$ we have $Nt_N=-\sum t_it_{N-1-i}$ over odd $i$ with $1\le i\le N-2$. That is $(N-1)/2$ terms, all nonzero with the same sign. By induction $0<|t_N|\le\frac{N-1}{2N}<\frac12$.
 
 So every nonzero value of $c$ is at least 1.
 
@@ -38,9 +38,9 @@ So every nonzero value of $c$ is at least 1.
 
 **Step 3: no $d(v)$ is smaller than $c(G)$.** All the $c(G-v-x)$ are nonnegative, so this is clear if $c(G)=0$. Otherwise $G$ has a perfect matching.
 
-- *If $c(G)=1$:* let $x$ be the partner of $v$ in a perfect matching. Then $G-v-x$ has a perfect matching, so $d(v)\ge c(G-v-x)\ge1$.
-- *If $c(G)=s_g$ and $v$ is not on the cycle $Z$:* let $x$ be the partner of $v$ in the perfect matching of $G-Z$. Then $G-v-x$ still contains $Z$, and $G-v-x-Z$ has a perfect matching. So $c(G-v-x)=s_g$ and $d(v)\ge s_g$.
-- *If $c(G)=s_g$ and $v$ is on $Z$:* number the path $Z-v$ as $1,\dots,g-1$. Taking $x$ to be any of the $g/2$ odd-numbered vertices leaves pieces of even length, so $G-v-x$ has a perfect matching. Hence $d(v)\ge g/2$. For $g\ge6$ this is at least $3>s_g$. For $g=4$ it is $2>\frac43=s_4$.
+- If $c(G)=1$: let $x$ be the partner of $v$ in a perfect matching. Then $G-v-x$ has a perfect matching, so $d(v)\ge c(G-v-x)\ge1$.
+- If $c(G)=s_g$ and $v$ is not on the cycle $Z$: let $x$ be the partner of $v$ in the perfect matching of $G-Z$. Then $G-v-x$ still contains $Z$, and $G-v-x-Z$ has a perfect matching. So $c(G-v-x)=s_g$ and $d(v)\ge s_g$.
+- If $c(G)=s_g$ and $v$ is on $Z$: number the path $Z-v$ as $1,\dots,g-1$. Taking $x$ to be any of the $g/2$ odd-numbered vertices leaves pieces of even length, so $G-v-x$ has a perfect matching. Hence $d(v)\ge g/2$. For $g\ge6$ this is at least $3>s_g$. For $g=4$ it is $2>\frac43=s_4$.
 
 **Step 4: cycles.** If $G=C_n$, every card is the path on $n-1$ vertices, so $d(v)=n/2$ by the same count. If $G$ is not a cycle, $\min_vd(v)=c(G)$ is 0, 1, or a number strictly between 1 and 3 other than 2. For even $n\ge4$, $n/2$ is an integer that is at least 2, so it is never one of these values. The deck therefore shows whether $G=C_n$, in which case $c(G)=s_n$. $\blacksquare$
 
