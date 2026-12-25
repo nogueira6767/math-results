@@ -6,3 +6,4 @@
 | Counterexample to Graffiti.pc conjecture 287, and a correction about 281 | [`graffiti-281-287/`](graffiti-281-287/) | AI-generated, proof checked in Lean. Not new: others disproved it first |
 | Two questions on averaged matching polynomials (arXiv:2612.29742, Remarks 6.7 and 6.10) | [`averaged-matching-polynomial/`](averaged-matching-polynomial/) | AI-generated, main claims checked in Lean, not reviewed by a human expert |
 | Subcubic spanning trees with a prescribed odd-degree set (arXiv:2612.41223, Question 4.2) | [`odd-degree-spanning-trees/`](odd-degree-spanning-trees/) | AI-generated, theorem checked in Lean, not reviewed by a human expert |
+| Lean proof of Ireland's theorem on slow coloring of claw-free graphs (Hexagon 2612.07336) | [`slow-coloring-claw-free/`](slow-coloring-claw-free/) | AI-generated, checked in Lean. The theorem is not new: Dylan Ireland posted it first |
