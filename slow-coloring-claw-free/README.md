@@ -38,21 +38,21 @@ lake build
 
 It is close to Ireland's. The inequality s̊(G) ≥ Σ(G) holds for every graph, because Lister can mark every uncolored vertex each round (Mahoney, Puleo and West, [arXiv:1507.06513](https://arxiv.org/abs/1507.06513)). The other direction goes as follows.
 
-**Proof.** We use induction on |V(G)|, and only need s̊(G) ≤ Σ(G). Let C₁, …, C_t be the color classes of a proper coloring with sum Σ(G), and let M be the nonempty set that Lister marks.
+**Proof.** We use induction on |V(G)|, and only need s̊(G) ≤ Σ(G). Let C₁, …, C\_t be the color classes of a proper coloring with sum Σ(G), and let M be the nonempty set that Lister marks.
 
-*Construction.* Put X_{t+1} = ∅. For k = t, t−1, …, 1, suppose X_{k+1} is an independent subset of M consisting of vertices from C_{k+1}, …, C_t. Let H be the subgraph induced by X_{k+1} ∪ C_k. It is bipartite, with these two independent sets as its sides. A vertex of H with three neighbors would be the center of an induced claw, so H has maximum degree at most 2. Its components are therefore paths and even cycles that alternate between the two sides.
+*Construction.* Put X\_{t+1} = ∅. For k = t, t−1, …, 1, suppose X\_{k+1} is an independent subset of M consisting of vertices from C\_{k+1}, …, C\_t. Let H be the subgraph induced by X\_{k+1} ∪ C\_k. It is bipartite, with these two independent sets as its sides. A vertex of H with three neighbors would be the center of an induced claw, so H has maximum degree at most 2. Its components are therefore paths and even cycles that alternate between the two sides.
 
-Take a component with x vertices in X_{k+1} and c vertices in C_k. Then x ≥ c − 1.
+Take a component with x vertices in X\_{k+1} and c vertices in C\_k. Then x ≥ c − 1.
 
-- If all its C_k-vertices are in M and c > x, put its C_k-vertices in X_k and its X_{k+1}-vertices in C′_k.
-- Otherwise, put its X_{k+1}-vertices in X_k and its C_k-vertices in C′_k.
+- If all its C\_k-vertices are in M and c > x, put its C\_k-vertices in X\_k and its X\_{k+1}-vertices in C′\_k.
+- Otherwise, put its X\_{k+1}-vertices in X\_k and its C\_k-vertices in C′\_k.
 
-There are no edges between components, so X_k and C′_k are independent. Also X_k ⊆ M.
+There are no edges between components, so X\_k and C′\_k are independent. Also X\_k ⊆ M.
 
-*Claim: |X_k| ≥ |C_k ∩ M|.* This holds in each component. If all its C_k-vertices are in M, it contributes max(x, c) ≥ c. If not, at most c − 1 ≤ x of them are in M, and it contributes x.
+*Claim: |X\_k| ≥ |C\_k ∩ M|.* This holds in each component. If all its C\_k-vertices are in M, it contributes max(x, c) ≥ c. If not, at most c − 1 ≤ x of them are in M, and it contributes x.
 
-*Conclusion.* Let I = X₁. It is an independent subset of M, and C′₁, …, C′_t is a proper coloring of G − I. Since |C′_k| = |C_k| + |X_{k+1}| − |X_k|, the sum of this coloring is
+*Conclusion.* Let I = X₁. It is an independent subset of M, and C′₁, …, C′\_t is a proper coloring of G − I. Since |C′\_k| = |C\_k| + |X\_{k+1}| − |X\_k|, the sum of this coloring is
 
-Σ(G) + Σ_k k(|X_{k+1}| − |X_k|) = Σ(G) − Σ_k |X_k| ≤ Σ(G) − Σ_k |C_k ∩ M| = Σ(G) − |M|.
+Σ(G) + Σ\_k k(|X\_{k+1}| − |X\_k|) = Σ(G) − Σ\_k |X\_k| ≤ Σ(G) − Σ\_k |C\_k ∩ M| = Σ(G) − |M|.
 
 So Σ(G − I) ≤ Σ(G) − |M|, and in particular I is nonempty. Painter colors I. The graph G − I is claw-free, so by induction |M| + s̊(G − I) = |M| + Σ(G − I) ≤ Σ(G). ∎
