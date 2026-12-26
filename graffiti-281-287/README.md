@@ -14,7 +14,7 @@ Others had disproved the conjecture before, with a smaller graph. What this page
 
 From [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html), the list of Graffiti.pc conjectures kept by Ermelinda DeLaViña:
 
-> If $G$ is connected on $n > 2$ vertices, then $\gamma_t(G) \le k + \mu(\overline{G})$, where $k$ is the first step at which a zero appears in the Havel-Hakimi process.
+> If $G$ is connected on $n\gt 2$ vertices, then $\gamma_t(G) \le k + \mu(\overline{G})$, where $k$ is the first step at which a zero appears in the Havel-Hakimi process.
 
 What the symbols mean:
 

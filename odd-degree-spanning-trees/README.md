@@ -91,7 +91,7 @@ which contradicts the lower bound $|Y|+|Z|-2$. $\blacksquare$
 
 ## Proof of the theorem
 
-Let $T$ be an admissible tree with as many vertices as possible, and suppose $r>0$. Then $r\ge2$ because $r$ is even. By the consequence of Lemma 3.1 above, every leaf has at most one neighbor in $R$ and every vertex of $R$ has a neighbor in $L$. Take any $y\ne z$ in $R$. Choose a leaf $b$ adjacent to $y$ and a leaf $a$ adjacent to $z$. The key lemma gives a larger admissible tree, a contradiction. So $r=0$, which means that $T$ contains every vertex of $G$. $\blacksquare$
+Let $T$ be an admissible tree with as many vertices as possible, and suppose $r\gt 0$. Then $r\ge2$ because $r$ is even. By the consequence of Lemma 3.1 above, every leaf has at most one neighbor in $R$ and every vertex of $R$ has a neighbor in $L$. Take any $y\ne z$ in $R$. Choose a leaf $b$ adjacent to $y$ and a leaf $a$ adjacent to $z$. The key lemma gives a larger admissible tree, a contradiction. So $r=0$, which means that $T$ contains every vertex of $G$. $\blacksquare$
 
 ## Checks
 

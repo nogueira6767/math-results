@@ -64,12 +64,12 @@ We also use that a graph without cycles has at most one perfect matching. The re
 
 Write $s_g=2+2t_{g-1}$ for even $g\ge4$.
 
-Claim: if a graph $K$ of even order has at most one cycle, then $c(K)\in\lbrace 0,1\rbrace$ or $c(K)=s_g$, where $g$ is the length of its cycle. Also $c(K)>0$ exactly when $K$ has a perfect matching.
+Claim: if a graph $K$ of even order has at most one cycle, then $c(K)\in\lbrace 0,1\rbrace$ or $c(K)=s_g$, where $g$ is the length of its cycle. Also $c(K)\gt 0$ exactly when $K$ has a perfect matching.
 
 - Suppose $K$ has an even cycle $Z$ and $K-Z$ has a perfect matching. Every tree attached to $Z$ then has an even number of vertices, and it is joined to $Z$ by a single edge. A perfect matching of $K$ cannot use that edge, because it would leave an odd number of vertices in the tree. So a perfect matching of $K$ consists of one of the 2 perfect matchings of $Z$ and the only perfect matching of $K-Z$. This gives exactly 2 of them, and $c(K)=2+2t_{g-1}=s_g$.
 - In all other cases $c(K)$ is the number of perfect matchings of $K$. Two different ones would differ along an even cycle, which must be the only cycle $Z$, and then $K-Z$ would have a perfect matching. So the number is 0 or 1.
 
-Claim: $1<s_g<3$ and $s_g\ne2$. Since $s_g=2+2t_{g-1}$, this says that $0<|t_N|<\frac12$ for odd $N\ge3$. Comparing coefficients in $\tanh'=1-\tanh^2$, for odd $N\ge3$ we have $Nt_N=-\sum t_it_{N-1-i}$ over odd $i$ with $1\le i\le N-2$. That is $(N-1)/2$ terms, all nonzero with the same sign. Each product is at most 1 in absolute value, so by induction $0<|t_N|\le\frac{N-1}{2N}<\frac12$.
+Claim: $1\lt s_g\lt 3$ and $s_g\ne2$. Since $s_g=2+2t_{g-1}$, this says that $0\lt |t_N|\lt \frac12$ for odd $N\ge3$. Comparing coefficients in $\tanh'=1-\tanh^2$, for odd $N\ge3$ we have $Nt_N=-\sum t_it_{N-1-i}$ over odd $i$ with $1\le i\le N-2$. That is $(N-1)/2$ terms, all nonzero with the same sign. Each product is at most 1 in absolute value, so by induction $0\lt |t_N|\le\frac{N-1}{2N}\lt \frac12$.
 
 So $c$ is never negative, and every nonzero value of $c$ is at least 1.
 
@@ -79,7 +79,7 @@ So $c$ is never negative, and every nonzero value of $c$ is at least 1.
 
 - If $c(G)=1$: let $x$ be the partner of $v$ in a perfect matching, that is, the vertex it is matched to. Then $G-v-x$ has a perfect matching, so $d(v)\ge c(G-v-x)\ge1$.
 - If $c(G)=s_g$ and $v$ is not on the cycle $Z$: let $x$ be the partner of $v$ in the perfect matching of $G-Z$. Then $G-v-x$ still contains $Z$, and $G-v-x-Z$ has a perfect matching. So $c(G-v-x)=s_g$ and $d(v)\ge s_g$.
-- If $c(G)=s_g$ and $v$ is on $Z$: number the path $Z-v$ as $1,\dots,g-1$. Taking $x$ to be any of the $g/2$ odd-numbered vertices splits the rest of the path into pieces with an even number of vertices, so $G-v-x$ has a perfect matching. Each of these $x$ adds at least 1 to $d(v)$. Hence $d(v)\ge g/2$. For $g\ge6$ this is at least $3>s_g$. For $g=4$ it is $2>\frac43=s_4$.
+- If $c(G)=s_g$ and $v$ is on $Z$: number the path $Z-v$ as $1,\dots,g-1$. Taking $x$ to be any of the $g/2$ odd-numbered vertices splits the rest of the path into pieces with an even number of vertices, so $G-v-x$ has a perfect matching. Each of these $x$ adds at least 1 to $d(v)$. Hence $d(v)\ge g/2$. For $g\ge6$ this is at least $3\gt s_g$. For $g=4$ it is $2\gt \frac43=s_4$.
 
 **Step 4: cycles.** If $G=C_n$, removing any vertex leaves the path on $n-1$ vertices. Its odd-numbered vertices are the $n/2$ vertices whose removal leaves a perfect matching, and that matching is unique, so $d(v)=n/2$. If $G$ is not a cycle, $\min_vd(v)=c(G)$ is 0, 1, or a number strictly between 1 and 3 other than 2. For even $n\ge4$, $n/2$ is an integer that is at least 2, so it is never one of these values. So the deck shows whether $G=C_n$: this is the case exactly when $\min_vd(v)=n/2$. If it is, then $c(G)=s_n$. If not, then $c(G)=\min_vd(v)$. $\blacksquare$
 
@@ -90,7 +90,7 @@ The question in the paper is whether $\bar A(G;\mathbf w)=\det(w_1I_n+sX)$ for s
 **Without "canonically".** For any graph $G$, a real skew-symmetric $X$ supported on edges of $G$ with $\bar A(G;\mathbf w)=\det(w_1I_n+sX)$ exists if and only if $\bar A(G;x,-1)$ has only real roots.
 
 - *Only if:* this is the paper's own argument. Put $w_1=x$ and $w_2=-1$, so $s=i$. The matrix $iX$ is Hermitian, so its eigenvalues are real, and they give the roots of $\det(xI_n+iX)$.
-- *If:* write $\bar A=\sum_ka_kw_1^{n-2k}w_2^k$ and let $r$ be the largest $k$ with $a_k\ne0$. Real roots give $\bar A(G;x,-1)=x^{n-2r}\prod_{j=1}^r(x^2-\mu_j^2)$ with $\mu_j>0$. Since $a_r\ne0$, some disjoint edges and even cycles of $G$ cover exactly $2r$ vertices. Even cycles have perfect matchings, so $G$ has a matching with $r$ edges $e_1,\dots,e_r$. Let $X$ have entries $\pm\mu_j$ on $e_j$ and 0 elsewhere. Then $\det(w_1I_n+sX)=w_1^{n-2r}\prod_j(w_1^2+w_2\mu_j^2)=\bar A(G;\mathbf w)$.
+- *If:* write $\bar A=\sum_ka_kw_1^{n-2k}w_2^k$ and let $r$ be the largest $k$ with $a_k\ne0$. Real roots give $\bar A(G;x,-1)=x^{n-2r}\prod_{j=1}^r(x^2-\mu_j^2)$ with $\mu_j\gt 0$. Since $a_r\ne0$, some disjoint edges and even cycles of $G$ cover exactly $2r$ vertices. Even cycles have perfect matchings, so $G$ has a matching with $r$ edges $e_1,\dots,e_r$. Let $X$ have entries $\pm\mu_j$ on $e_j$ and 0 elsewhere. Then $\det(w_1I_n+sX)=w_1^{n-2r}\prod_j(w_1^2+w_2\mu_j^2)=\bar A(G;\mathbf w)$.
 
 So if Conjecture 6.6 holds, such an $X$ always exists, and it can be supported on a matching. The remark says the converse "need not hold". Without "canonically", it does hold.
 

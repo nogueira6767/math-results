@@ -72,7 +72,7 @@ It is close to Ireland's. There are two inequalities to show.
 
 **The setup.** We use induction on the number of vertices. Let $C_1,\dots,C_t$ be the color classes of a proper coloring with sum $\Sigma(G)$, so $C_k$ is the set of vertices with color $k$. Let $M$ be the nonempty set that Lister marks.
 
-We go through the classes from the top one, $C_t$, down to $C_1$, and carry along an independent set of marked vertices. Write $X_k$ for the set that we carry after dealing with $C_k$. At each class we may exchange some vertices: carried vertices are put down and get color $k$, and vertices of $C_k$ are picked up. Write $C'_k$ for the set of vertices that have color $k$ afterwards.
+We go through the classes from the top one, $C_t$, down to $C_1$, and carry along an independent set of marked vertices. Write $X_k$ for the set that we carry after dealing with $C_k$. At each class we may exchange some vertices: carried vertices are put down and get color $k$, and vertices of $C_k$ are picked up. Write $C_k'$ for the set of vertices that have color $k$ afterwards.
 
 **One step.** Start with $X_{t+1}=\emptyset$. Suppose we arrive at $C_k$ carrying $X_{k+1}$, an independent subset of $M$ whose vertices come from $C_{k+1},\dots,C_t$. Let $H$ be the part of $G$ formed by the vertices of $X_{k+1}$ and $C_k$ and the edges between them.
 
@@ -80,19 +80,19 @@ Both $X_{k+1}$ and $C_k$ are independent, so every edge of $H$ goes from one to 
 
 Take one piece, with $x$ vertices in $X_{k+1}$ and $c$ vertices in $C_k$. Because they alternate, $x\ge c-1$.
 
-- **Exchange:** if all its vertices in $C_k$ are marked and $c>x$, pick up its vertices in $C_k$ (they go into $X_k$) and put down its vertices in $X_{k+1}$ (they go into $C'_k$).
-- **Keep:** otherwise, go on carrying its vertices in $X_{k+1}$ (they go into $X_k$) and leave its vertices in $C_k$ where they are (they go into $C'_k$).
+- **Exchange:** if all its vertices in $C_k$ are marked and $c\gt x$, pick up its vertices in $C_k$ (they go into $X_k$) and put down its vertices in $X_{k+1}$ (they go into $C_k'$).
+- **Keep:** otherwise, go on carrying its vertices in $X_{k+1}$ (they go into $X_k$) and leave its vertices in $C_k$ where they are (they go into $C_k'$).
 
-No edge joins two different pieces, so $X_k$ and $C'_k$ are again independent. Every vertex of $X_k$ is marked.
+No edge joins two different pieces, so $X_k$ and $C_k'$ are again independent. Every vertex of $X_k$ is marked.
 
 **Claim:** $|X_k|\ge|C_k\cap M|$. In words, we leave class $k$ carrying at least as many vertices as there were marked vertices in it. It is enough to check this in each piece.
 
 - If all $c$ of its vertices in $C_k$ are marked, we carry on the larger of the two sides, so $\max(x,c)\ge c$ vertices.
 - If not, at most $c-1$ of them are marked, and we carry on $x\ge c-1$ vertices.
 
-**The new sum.** Let $I=X_1$ be the set that we still carry at the end. It is an independent subset of $M$. Every other vertex lies in exactly one of $C'_1,\dots,C'_t$, so these sets give a proper coloring of $G-I$. In step $k$ the vertices of $C_k$ and $X_{k+1}$ are shared out between $C'_k$ and $X_k$, so
+**The new sum.** Let $I=X_1$ be the set that we still carry at the end. It is an independent subset of $M$. Every other vertex lies in exactly one of $C_1',\dots,C_t'$, so these sets give a proper coloring of $G-I$. In step $k$ the vertices of $C_k$ and $X_{k+1}$ are shared out between $C_k'$ and $X_k$, so
 
-$$|C'_k|=|C_k|+|X_{k+1}|-|X_k|.$$
+$$|C_k'|=|C_k|+|X_{k+1}|-|X_k|.$$
 
 The sum of the new coloring is therefore
 
