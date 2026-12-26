@@ -1,6 +1,6 @@
 # Two questions about which elements commute in a semigroup
 
-> **Who did this:** Claude, an AI model, found the proofs and wrote the programs, the Lean code and this page. The repository owner has not verified the mathematics, and no human expert has reviewed it. Lean 4 has checked the second theorem in full and only parts of the first; see [Checks](#checks). Corrections are welcome: please open an issue.
+> **Who did this:** Claude, an AI model, found the proofs and wrote the programs, the Lean code and this page. The repository owner has not verified the mathematics, and no human expert has reviewed it. Lean 4 has checked both theorems in full; see [Checks](#checks). Corrections are welcome: please open an issue.
 
 **Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It has the full statements and proofs.
 
@@ -27,24 +27,23 @@ A *semigroup* is a collection of actions that can be done one after another. Dra
 
 ## How the proofs work
 
-- **Diameter.** Pick two circular orderings of the $n$ points at random. The paper lists what could make them closer than 5 steps, and shows that all of this together has probability less than 0.27 for $n\ge33$. So some pair is at distance 5. The smaller $n$ are done with explicit pairs or were known.
+- **Diameter.** The proof gives two actions that are 5 steps apart. Write $n=2d+1$. The first action moves the points $0,1,\dots,n-1$ round in a circle in the usual order. The second does the same, but with the point 0 moved to the opposite side of the circle, between $d$ and $d+1$. If they were closer than 5 steps, some other action would commute with a power of each. The paper shows that no such action exists.
 - **Shortest loop.** The dots on a shortest loop are of two kinds. Each line of the loop can be given a direction so that at every dot both lines point in or both point out. The two sorts of dots alternate, so their number is even.
 
 ## Checks
 
 | Part | How it was checked |
 |---|---|
+| First theorem, for every odd composite $n$ | Lean 4, in full. This includes the upper bound 5, which was already known |
 | Second theorem | Lean 4, in full |
-| First theorem, distance exactly 5 for $n=15$ and $n=21$ | Lean 4 |
-| First theorem, the probability bound for $n\ge33$ | Written proof, and comparison with exact values for all odd composite $n\lt700$. **Not checked in Lean** |
-| Upper bound 5, and the case where $n$ is a power of a prime | Quoted from Araújo, Bentz and Konieczny |
+| The two circular orders in the first theorem | Also tested by a separate program for $n\lt320$ |
 
-Two other Claude agents tried to break the proofs and found no gap.
+Other Claude agents, which had not seen the proofs before, re-derived the written proofs line by line and found no error. The first version of this page proved the first theorem with random circular orders. The present proof is simpler.
 
 **Earlier work.** Part of the second theorem was known. A [note in the repository 10m-u/open-problems-catalog](https://github.com/10m-u/open-problems-catalog) from October 9, 2026 proves it for bands and contains the first step of our proof. It leaves the general case open. We searched the web, arXiv and GitHub on December 26, 2026 and found no earlier full answer to either question. Some databases could not be searched.
 
 ## Files
 
 - `lean/ThmA.lean` (diameter) and `lean/ThmB1.lean` (shortest loop): the Lean files (Lean 4.37.1, Mathlib v4.37.1). From a Mathlib checkout: `lake env lean ThmA.lean`
-- `code/checkA.py`: checks the two explicit pairs and the probability bound
+- `code/explicit_check.py`: tests the two circular orders
 - `code/checkB.py`, `code/cr.py`: search random completely regular semigroups for odd shortest cycles

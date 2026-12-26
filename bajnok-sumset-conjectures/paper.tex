@@ -14,7 +14,7 @@
 \date{Draft, December 26, 2026. Not checked by a human expert.}
 \begin{document}
 \begin{abstract}
-We settle five conjectures about sums in the cyclic group $\Z_n$ from B.~Bajnok's book \emph{Additive Combinatorics: A Menu of Research Problems}. Three are true. The main one gives the largest size of a set in $\Z_n$ in which no $h$ elements, repetitions allowed, add up to $0$. The other two are false. For one of these, due to Matzke, we also find the correct formula. The main result relies on a structure theorem from a preprint of Grynkiewicz. Everything else uses only Kneser's theorem and results from the book. The proof assistant Lean has verified that the other two true conjectures hold and that the two false ones fail.
+We settle five conjectures about sums in the cyclic group $\Z_n$ from B.~Bajnok's book \emph{Additive Combinatorics: A Menu of Research Problems}. Three are true. The main one gives the largest size of a set in $\Z_n$ in which no $h$ elements, repetitions allowed, add up to $0$. The other two are false. For one of these, due to Matzke, we also find the correct formula. All proofs use only Kneser's theorem and results from the book, and the proof assistant Lean has checked that three of the conjectures are true and two are false, and the correct formula.
 \end{abstract}
 \maketitle
 
@@ -44,7 +44,7 @@ For all $n\ge1$, the largest set $A\subseteq\Z_n$ such that $\lbrace0\rbrace$, $
 \end{theorem}
 In all three cases the lower bound was known (Theorem F.6, Proposition F.21 and Corollary G.54 of \cite{B}), so we prove the upper bounds. Theorem \ref{F5} was known for $h=1,2$. The book also gives the upper bound $v_1(n,h)$ in Theorem F.6. The two bounds often agree, but not always: for $h=3$ they differ at $n=3,9,21,27,\dots$
 
-The proof of Theorem \ref{F5} depends on Theorem 1.1 and Lemma 3.1 of Grynkiewicz \cite{G}. We have read their statements, but not checked their proofs. Bajnok and Matzke \cite{BM} studied a neighboring problem, sets for which $kA$ and $lA$ are disjoint, with $k>l\ge1$. Theorem \ref{F5} is the case $l=0$, which they exclude.
+The proof of Theorem \ref{F5} uses Kneser's theorem and the \emph{atoms} of Hamidoune \cite{H}, for which we include all the details. Bajnok and Matzke \cite{BM} studied a neighboring problem, sets for which $kA$ and $lA$ are disjoint, with $k>l\ge1$. Theorem \ref{F5} is the case $l=0$, which they exclude.
 
 \subsection*{The two conjectures that fail}
 Call a set $B$ \emph{dissociated} if the only way to write $\sum_{b\in B}\lambda_b b=0$ with every $\lambda_b$ equal to $-1$, $0$ or $1$ is to take all $\lambda_b=0$. Let $\dim A$ be the largest size of a dissociated subset of $A$, and let $\dim(\Z_n,m)$ be the smallest value of $\dim A$ over all sets $A\subseteq\Z_n$ of size $m$. Conjecture F.190 says that $\dim(\Z_n,m)=\floor{\log_2m}$ for all $m\le n$.
@@ -83,15 +83,6 @@ If some element $c$ of $X+Y$ can be written as $x+y$ with $x\in X$, $y\in Y$ in 
 \begin{proof}
 Let $K$ be the stabilizer of $X+Y$. For each nonzero $k\in K$, at most one of $x+k\in X$ and $y-k\in Y$ holds. So $|(x+K)\cap X|+|(y+K)\cap Y|\le|K|+1$. Thus $X+K$ and $Y+K$ together have at least $2|K|-(|K|+1)=|K|-1$ elements more than $X$ and $Y$. Kneser's theorem gives $|X+Y|\ge|X|+|Y|+|K|-1-|K|$.
 \end{proof}
-
-\noindent\textbf{Grynkiewicz's theorem} (Theorem 1.1 of \cite{G}, for cyclic groups). Let $X\subseteq\Z_d$ with $|X|\ge4$ not lie in a coset of a proper subgroup. Let $h\ge3$, let $hX$ be aperiodic, and let $|hX|<(|X|+1)h-3$. Then one of the following holds. Here $H$ is a subgroup, $H\ne\lbrace0\rbrace$, $H\neq\Z_d$, $y\notin H$, $r\ge1$, and $z\in\Z_d$.
-\begin{enumerate}
-\item[(i)] $X$ lies in an arithmetic progression with at most $|X|+1$ terms.
-\item[(iii)] $|H|=2$ and $z+X=\lbrace x\rbrace\cup(y+H)\cup\dots\cup(ry+H)\cup\lbrace(r+1)y\rbrace$ with $x\in H$. Moreover $|hX|=h|X|$ or $|hX|=h|X|-1=d-1$.
-\item[(iv)] $z+X=\lbrace0\rbrace\cup(y+(H\setminus\lbrace x\rbrace))\cup(2y+H)\cup\dots\cup(ry+H)$ with $x\in H$, and $r\ge2$ if $|H|=2$. Moreover $|hX|=h|X|$ or $|hX|=h|X|-1=d-1$.
-\item[(v)] $z+X$ is contained in $P=A_0\cup(y+H)\cup\dots\cup(ry+H)$ and contains $A_0$, where $\emptyset\ne A_0\subseteq H$ and $hA_0$ is aperiodic. Moreover $|P|=|X|+\varepsilon$ with $\varepsilon\in\lbrace0,1\rbrace$, and $|hX|-h|X|=|hA_0|-h|A_0|+\varepsilon h$.
-\end{enumerate}
-(Case (ii) of the theorem needs a subgroup that is not cyclic, so it cannot occur here.)
 
 \begin{lemma}\label{prog}
 Let $X\subseteq\Z_d$ lie in a progression with $|X|+1$ terms and difference $1$, but not in one with $|X|$ terms. Let $b=|X|\ge3$, $h\ge2$, and let $hX$ be aperiodic with $|hX|\le hb-1$. Then $d=hb$, and up to a change of sign $X=a+\lbrace0,2,3,\dots,b\rbrace$ and $hX=\Z_d\setminus\lbrace ha+1\rbrace$.
@@ -155,14 +146,14 @@ Let $n=2p$, $m=4$ and $4s<p$. For $d=1$ we have $\sigma=4$ and $v(4)>v(2p)$, so 
 \section{Proof of Theorem \ref{F5}}
 For $h\le2$ the result is in \cite{B}. Let $h\ge3$. For $c\ge1$ put
 \[q(c)=\Bigl\lfloor\frac{c-1-\gcd(c,h)}h\Bigr\rfloor+1\ge0,\qquad V(d)=\max_{c\mid d}\frac{q(c)}c .\]
-Then $v_h(n,h)=nV(n)$, and $V(d')\le V(d)$ if $d'\mid d$. We prove by induction on $d$:
+Then $v_h(n,h)=nV(n)$, and $V(d')\le V(d)$ if $d'\mid d$. We prove by induction on $d$, for all cyclic groups:
 \begin{quote}
 $P(d)$: if $B\subseteq\Z_d$ and $0\notin hB$, then $|B|\le dV(d)$.
 \end{quote}
 Let $B$ be nonempty with $0\notin hB$, let $b=|B|$ and $g=\gcd(d,h)$. The assumptions and the claim do not change if we multiply $B$ by a number coprime to $d$.
 
 \subsection*{Step 1: reduction to one equation}
-Suppose $hB$ has a stabilizer $K\ne\lbrace0\rbrace$. Let $B'$ be the image of $B$ in $\Z_d/K$. Then $0\notin hB'$, so induction gives $|B|\le|K||B'|\le dV(d/|K|)\le dV(d)$. So let $hB$ be aperiodic. Kneser's theorem gives $h(b-1)+1\le|hB|\le d-1$. If $h(b-1)\le d-1-g$, then $b\le q(d)$ and we are done. Otherwise $h(b-1)$ lies between $d-g$ and $d-2$. It is a multiple of $g$, and so is $d$. Hence
+Suppose $hB$ has a stabilizer $K\ne\lbrace0\rbrace$. Let $B'$ be the image of $B$ in $\Z_d/K$. Then $0\notin hB'$, so induction gives $|B|\le|K||B'|\le dV(d/|K|)\le dV(d)$. So let $hB$ be aperiodic. Kneser's theorem gives $h(b-1)+1\le|hB|\le d-1$. If $h(b-1)\le d-1-g$, then $b\le q(d)$ and we are done. Otherwise $h(b-1)$ lies between $d-g$ and $d-2$. (For $g=1$ no such number exists, so $g\ge2$.) It is a multiple of $g$, and so is $d$. Hence
 \begin{equation}\label{star}
 h(b-1)=d-g .
 \end{equation}
@@ -177,48 +168,110 @@ Let $f=|F|$ and $D=d/f\ge2$. If $hx\notin F$, then $D\nmid h$, so $\gcd(D,h)\le 
 From now on, $B$ does not lie in a coset of a proper subgroup.
 
 \subsection*{Step 3: $B$ lies in a progression with at most $b+1$ terms}
-We may take the difference to be $1$. If $B=a+[0,b-1]$, then $hB=ha+[0,d-g]$ by (\ref{star}). As $0\notin hB$, we get $ha\equiv i$ modulo $d$ for some $1\le i\le g-1$. This is impossible because $g$ divides $h$ and $d$. Otherwise $b\ge3$, and Lemma \ref{prog} gives $d=hb$ and $ha+1=0$ in $\Z_d$, up to sign. So $h\mid1$, a contradiction.
+We may take the difference to be $1$, because it generates $\Z_d$: $B$ does not lie in a coset of a proper subgroup. If $B=a+[0,b-1]$, then $hB=ha+[0,d-g]$ by (\ref{star}). As $0\notin hB$, we get $ha\equiv i$ modulo $d$ for some $1\le i\le g-1$. This is impossible because $g$ divides $h$ and $d$. A set with two elements is a progression with two terms, so otherwise $b\ge3$, and Lemma \ref{prog} gives $d=hb$ and $ha+1=0$ in $\Z_d$, up to sign. So $h\mid1$, a contradiction.
 
-This settles $b=2$. For $b\ge3$ we have $|hB|\le hb-1<(b+1)h-3$, so the results of \cite{G} apply.
+\subsection*{Step 4: cosets that are almost full}
+Let $H$ be a subgroup with $f=|H|$, $H\ne\lbrace0\rbrace$ and $H\ne\Z_d$. Let $\varphi:\Z_d\to\Z_d/H\cong\Z_D$ be the quotient map, $D=d/f$, and $E=\varphi(B)$. For $e\in E$ let $B_e$ be the part of $B$ in the coset $e$. By Step 2, $E$ has $\beta\ge2$ elements. The number of \emph{holes} is $|B+H|-b=\beta f-b$. We use two remarks.
+\begin{enumerate}
+\item[(F)] If $|B_e|+|B_{e'}|\ge f+1$, then $B_e+B_{e'}$ is a full coset. (For each $y$ in the coset, $B_e$ and $y-B_{e'}$ must meet.) So if $0=e_1+\dots+e_h$ with $e_i\in E$, then no two of the terms, equal or not, are such a pair $e,e'$. Otherwise $hB$ would contain all of $H$, and so $0$.
+\item[(Q)] If $E'\subseteq\Z_D$ satisfies $0\notin hE'$ and $b\le f|E'|$, then $b\le fDV(D)\le dV(d)$ by induction, and we are done.
+\end{enumerate}
 
-\subsection*{Step 4: $b=3$}
-We use Lemma 3.1 of \cite{G}, which lists the possible $B$ in this case.
-
-In its case (i)(a), $B$ lies in a progression with at most $4$ terms, which is Step 3. Its case (ii)(a) gives the last two situations below. Its case (iii) needs a group that is not cyclic.
-
-\emph{Exceptional sizes.} In all other cases, namely (i)(b), (i)(c), (ii)(b), (ii)(c) and (iv), the lemma says $|hB|=d-1\in\lbrace4h-5,4h-4\rbrace$. By (\ref{size}), $d-1\le3h-1$, so $h\le4$. By (\ref{star}), $d=2h+g$ with $g\mid h$. This leaves only $(h,d)=(3,9)$ and $(4,12)$. For $(4,12)$ we have $q(3)=1$, so $V(12)\ge1/3$ and $b=3\le12V(12)$. For $(3,9)$, no element $x$ of $B$ is a multiple of $3$, since $3x\neq0$. Also $y\ne-2x=7x$ for all $x,y\in B$. Multiplication by $7$ moves the other six residues in the two cycles $1\to7\to4\to1$ and $2\to5\to8\to2$, and $B$ contains at most one element from each. So $b\le2$, a contradiction.
-
-\emph{$B=\lbrace u,u+D,u+y\rbrace$, where $H=\lbrace0,D\rbrace$ and $D=d/2$.} By (\ref{star}), $D=h+g/2$ and $g$ is even. By Step 2, $y$ generates $\Z_d/H\cong\Z_D$. The set $hB$ consists of the cosets $hu+jy+H$ for $0\le j\le h-1$ and the point $h(u+y)$. These lie in different cosets, as $D>h$. Now $0\notin hB$ leaves two possibilities.
-\begin{itemize}
-\item $h(u+y)+D=0$. Then $g\mid D$. But $D=h+g/2$ is $g/2$ modulo $g$, a contradiction.
-\item $hu+jy\equiv0$ modulo $D$ for some $j$ with $h<j<h+g/2$. Since $g/2$ divides $h$ and $D$, and $y$ is coprime to $D$, the number $g/2$ divides $j$. This is impossible in that range.
-\end{itemize}
-
-\emph{$B=z+\lbrace0,w,y\rbrace$, where $w$ generates a subgroup $H$ of order $3$.} The coset of $y$ generates $\Z_d/H$. For $0\le j\le h-2$ the sums with $j$ terms $z+y$ fill the coset $hz+jy+H$. For $j=h-1$ there are two sums, and for $j=h$ there is one. If $d/3>h$, this gives $|hB|=3h$, against (\ref{size}). If $d/3<h$, then $hB=\Z_d$. So $d/3=h$, and the only missing element is $hz+(h-1)y+2w$. It must be $0$. Modulo $H$, $hz$ is $0$, so $(h-1)y=-y$ is also $0$. But $y$ generates a group of order $h\ge3$, a contradiction.
-
-\subsection*{Step 5: $b\ge4$}
-We go through the cases of Grynkiewicz's theorem. Case (i) is Step 3.
-
-\emph{Case} (iii). By (\ref{size}), $|hB|=hb-1=d-1$. So $d=hb$ with $b=2r+2$, and $d$ is even. If $h$ is odd, then $q(2)=1$, so $V(d)\ge1/2$, and $b=d/h\le d/2$. Let $h$ be even. The group $\Z_d/H$ has order $d/2=h(r+1)$. The sums in $h(z+B)$ that lie in $H$ are $hx=0$ and $h(r+1)y=(d/2)y$, and all other cosets are full. Only one element is missing, so $(d/2)y=0$. So $y$ is even. Since $y$ and $d/2$ generate $\Z_d$, the number $d/2$ is odd. But $d/2=h(r+1)$ is even, a contradiction.
-
-\emph{Case} (iv). Again $d=hb$, now with $b=r|H|$. So $y$ generates the group $\Z_d/H$ of order $hr$. The only element missing from $h(z+B)=hz+hB$ is $y+x$. As $0\notin hB$, we get $hz=y+x$. So the coset of $y$ is $h$ times another element. But $h$ divides the order of the group, so $y$ is not a generator, a contradiction.
-
-\emph{Case} (v). If $\varepsilon=1$, then $|hA_0|\le h|A_0|-h-1$ by (\ref{size}), against Kneser's theorem. So $\varepsilon=0$. Then $B=B_1\cup B_0$, where $B_1$ is a nonempty union of cosets of $H$ and $B_0$ is a translate of $A_0$. Put $f=|H|$ and $D=d/f$. Let $\varphi:\Z_d\to\Z_d/H\cong\Z_D$ be the quotient map, $\beta=|\varphi(B)|\ge2$, and $\varphi(B_0)=\lbrace\gamma\rbrace$. Every sum that uses $B_1$ fills its coset. As $hB$ is aperiodic, $h\gamma$ has only one representation in $h\varphi(B)$, namely $\gamma+\dots+\gamma$.
-
-If $0\notin h\varphi(B)$, then $b\le f\beta\le fDV(D)\le dV(d)$ by induction. So let $0\in h\varphi(B)$. The coset $H$ is not full in $hB$. So $h\gamma=0$ and $0\notin hB_0$. Lemma \ref{unique}, applied $h-1$ times, gives $D\ge|h\varphi(B)|\ge h(\beta-1)+1$. Write $D-1=h(\beta-1)+s$ with an integer $s\ge0$ (not related to the $s$ in Theorem \ref{D38}). With $b=(\beta-1)f+|B_0|$, equation (\ref{star}) becomes
+\emph{Claim 1. If there are at most $f-1$ holes, then $b\le dV(d)$.} Any two different parts have together at least $2f-(f-1)=f+1$ elements. If $0\notin hE$, use (Q). Otherwise (F) shows that every representation of $0$ in $hE$ is $c+\dots+c$ for one $c\in E$, with $2|B_c|\le f$. There is only one such $c$, because two of them would have at most $f$ elements together. So $0=hc$ has only one representation in $hE$, and Lemma \ref{unique}, applied $h-1$ times, gives $D\ge|hE|\ge h(\beta-1)+1$. (If $jc$ had a second representation in $jE$, then adding $(h-j)c$ would give a second one of $0$.) Write $D=h(\beta-1)+1+\ell$ with $\ell\ge0$. Let $\mu=b-(\beta-1)f$. Then $1\le\mu\le|B_c|$, and (\ref{star}) becomes
 \begin{equation}\label{B0}
-h(|B_0|-1)=(1+s)f-g .
+h(\mu-1)+g=(1+\ell)f .
 \end{equation}
 
-\emph{If $s=0$}, then $D\equiv1$ modulo $h$, so $\gcd(D,h)=1$. From $h\gamma=0$ we get $\gamma=0$, so $B_0\subseteq H\cong\Z_f$. By induction $|B_0|/f\le q(c)/c$ for some $c\mid f$. Since $\gcd(Dc,h)=\gcd(c,h)$, we have $q(Dc)=(D-1)c/h+q(c)$. So
-\[\frac bd=\frac1D\Bigl(\frac{D-1}h+\frac{|B_0|}f\Bigr)\le\frac{q(Dc)}{Dc}\le V(d).\]
+If $\ell=0$, then $D\equiv1$ modulo $h$, so $\gcd(D,h)=1$. From $hc=0$ we get $c=0$, so $B_c\subseteq H\cong\Z_f$. By induction $\mu/f\le|B_c|/f\le q(\delta)/\delta$ for some $\delta\mid f$. Since $\gcd(D\delta,h)=\gcd(\delta,h)$, we have $q(D\delta)=(\beta-1)\delta+q(\delta)$. So
+\[\frac bd=\frac1D\Bigl(\beta-1+\frac\mu f\Bigr)\le\frac{q(D\delta)}{D\delta}\le V(d).\]
 
-\emph{If $s\ge1$}, then $hB_0$ is aperiodic, and it is contained in $H\setminus\lbrace0\rbrace$. Kneser's theorem gives $h(|B_0|-1)\le f-2$. By (\ref{B0}), $sf\le g-2<h$. So $f<h$, hence $B_0=\lbrace x\rbrace$ and $g=(1+s)f$. As $D=h(\beta-1)+(1+s)$ and $1+s$ divides $h$, we have $\gcd(D,h)=1+s$. From $hx\equiv0$ modulo $D$ it follows that $x$ is a multiple of $D/(1+s)$. So $hx$ is a multiple of $D\cdot\frac h{1+s}$. Since $(1+s)f=g$ divides $h$, the last factor is a multiple of $f$. So $hx$ is a multiple of $Df=d$. That means $0=hx\in hB_0$, a contradiction. This proves $P(d)$ and Theorem \ref{F5}. \qed
+If $\ell\ge1$, note that every part $B_e$ with $e\ne c$ has more than $f/2$ elements, because $c$ is the only element with $2|B_c|\le f$. Any two different parts have together at least $f+1$ elements. So by (F) every sum $B_{e_1}+\dots+B_{e_h}$ is a full coset, except the one with all $e_i=c$. That sum lies in $H$, and no other sum does, because $0=hc$ has only one representation. So a stabilizer of $hB_c$ would also stabilize $hB$. As $hB$ is aperiodic, so is $hB_c$. It is contained in $H\setminus\lbrace0\rbrace$, so Kneser's theorem gives $h(\mu-1)\le h(|B_c|-1)\le f-2$. By (\ref{B0}), $\ell f\le g-2<h$. So $f<h$, hence $\mu=1$ and $g=(1+\ell)f$. So $1+\ell$ divides $h$, and also $D$. As $D-(1+\ell)$ is a multiple of $h$, we have $\gcd(D,h)=1+\ell$. From $hc=0$ and $Dc=0$ we get $(1+\ell)c=0$. For $x\in B_c$ this means $(1+\ell)x\in H$, so $gx=f(1+\ell)x=0$ and $hx=0$. This contradicts $0\notin hB$.
+
+\medskip
+\emph{Claim 2. If $f$ is odd and there are exactly $f$ holes, then $b\le dV(d)$.} Let $B_c$ be a smallest part. Suppose $0$ has a representation in $hE$ that does not use $c$, and let $e,e'$ be two of its terms. By (F), $|B_e|+|B_{e'}|\le f$, so $2|B_c|\le f$. Counting the holes in two parts gives $|B_e|+|B_c|\ge f$ and $|B_{e'}|+|B_c|\ge f$. Adding these gives $2|B_c|\ge f$. So $|B_c|=f/2$, which is impossible for odd $f$. Therefore $0\notin h(E\setminus\lbrace c\rbrace)$. Since $b=(\beta-1)f$, we can use (Q).
+
+\subsection*{Step 5: atoms}
+For a set $S\subseteq\Z_d$, a \emph{test set} is a set $X$ with $|X|\ge2$ and $|X+S|\le d-2$. Suppose that $S$ has a test set. Choose a set $T$ equal to $S$ or $-S$, and a test set $A$ for $T$, such that $\kappa=|A+T|-|A|$ is as small as possible, over both choices of $T$. Among these choices let $|A|$ be as small as possible. Such a set $A$ is called an \emph{atom} \cite{H}. It has three properties.
+\begin{enumerate}
+\item[(A1)] $2|A|+\kappa\le d$. Let $X$ be the complement of $A+T$. Then $X-T$ does not meet $A$, so $X$ is a test set for $-T$ and $|X-T|-|X|\le(d-|A|)-(d-|A|-\kappa)=\kappa$. By the choice of $A$, $|A|\le|X|=d-|A|-\kappa$.
+\item[(A2)] \emph{Let $X$ be a test set for $T$ with $|X+T|=|X|+\kappa$ and $|X|+|A|+\kappa\le d$. If a translate $A'$ of $A$ has at least two elements in $X$, then $A'\subseteq X$.} Otherwise $X\cap A'$ is a test set smaller than $A$, so $|(X\cap A')+T|\ge|X\cap A'|+\kappa+1$. We also have
+\[|(X\cap A')+T|+|(X\cup A')+T|\le|X+T|+|A'+T| .\]
+Together these give $|(X\cup A')+T|\le|X\cup A'|+\kappa-1\le d-3$. So $X\cup A'$ is a test set with a smaller value than $\kappa$, a contradiction.
+\item[(A3)] \emph{Either $A$ is a coset of a subgroup, or $|A\cap(A+t)|\le1$ for every $t\ne0$.} In the second case translates of $A$ by different elements are different and share at most one element. For the proof, suppose $|A\cap(A+t)|\ge2$ with $t\ne0$. Then $A=A+t$ by (A1) and (A2). So $A$ is a union of cosets of a subgroup $H\ne\lbrace0\rbrace$, its stabilizer. If $x,y\in A$ were in different cosets of $H$, then $A$ and $A+(y-x)$ would share the coset $y+H$, so they would be equal and $y-x\in H$, a contradiction.
+\end{enumerate}
+
+\subsection*{Step 6: the case where some test set grows by less than $b$}
+Suppose there is a test set $X$ for $B$ with $|X+B|\le|X|+b-1$. Take an atom $A$ for $S=B$, with $T=\pm B$, and let $a=|A|$. Then $\kappa\le b-1$.
+
+\emph{Let $A$ be a coset of $H$.} Then $|B+H|=|H|+\kappa$, so there are at most $|H|-1$ holes. Claim 1 applies.
+
+\emph{Let $a=2$.} Then $|\lbrace0,r\rbrace+B|\le b+1$ for some $r\ne0$. So $p+r\notin B$ for at most one $p\in B$. If there is no such $p$, then $B+r=B$, but $hB$ is aperiodic. So there is one. If $r$ generates $\Z_d$, then $B$ is a progression and Step 3 applies. Otherwise let $H$ be the subgroup generated by $r$. All cosets of $H$ that $B$ meets are full except one. Claim 1 applies.
+
+\emph{Let $a\ge3$, and let $A$ not be a coset.} Let $K$ be the subgroup generated by the differences of elements of $A$.
+
+First let $K\ne\Z_d$. Split $T$ into its parts $T_e$ in the cosets of $K$. Let $L$ be the stabilizer of $A+T_e$. If $L\ne K$, then $A$ meets at least two cosets of $L$, so Kneser's theorem gives
+\[|A+T_e|\ge|T_e|+|A+L|-|L|\ge|T_e|+\tfrac12|A+L|\ge|T_e|+\tfrac a2 .\]
+If this happened for two parts, then $|A+T|\ge b+a$, which is false. So for all parts except at most one, $A+T_e$ is a full coset of $K$. If $T$ has $\beta$ parts, then $(\beta-1)|K|+a\le|A+T|=a+\kappa$. So $\beta|K|-b\le|K|-1$, and Claim 1 applies with $H=K$.
+
+Now let $K=\Z_d$. Since $|T+A|\le|T|+a-1$, the set $T$ is a test set for $A$. So we can take an atom $A'$ for $S=A$, for which $\kappa'=|A'+T'|-|A'|\le a-1$ with $T'=\pm A$. If $A'$ is a coset of a subgroup $H'$ of order $f'$, then $|A+H'|-a\le f'-1$. As $K=\Z_d$, $A$ meets at least two cosets of $H'$, and its parts in them have together at least $f'+1$ elements. For $0\ne t\in H'$, a part with $u$ elements shares at least $2u-f'$ elements with its translate by $t$. So $|A\cap(A+t)|\ge2$, against (A3). If $A'$ is not a coset, let $a'=|A'|$. Now two translates of $A$ by different elements share at most one element, and the same holds for $A'$. The set $A'+T'$ has at most $a+a'-1$ elements. It contains two translates of $T'$, which gives $2a-1\le a+a'-1$, so $a'\ge a\ge3$. It then contains three translates of $T'$ and three of $A'$, so $3a-3\le a+a'-1$ and $3a'-3\le a+a'-1$. Adding these gives $a+a'\le4$, a contradiction.
+
+\subsection*{Step 7: the remaining case}
+Now we may assume
+\begin{equation}\label{grow}
+|X+B|\ge|X|+b\quad\text{whenever }|X|\ge2\text{ and }|X+B|\le d-2 .
+\end{equation}
+For $1\le j\le h-1$ the sets $jB$ and $-(h-j)B$ are disjoint, because $0\notin hB$. So $|jB|\le d-b\le d-2$, and (\ref{grow}) gives $|jB|\ge jb$ by induction on $j$. For $j=h-1$ we get $hb\le d$. But $d=h(b-1)+g\le hb$. So $d=hb$. Then $|jB|=jb$ for $1\le j\le h-1$, because $|jB|+|(h-j)B|\le d$. In particular $|2B|=2b$.
+
+\emph{If $h$ is even}, then $\lbrace0\rbrace$, $\frac h2B$ and $-\frac h2B$ are pairwise disjoint, so $d\ge1+2\cdot\frac h2b=1+d$, a contradiction. \emph{If $h$ is odd and $d$ is even}, then $q(2)=1$, so $V(d)\ge\frac12$, and $b=d/h\le d/2$. So from now on $d$, $h$, $b$ and the orders of all subgroups are odd, and $d\ge3b$.
+
+\subsection*{Step 8: $b=3$}
+Let $B=\lbrace x,y,z\rbrace$. If $h=3$, then $|3B|\le d-1=8$, and if $h\ge5$, then $|3B|=9$. But there are $10$ ways to choose three elements of $B$ with repetitions. So two of the sums agree. This gives $ix+jy+kz=0$ with integers $i,j,k$ that are not all $0$, have sum $0$ and are at most $3$ in absolute value. Up to order and sign, $(i,j,k)$ is one of the following.
+\begin{itemize}
+\item $(1,-1,0)$ or $(2,-2,0)$. This is impossible, because $d$ is odd.
+\item $(1,1,-2)$. Then $B$ is a progression.
+\item $(1,2,-3)$. Then $B=\lbrace z-2r,z,z+r\rbrace$ with $r=y-z$, a progression with one gap.
+\item $(3,-3,0)$. Then $x-y$ has order $3$. Let $H$ be the subgroup of order $3$. It is proper and $B$ is not in one coset. So $B$ meets two cosets, there are $6-3=3$ holes, and Claim 2 applies.
+\end{itemize}
+In the second and third cases $r$ generates $\Z_d$ because of Step 2, and Step 3 applies.
+
+\subsection*{Step 9: $b\ge5$, and an atom has two elements}
+Since $|B+B|=2b\le d-2$, $B$ is a test set for itself. With (\ref{grow}), an atom $A$ for $B$ has $\kappa=b$. Let $a=|A|$. If $A$ is a coset of $H$, then $|B+H|=|H|+b$, so there are exactly $|H|$ holes, and Claim 2 applies. So let $A$ not be a coset. We show $a=2$.
+
+Suppose $a\ge3$. The set $T=\pm B$ satisfies $|T+T|=|T|+\kappa$. By (A1), $2a+b\le d$, and $3b\le d$. So $2b+a\le d$: if $a\le b$ it is at most $3b$, and if $a>b$ it is less than $2a+b$. So (A2) applies with $X=T$: a translate of $A$ with two elements in $T$ is contained in $T$. For $x\in A$ let
+\[O_x=\lbrace p\in T:\ p-x+A\not\subseteq T\rbrace .\]
+The translate $p-x+A$ contains $p$. So for every $y\in A$ with $y\ne x$, and every $p\in T$, we have $p\in O_x$ exactly if $p-x+y\notin T$. Hence $|\lbrace x,y\rbrace+T|=b+|O_x|$. As $\lbrace x,y\rbrace$ is smaller than the atom, this is at least $b+3$. So $|O_x|\ge3$.
+
+If $y\ne x$, then $O_x+y$ lies in $W=(A+T)\setminus(x+T)$, and $|W|=(a+b)-b=a$. So $W$ contains the translates of $A\setminus\lbrace x\rbrace$ by three elements of $O_x$. By (A3), $3(a-1)-3\le a$, so $a=3$. Let $A=\lbrace x,y,z\rbrace$. Now $|W|=3$ and $|O_x|\ge3$ give $O_x+y=W=O_x+z$. So a set with three elements does not change under translation by $y-z$, and $3(y-z)=0$. The same holds for the other pairs. So $A$ is a coset of the subgroup of order $3$, a contradiction.
+
+\subsection*{Step 10: $b\ge5$, end of the proof}
+By Step 9 there is $r\ne0$ with $|\lbrace0,r\rbrace+B|=b+2$. So exactly two $p\in B$ satisfy $p+r\notin B$. Let $R$ be the subgroup generated by $r$.
+
+\medskip
+\emph{First let $R=\Z_d$.} We may take $r=1$. Then $B$ consists of two blocks of consecutive residues. After a translation $B=[0,u]\cup[s,s+v]$ with $u+v+2=b$. As $b$ is odd we may assume $u>v$. By a reflection we may assume that the gap between $u$ and $s$, of length $w=s-u-1\ge1$, is not longer than the other one. So $2w\le d-b$. The set $2B$ is the union of
+\[I_1=[0,2u],\qquad I_2=[s,s+u+v],\qquad I_3=[2s,2s+2v],\]
+and it has $2b\le d-b$ elements.
+
+\emph{Case $2s+2v<d$.} The gap between $I_1$ and $I_2$ has length $w-u$ (if positive), and the one between $I_2$ and $I_3$ has length $w-v$. So $2B$ has $2b+2w-1$ elements if $w\le v$, it has $2b+w+v-1$ if $v<w\le u$, and $3b-3$ if $w>u$. This must be $2b$. So $w=1$ and $v=0$. Then $B=[0,u]\cup\lbrace u+2\rbrace$ is a progression with one gap, and Step 3 applies.
+
+\emph{Case $2s+2v\ge d$.} Let $t=d-2s$. Then $t\ge v-u$ because $2w\le d-b$, and $I_3=[-t,2v-t]$ modulo $d$.
+
+If $t\ge1$, then $I_1\cup I_3=[-t,2u]$. If $s\le2u$, this block and $I_2$ overlap or touch, so $2B$ is everything or has $d+b-1-s$ elements. The first is false. The second gives $d-s=b+1$, so $s+t=b+1$ and $d<2(b+1)$, against $d\ge3b$. If $s>2u$, then $I_2$ is disjoint from $[-t,2u]$, and $2B$ has $2u+t+b$ elements. So $u+t=v+2$, which means $t=1$ and $u=v+1$. Now $d=2s+1$. With $r'=s+1$ we have $2r'=1$ and $s=-r'$. So $[0,u]$ consists of the multiples $0,2,\dots,2v+2$ of $r'$, and $[s,s+v]$ of $-1,1,\dots,2v-1$. Together they form a progression with one gap, and Step 3 applies.
+
+If $t\le0$, then $I_3\subseteq I_1$, because $2v-t\le u+v<2u$. If $s\le2u$, then $2B=[0,s+u+v]$ is everything or has $s+b-1$ elements. So $s=b+1$ and $d\le2b+2$, against $d\ge3b$. If $s>2u$, then $I_1$ and $I_2$ are disjoint, and $2B$ has $2u+b$ elements. So $u=v+2$, but $u+v=b-2$ is odd, a contradiction.
+
+\medskip
+\emph{Now let $R\ne\Z_d$}, and let $m=|R|$. We use Step 4 with $H=R$. If the two elements $p$ are in the same coset of $R$, all other cosets that $B$ meets are full, there are at most $m-1$ holes, and Claim 1 applies. Otherwise there are two cosets $c_1,c_2$ in which $B$ has a block $\lbrace x_i,x_i+r,\dots,x_i+(s_i-1)r\rbrace$ of $s_i$ elements, and all others are full. So $b=(\beta-2)m+s_1+s_2$, and there are $2m-s_1-s_2$ holes. If $s_1+s_2>m$, Claim 1 applies. If $s_1+s_2=m$, Claim 2 applies. So let $s_1+s_2<m$.
+
+If $0\notin h(E\setminus\lbrace c_1\rbrace)$ or $0\notin h(E\setminus\lbrace c_2\rbrace)$, use (Q). Otherwise $0$ has a representation without $c_1$. By (F) it uses no full coset. So it is $c_2+\dots+c_2$, and $hc_2=0$. In the same way $hc_1=0$. The sums of $h$ elements of the $i$-th block are $hx_i+jr$ with $0\le j\le h(s_i-1)$. They lie in $R$ and are not all of $R$. So $h(s_i-1)\le m-2$.
+
+Let $D=d/m$ and $\tau=D-h(\beta-2)$. From $d=hb$ we get $\tau m=h(s_1+s_2)$. As $h$ and $D$ give $0$ when multiplied with $c_1$ and $c_2$, so does $\tau$. Since $c_1-c_2\ne0$ has odd order, $\tau\ge3$. Hence
+\[3m\le h(s_1+s_2)\le2(m-2)+2h .\]
+So $m<2h$, and then $h(s_i-1)<2h$ gives $s_i\le2$. If $s_1=s_2=1$, then $\tau m=2h$. As $\tau x_1\in R$, we get $2hx_1=m\tau x_1=0$, so $hx_1=0$, a contradiction. Otherwise some $s_i=2$, so $h\le m-2$ and $\tau m\le4h<4m$. So $\tau=3$, and $3m$ is $3h$ or $4h$. The first is false because $h<m$, and the second because $m$ is odd. This contradiction proves $P(d)$ and Theorem \ref{F5}. \qed
 
 \section{What was checked, and how}\label{checks}
 \begin{itemize}
-\item \textbf{Lean.} The proof assistant Lean~4 (version 4.37.1, with Mathlib) has checked Theorems \ref{F22} and \ref{G55} in full, for every $n$, with both the upper and the lower bounds. Kneser's theorem for finite abelian groups is not in that version of Mathlib, so it is proved in the files. For Theorem \ref{F22} the Lean proof of the upper bound differs from the one above: it applies Kneser's theorem to $S+S$ instead of quoting Theorem F.6. Lean has also checked that Conjectures F.190 and D.38 are false, including both infinite families: $\dim(\Z_n,m)\ge k$ in Theorem \ref{F190}, and $\rho\le4s<4s+1=u$ in Theorem \ref{D38}. It has \emph{not} checked Theorem \ref{F5}, the corrected formula in Theorem \ref{D38}, or the exact values of $\dim$ and $\rho$ in the two families.
-\item \textbf{Review.} A second Claude agent, which had not seen the proofs before, re-derived them line by line. It found one gap, in the first case of Step 4 with $|H|=2$, and repaired it. The repaired proof is the one above. After that, the text was reorganized for this paper. A third agent then read the text, re-derived every step and found no gap. The short proof of Lemma \ref{sym} was found after that review. It replaces a longer one that used \cite{G}.
+\item \textbf{Lean.} The proof assistant Lean~4 (version 4.37.1, with Mathlib) has checked Theorems \ref{F5}, \ref{F22} and \ref{G55} in full, for all $n$ and $h$, with both the upper and the lower bounds. It has checked that Conjectures F.190 and D.38 are false, including both infinite families, and the correct formula in Theorem \ref{D38}. For Theorem \ref{F190} it has checked $\dim(\Z_n,m)\ge k$, which is what refutes the conjecture, but not the equality. Nothing is assumed: Kneser's theorem is not in that version of Mathlib, so it is proved in the files. For Theorem \ref{F22} the Lean proof of the upper bound differs from the one above. It applies Kneser's theorem to $S+S$ instead of quoting Theorem F.6.
+\item \textbf{Review.} An earlier version of this paper proved Theorem \ref{F5} with a structure theorem from a preprint \cite{G}. Two Claude agents checked that version line by line. The proof given here does not need the preprint. It was found later, by another Claude agent, and it was checked in Lean. The text above was written from the notes to that Lean proof, and a further Claude agent then re-derived it line by line.
 \item \textbf{Computation.} For Theorem \ref{F5}, an exhaustive search for $n\le48$ and $3\le h\le48$ covered every case in which the two bounds of Theorem F.6 differ, and agreed. For Theorem \ref{D38}, the formula was compared with exact values for $n\le30$ and $2\le s\le6$, and agreed. Among $s\ge2$, Matzke's formula first fails at $n=22$.
 \item \textbf{Earlier work.} We searched arXiv, GitHub and the web on December 26, 2026, and found no earlier answer to these five conjectures. Some databases could not be searched, so an earlier answer may exist.
 \end{itemize}
@@ -228,5 +281,6 @@ h(|B_0|-1)=(1+s)f-g .
 \bibitem{BM} B. Bajnok, R. Matzke, \emph{The maximum size of $(k,l)$-sum-free sets in cyclic groups}, \href{https://arxiv.org/abs/1809.01767}{arXiv:1809.01767}, 2018.
 \bibitem{CGKL} S. Cambie, J. Gao, Y. Kim, H. Liu, \emph{The Erd\H{o}s distinct subset sums problem in a modular setting}, \href{https://arxiv.org/abs/2308.03748}{arXiv:2308.03748}, 2023.
 \bibitem{G} D. J. Grynkiewicz, \emph{Iterated sumsets and subsequence sums}, \href{https://arxiv.org/abs/1709.09285}{arXiv:1709.09285}, 2017.
+\bibitem{H} Y. O. Hamidoune, \emph{Topology of Cayley graphs applied to inverse additive problems}, \href{https://arxiv.org/abs/1011.1797}{arXiv:1011.1797}, 2010.
 \end{thebibliography}
 \end{document}
