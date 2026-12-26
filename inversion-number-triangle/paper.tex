@@ -1,0 +1,139 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem*{conjecture}{Conjecture 1.15 of \cite{A}}
+\DeclareMathOperator{\inv}{inv}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\tri}{\triangle}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\T}{^{\mathsf T}}
+\title[The inversion number of an iterated construction]{The inversion number of an iterated tournament construction}
+\author{nogueira6767}
+\date{Draft, December 26, 2026. Not checked by a human expert.}
+\begin{document}
+\begin{abstract}
+Inverting a set $X$ of vertices in a directed graph means reversing every arc with both ends in $X$. The inversion number is the smallest number of inversions that removes all directed cycles. Aubian, Havet, H\"orsch, Klingelhoefer, Nisse, Rambaud and Vermande defined an operation $\tri$ that adds two vertices to a graph, and conjectured the inversion number of the graphs $\tri^k(TT_1)$ and $\tri^k(TT_2)$. We prove that it is $k$. The published conjecture says $k+1$, which is off by one. More generally, $\inv(\tri^k(D))=k$ for every nonempty finite acyclic oriented graph $D$. The proof has been checked in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+An \emph{oriented graph} is a graph in which every edge has been given a direction. A directed edge is called an \emph{arc}. The graph is \emph{acyclic} if one can never return to the start by following arcs. A \emph{tournament} is an oriented graph with an arc between any two vertices.
+
+To \emph{invert} a set $X$ of vertices is to reverse every arc that has both ends in $X$. The \emph{inversion number} $\inv(D)$ is the smallest number of sets that we can invert, one after another, to make $D$ acyclic. For example, a directed triangle has inversion number $1$: invert the two ends of one of its arcs.
+
+It is known that some tournaments with $n$ vertices have an inversion number close to $n$, but the proofs use random tournaments. It is harder to name a tournament and prove that its inversion number is large. Aubian et al.\ \cite{A} suggested the following construction. For an oriented graph $D$, let $\tri(D)$ be obtained from $D$ by adding two new vertices $u,v$ with the arcs
+\[x\to u\ \text{ for all }x\in D,\qquad u\to v,\qquad v\to x\ \text{ for all }x\in D .\]
+Let $\tri^k(D)$ be the result of doing this $k$ times, and let $TT_n$ be the acyclic tournament with $n$ vertices.
+
+\begin{conjecture}
+$\inv(\tri^k(TT_1))=\inv(\tri^k(TT_2))=k+1$.
+\end{conjecture}
+
+\noindent\textbf{The value is off by one.} Inverting $\lbrace u,v\rbrace$ makes $u$ a sink and $v$ a source, and neither can then lie on a cycle. So $\inv(\tri(D))\le\inv(D)+1$, and $\inv(\tri^k(D))\le k$ if $D$ is acyclic. For example, $\tri(TT_1)$ is a directed triangle, with inversion number $1$ and not $2$. We think that the authors meant $k$. Their Proposition 5.1 says that $\inv(\tri(D))=\inv(D)+1$ if $\inv(D)\le1$, which agrees with $k$ for $k=1,2$. The journal version \cite{A} also has $k+1$. We prove the conjecture with the value $k$, for a larger class of graphs.
+
+\begin{theorem}\label{main}
+Let $D$ be an acyclic oriented graph with a finite number of vertices, at least one. Then $\inv(\tri^k(D))=k$ for every $k\ge0$.
+\end{theorem}
+
+\noindent\textbf{What was known.} In \cite{A} the conjecture was checked by computer for $k\le5$, and a lower bound of $k/2-1$ was proved for $\inv(\tri^{k-1}(TT_2))$. The authors also showed that $\inv(\tri(D))=\inv(D)+1$ fails for some $D$ that are not acyclic. So Theorem \ref{main} cannot be proved by adding $1$ at each step for a general graph.
+
+The tournament $\tri^k(TT_1)$ has $n=2k+1$ vertices and inversion number $(n-1)/2$. It is not the first explicit family with this property. In July 2026, Mao \cite{M} proved the older conjecture that $\lfloor(n-1)/2\rfloor$ is the inversion number of the tournament obtained from $TT_n$ by reversing the arcs of its Hamiltonian path. Both proofs use linear algebra modulo $2$, but the arguments are different.
+
+\medskip
+\noindent\textbf{Idea of the proof.} A sequence of inversions that makes a graph acyclic gives a symmetric matrix of zeros and ones. The rank of this matrix modulo $2$ is at most the number of inversions. We remove the two outermost vertices by a step of Gaussian elimination. The rank goes down by a known amount, and the matrix that is left again belongs to a graph of the same kind, with its vertices in a new order. So the rank is at least $k$ by induction.
+
+\medskip
+\noindent\textbf{How this paper was made.} The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert has reviewed them. Section \ref{checks} says what was checked and how.
+
+\section{From inversions to matrices}
+All matrices have entries in $\F$, the integers modulo $2$. For a statement $P$ let $[P]$ be $1$ if $P$ is true and $0$ otherwise.
+
+Let $T$ be an oriented graph, $<$ a linear order on its vertices, and $M$ a symmetric matrix with rows and columns indexed by the vertices. We say that $M$ \emph{fits} $(T,<)$ if
+\[M_{xy}=[y<x]\qquad\text{for every arc }x\to y .\]
+So $M_{xy}=1$ if the arc points backward in the order. The diagonal entries, and the entries for pairs without an arc, are free.
+
+\begin{lemma}\label{fit}
+If $\inv(T)=\ell$, then some matrix of rank at most $\ell$ fits $(T,<)$ for some order $<$.
+\end{lemma}
+\begin{proof}
+Let inverting $X_1,\dots,X_\ell$ make $T$ acyclic. Choose an order in which all arcs of the resulting graph point forward. Let $M_{xy}$ be the number of $i$ with $x,y\in X_i$, modulo $2$. An arc between $x$ and $y$ was reversed exactly if $M_{xy}=1$. This means that it was pointing backward at the start. So $M$ fits $(T,<)$. It is a sum of $\ell$ matrices $e_ie_i\T$, where $e_i$ is the vector with entries $[x\in X_i]$. So its rank is at most $\ell$.
+\end{proof}
+
+We use two simple tools.
+
+\medskip
+\noindent\textbf{Elimination.} Let $S$ be a set of vertices for which the submatrix $M[S]$ with rows and columns in $S$ is invertible. For $x,y\notin S$ put
+\[M'_{xy}=M_{xy}+M_{xS}\,M[S]^{-1}M_{Sy},\]
+where $M_{xS}$ is row $x$ of $M$ restricted to $S$, and $M_{Sy}$ is column $y$ restricted to $S$. Then $\rk M=|S|+\rk M'$. If we also delete some rows and columns of $M'$, the rank does not go up.
+
+\medskip
+\noindent\textbf{Reordering.} Let $M$ fit $(T,<)$. Cut the order into consecutive blocks $Q_1<Q_2<\cdots$ and change $M$ as follows.
+\begin{itemize}
+\item If we add $1$ to all entries within one block, the result fits the order in which this block is reversed.
+\item If we add $1$ to some entries between blocks, for all pairs $(x,y)$ or for none in each pair of blocks, the result fits a new order of the blocks, provided there is one in which exactly the chosen pairs of blocks have changed places.
+\end{itemize}
+
+\section{Proof of the theorem}
+We have seen that $\inv(\tri^k(D))\le k$. By Lemma \ref{fit}, the other inequality follows from the next statement.
+
+\begin{lemma}\label{rank}
+Let $D$ be an oriented graph with at least one vertex, $k\ge0$, and let $M$ fit $(\tri^k(D),<)$ for some order $<$. Then $\rk M\ge k$.
+\end{lemma}
+\begin{proof}
+We use induction on $k$. For $k=0$ there is nothing to show. Let $k\ge1$, and assume the lemma for all smaller values. Let $u,v$ be the two vertices added in the last step. For the vertices $x$ of $\tri^{k-1}(D)$, the arcs $x\to u$, $v\to x$ and $u\to v$ give
+\[M_{xu}=a_x:=[u<x],\qquad M_{xv}=b_x:=[x<v],\qquad M_{uv}=[v<u] .\]
+We regard $a$ and $b$ as column vectors.
+
+\medskip
+\noindent\textbf{Case 1: $M_{uu}=1$ or $M_{vv}=1$.} Let $M_{uu}=1$. Eliminate $S=\lbrace u\rbrace$ and delete the row and column of $v$. The new matrix is $M+aa\T$ on the vertices of $\tri^{k-1}(D)$. So $1$ was added to all entries within the block of the vertices after $u$. By reordering, the new matrix fits $\tri^{k-1}(D)$, and $\rk M\ge1+(k-1)$. If $M_{vv}=1$, do the same with $v$, $b$ and the block of the vertices before $v$.
+
+\medskip
+\noindent\textbf{Case 2: $M_{uu}=M_{vv}=0$ and $v<u$.} Then $M_{uv}=1$. Eliminate $S=\lbrace u,v\rbrace$. The new matrix is $M'=M+ab\T+ba\T$. Compare it with $N=M+aa\T+bb\T$. Their difference is
+\[ab\T+ba\T+aa\T+bb\T=(a+b)(a+b)\T,\]
+which has rank at most $1$. In $N$, $1$ was added within the block of the vertices before $v$ and within the block of the vertices after $u$. These blocks are disjoint because $v<u$. So $N$ fits $\tri^{k-1}(D)$ with both blocks reversed, and $\rk N\ge k-1$ by induction. Hence
+\[\rk M=2+\rk M'\ge2+(k-1)-1=k .\]
+
+\medskip
+\noindent\textbf{Case 3: $M_{uu}=M_{vv}=0$ and $u<v$.} First let $k=1$, and let $x$ be a vertex of $D$. Then $u<x$ or $x<v$, so $a_x=1$ or $b_x=1$. Hence $M\ne0$ and $\rk M\ge1$.
+
+Now let $k\ge2$. Let $w$ be the vertex called $v$ in the step before the last. So $w\to x$ for all $x$ in $C=\tri^{k-2}(D)$, and $w$ is a vertex of $\tri^{k-1}(D)$. Put
+\[f_x=M_{xw}=[x<w]\quad(x\in C),\qquad d=M_{ww} .\]
+From here on, $a$, $b$ and $f$ are restricted to $C$.
+
+\emph{Let $u<w$.} Then $M_{uw}=a_w=1$, so $M[\lbrace u,w\rbrace]=\bigl(\begin{smallmatrix}0&1\\1&d\end{smallmatrix}\bigr)$ is invertible, with inverse $\bigl(\begin{smallmatrix}d&1\\1&0\end{smallmatrix}\bigr)$. Eliminate $u,w$ and delete $v$. On $C$ the new matrix is
+\[M'=M+af\T+fa\T+d\,aa\T .\]
+Cut $C$ into the blocks $Q_1$ (before $u$), $Q_2$ (between $u$ and $w$) and $Q_3$ (after $w$). On these blocks $(a,f)$ is $(0,1)$, $(1,1)$ and $(1,0)$.
+\begin{itemize}
+\item If $d=0$, then $1$ was added between any two different blocks and nowhere else. So $M'$ fits the order $Q_3,Q_2,Q_1$.
+\item If $d=1$, then $1$ was added between $Q_1$ and $Q_2$, between $Q_1$ and $Q_3$, within $Q_2$ and within $Q_3$. So $M'$ fits the order $Q_2,Q_3,Q_1$ with $Q_2$ and $Q_3$ reversed.
+\end{itemize}
+
+\emph{Let $w<u$.} Then $w<v$, so $M_{vw}=b_w=1$. Eliminate $v,w$ and delete $u$. On $C$ the new matrix is $M'=M+bf\T+fb\T+d\,bb\T$. Cut $C$ into the blocks $Q_1$ (before $w$), $Q_2$ (between $w$ and $v$) and $Q_3$ (after $v$). On these blocks $(b,f)$ is $(1,1)$, $(1,0)$ and $(0,0)$.
+\begin{itemize}
+\item If $d=0$, then $1$ was added only between $Q_1$ and $Q_2$. So $M'$ fits the order $Q_2,Q_1,Q_3$.
+\item If $d=1$, then $1$ was added within $Q_1$ and within $Q_2$. So $M'$ fits the order $Q_1,Q_2,Q_3$ with $Q_1$ and $Q_2$ reversed.
+\end{itemize}
+
+In all four situations $M'$ fits $\tri^{k-2}(D)$ for some order. By induction $\rk M\ge2+(k-2)=k$.
+\end{proof}
+
+This proves Theorem \ref{main}. The lower bound $\inv(\tri^k(D))\ge k$ holds for every $D$ with at least one vertex. Only the upper bound needs $D$ to be acyclic.
+
+\section{What was checked, and how}\label{checks}
+\begin{itemize}
+\item \textbf{Lean.} The proof assistant Lean~4 (version 4.37.1, with Mathlib) has checked Theorem \ref{main} in full, with no unproved assumptions. It has also checked that the printed value $k+1$ is wrong for every $k$. The Lean proof follows the same steps as the proof above.
+\item \textbf{Computation.} A program computed the inversion number of $\tri^k(TT_1)$ from the definition for $k\le3$ and found $k$. It also tested the new orders in Cases 1 to 3, for all orders of the vertices if $k=2,3$ and for $20000$ random orders each if $k=5,8$.
+\item \textbf{Review.} Claude compared the written proof with the Lean proof step by step. No separate reviewer has read it.
+\item \textbf{The source.} That the authors meant $k$ and not $k+1$ is our reading. They have not confirmed it.
+\item \textbf{Earlier work.} We searched arXiv, GitHub and the web on December 26, 2026, and found no earlier proof. Some databases could not be searched, so an earlier proof may exist.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{A} G. Aubian, F. Havet, F. H\"orsch, F. Klingelhoefer, N. Nisse, C. Rambaud, Q. Vermande, \emph{Problems, proofs, and disproofs on the inversion number}, \href{https://arxiv.org/abs/2212.09188v3}{arXiv:2212.09188v3}, 2022. Published in Electron. J. Combin. 32(1) (2025), P1.42, where the conjecture has the numbers 15 and 27. Numbers of results refer to the arXiv version.
+\bibitem{M} Y. Mao, \emph{The inversion number of a path-reversed tournament: Resolving a conjecture of Belkhechine, Bouaziz, Boudabbous, and Pouzet}, \href{https://arxiv.org/abs/2607.13829v1}{arXiv:2607.13829v1}, 2026.
+\end{thebibliography}
+\end{document}
