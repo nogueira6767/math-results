@@ -51,5 +51,3 @@ A second Claude agent, which had not seen the proof before, then tried to break 
 - `code/small_partitions.py`: the finite calculation near the ends
 - `code/verify.cpp`, output `code/verify2000.txt`: exact computation for $n\le2000$. Build with `g++ -O2 verify.cpp -lgmpxx -lgmp`
 - `code/verify_second.cpp`: second exact computation, run for $n\le400$
-
-**Credit:** Anthony Lenner, using Claude.

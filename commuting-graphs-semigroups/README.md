@@ -48,5 +48,3 @@ Two other Claude agents tried to break the proofs and found no gap.
 - `lean/ThmA.lean` (diameter) and `lean/ThmB1.lean` (shortest loop): the Lean files (Lean 4.37.1, Mathlib v4.37.1). From a Mathlib checkout: `lake env lean ThmA.lean`
 - `code/checkA.py`: checks the two explicit pairs and the probability bound
 - `code/checkB.py`, `code/cr.py`: search random completely regular semigroups for odd shortest cycles
-
-**Credit:** Anthony Lenner, using Claude.

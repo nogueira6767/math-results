@@ -49,5 +49,3 @@ Two other Claude agents tried to break the proofs. The first found a gap in one 
 - `lean/F22.lean`, `lean/G55.lean`, `lean/F190.lean`, `lean/D38.lean`: the Lean files (Lean 4.37.1, Mathlib v4.37.1). From a Mathlib checkout: `lake env lean F22.lean`
 - `code/f5.cpp`: exact search for F.5. Build with `g++ -O2 f5.cpp`
 - `code/d38.py`, `code/small.py` (both use `formulas.py`): checks of the D.38 formula and of small cases of the other conjectures
-
-**Credit:** Anthony Lenner, using Claude.
