@@ -1,0 +1,153 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{question}{Question}
+\DeclareMathOperator{\dom}{dom}
+\title[Two questions on commuting graphs]{Two questions on commuting graphs of semigroups}
+\author{nogueira6767}
+\date{Draft, December 26, 2026. Not checked by a human expert.}
+\begin{document}
+\begin{abstract}
+The commuting graph of a semigroup joins two noncentral elements when they commute. We answer two published questions about it. First, for every odd composite $n$, the commuting graph of the symmetric inverse semigroup on $n$ points has diameter $5$. This settles a question of Ara\'ujo, Bentz and Konieczny, who showed that the diameter is $4$ or $5$. Second, if the commuting graph of a finite completely regular semigroup has a cycle, then the length of its shortest cycle is $3$ or even. This answers a question of Paulista.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A \emph{semigroup} is a set with an associative multiplication. Two elements $a,b$ \emph{commute} if $ab=ba$, and an element is \emph{central} if it commutes with all others. The \emph{commuting graph} of a semigroup has the noncentral elements as its vertices, and two different vertices are joined when they commute. The graph records how far the semigroup is from being commutative. Its \emph{diameter} is the largest distance between two vertices, and its \emph{girth} is the length of a shortest cycle.
+
+\medskip
+\noindent\textbf{Diameter.} Let $I_n$ be the semigroup of all one-to-one maps between subsets of $\lbrace1,\dots,n\rbrace$, with composition where it is defined. It is called the \emph{symmetric inverse semigroup}. Its central elements are the empty map $0$ and the identity $1$. Ara\'ujo, Bentz and Konieczny \cite{ABK} studied the commuting graph $\mathcal G(I_n)$. For odd composite $n$ they showed that the diameter is $4$ or $5$, and that it is $5$ when $n$ is a power of a prime. They asked:
+
+\begin{question}[end of Section 6 of \cite{ABK}]
+Let $n\ge15$ be odd and divisible by at least two primes. Are there $n$-cycles $\alpha,\beta$ in $I_n$ at distance $5$?
+\end{question}
+
+\begin{theorem}\label{A}
+For every odd composite $n$ there are $n$-cycles $\alpha,\beta$ at distance $5$ in $\mathcal G(I_n)$. So the diameter of $\mathcal G(I_n)$ is $5$.
+\end{theorem}
+
+The proof takes $\alpha$ and $\beta$ at random and shows that they work with positive probability. The closest related result we know is a theorem of Eberhard and Garzoni \cite{EG}: two random permutations with given cycle types, without too many fixed points or $2$-cycles, almost surely generate at least the alternating group. It may give Theorem \ref{A} for large $n$ with few prime divisors. We need every odd composite $n$, so we use a direct count with explicit constants.
+
+\medskip
+\noindent\textbf{Girth.} A semigroup is \emph{completely regular} if every element lies in a subgroup. Paulista \cite{P} showed that the commuting graph of a finite completely regular semigroup can have girth $4,6,8,\dots$, and asked (Problem 7.3) whether every odd number $\ge3$ is also possible.
+
+\begin{theorem}\label{B}
+If the commuting graph of a finite completely regular semigroup has a shortest cycle of length $g\ge5$, then $g$ is even.
+\end{theorem}
+Girth $3$ does occur, for example for the alternating group $A_4$, where the three elements of order $2$ commute. So the possible girths are $3,4,6,8,\dots$, or infinite when there is no cycle.
+
+Part of Theorem \ref{B} was known. A note in a public repository \cite{Q}, from October 2026, proves it for bands (semigroups in which $x^2=x$ for all $x$). For completely regular semigroups whose graph has no triangle, it shows that the noncentral idempotents alone form no odd cycle, and that an odd cycle would contain at least two elements that are not idempotent. It also contains Step 1 below. It leaves the general case open. Our Step 2 is a different argument about idempotents, and Steps 3 to 5 close the remaining case.
+
+\medskip
+\noindent\textbf{How this paper was made.} The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert has reviewed them. Section \ref{checks} says what was checked and how.
+
+\section{The diameter of $\mathcal G(I_n)$}
+By Proposition 6.13 of \cite{ABK} the diameter is at most $5$ for odd composite $n$. So we only need two $n$-cycles at distance at least $5$.
+
+\subsection*{Step 1: a condition on two permutations}
+Let $\alpha,\beta$ be $n$-cycles, and suppose their distance is at most $4$. By Lemma 6.4 of \cite{ABK}, every element of $I_n$ other than $0,1$ that commutes with an $n$-cycle is a power of it. So there are powers $\alpha^i\ne1$ and $\beta^j\ne1$ and an element $c\ne0,1$ commuting with both. (If the path is shorter, repeat vertices.) A suitable power of $\alpha^i$ has prime order, and generates the same group as $g=\alpha^{n/p}$ for a prime $p\mid n$. In the same way we get $h=\beta^{n/q}$ for a prime $q\mid n$. Then $c$ commutes with $g$ and $h$, so with the group $H$ that they generate. Note that $g$ consists of $n/p$ cycles of length $p$, and $h$ of $n/q$ cycles of length $q$.
+
+The domain of $c$ is mapped to itself by $H$. Suppose $H$ is \emph{transitive}, that is, it can move any point to any other. Then the domain is everything, so $c$ is a permutation. A permutation that commutes with a transitive group and fixes a point fixes all points. So all cycles of $c$ have the same length, and some power of $c$ consists of $n/r$ cycles of length $r$ for a prime $r\mid n$. We say that such a permutation has type $r^{n/r}$.
+
+So $\alpha$ and $\beta$ have distance $5$ if for all primes $p,q\mid n$ the following two failures do \emph{not} happen, where $g=\alpha^{n/p}$, $h=\beta^{n/q}$ and $H=\langle g,h\rangle$:
+\begin{enumerate}
+\item[(F1)] $H$ is not transitive;
+\item[(F2)] some permutation of type $r^{n/r}$, with $r\mid n$ prime, commutes with $H$.
+\end{enumerate}
+
+\subsection*{Step 2: random cycles}
+Choose $\alpha,\beta$ independently and uniformly among all $n$-cycles. Then $g$ and $h$ are independent, and uniform among permutations of type $p^{n/p}$ and $q^{n/q}$. There are $N_p=n!/((n/p)!\,p^{n/p})$ permutations of type $p^{n/p}$.
+
+\medskip
+\noindent\textbf{Failure (F1).} If $H$ is not transitive, it preserves a set of some size $k$ with $1\le k\le n/2$, and $k$ is a multiple of $p$ and of $q$. The probability that $g$ preserves a given $k$-set is $\binom{n/p}{k/p}/\binom nk$. So the probability of (F1) is at most
+\[\sum_k\binom{n/p}{k/p}\binom{n/q}{k/q}\Big/\binom nk .\]
+Since $\binom{n/p}{k/p}^p\le\binom nk$ (Vandermonde), each term is at most $\binom nk^{-(1-1/p-1/q)}$.
+\begin{itemize}
+\item If $p=q=3$, the term $k=3$ equals $\frac{2n}{3(n-1)(n-2)}$. Each of the others, at most $n/6$ in number, is at most $\binom n6^{-1/3}\le(6/n)^2$. The total is at most $\frac{2n}{3(n-1)(n-2)}+\frac6n$.
+\item If $p=q\ge5$, there are at most $n/10$ terms, each at most $\binom n5^{-3/5}\le(5/n)^3$. The total is at most $12.5/n^2$.
+\item If $p\ne q$, then $k\ge15$. There are at most $n/30$ terms, each at most $\binom n{15}^{-7/15}\le(15/n)^7$. There are none if $n<45$, because $k\ge pq$ and $k\le n/2$ force $n\ge3pq$.
+\end{itemize}
+
+\noindent\textbf{Failure (F2).} Fix a prime $r\mid n$, put $m=n/r$, and let $c$ have type $r^m$. Let $A_p$ be the number of permutations of type $p^{n/p}$ that commute with $c$. Such a permutation permutes the $m$ cycles of $c$. It moves them in groups of $p$, with $r^{p-1}$ choices for each group, or maps a cycle of $c$ to itself. The latter is possible only if $p=r$, with $p-1$ choices. Therefore
+\[A_p=m!\cdot\Bigl(\text{coefficient of }z^m\text{ in }\exp\bigl(\varepsilon(p-1)z+r^{p-1}z^p/p\bigr)\Bigr),\]
+where $\varepsilon=1$ if $p=r$ and $\varepsilon=0$ otherwise. A coefficient of a power series with nonnegative coefficients is at most the value of the series at any $z_0>0$ divided by $z_0^m$. With $z_0=m^{1/p}r^{-(p-1)/p}$ this gives
+\[A_p\le m!\,r^m\,(n/e)^{-m/p}\,\delta_p,\qquad \delta_p=e^{\varepsilon(p-1)z_0}\le e^{\,n^{1/3}} ,\]
+because for $p=r$ we have $(p-1)z_0=\frac{p-1}p\,n^{1/p}$.
+The expected number of $c$ of type $r^m$ that commute with $H$ is $N_rA_pA_q/(N_pN_q)$. Using $\sqrt{2\pi k}\,(k/e)^k\le k!\le e\sqrt k\,(k/e)^k$, and $m,\,n/p,\,n/q\le n/3$, it is at most
+\[1.55\,n\,e^{2n^{1/3}}(n/e)^{-(n-m)(1-1/p-1/q)}\le1.55\,n\,e^{2n^{1/3}}(n/e)^{-2n/9},\]
+because $n-m\ge2n/3$ and $1-1/p-1/q\ge1/3$. The constant is $e^3\sqrt{(n/3)^3/(2\pi n)}=e^3n/\sqrt{54\pi}<1.55\,n$.
+
+\medskip
+\noindent\textbf{The sum.} At most $\omega=\lfloor\log_3n\rfloor$ primes divide $n$. The probability that some failure happens is at most
+\[\frac{2n}{3(n-1)(n-2)}+\frac6n+\frac{12.5\,\omega}{n^2}+\omega^2\frac n{30}\Bigl(\frac{15}n\Bigr)^7[n\ge45]+1.55\,\omega^3n\,e^{2n^{1/3}}\Bigl(\frac en\Bigr)^{2n/9}.\]
+At $n=33$ this is less than $0.26$, and at $n=45$ less than $0.19$. We may replace $\omega$ by $\log_3n$. Then every term decreases on $33\le n<45$ and on $n\ge45$. (For the last one, the derivative of its logarithm is $\frac3{n\ln n}+\frac1n+\frac23n^{-2/3}-\frac29\ln n<0$.) So the sum is less than $0.27$ for every $n\ge33$, and a good pair exists.
+
+\subsection*{Step 3: small $n$}
+The odd composite numbers below $33$ are $9,15,21,25,27$. For the prime powers $9,25,27$ the result is Theorem 6.16 of \cite{ABK}. For $n=15$ and $n=21$, number the points $0,1,\dots,n-1$ and take $\alpha=(0\;1\;2\cdots n-1)$ and
+\begin{align*}
+n=15:\quad&\beta=(0\;13\;3\;4\;5\;9\;14\;6\;11\;12\;2\;1\;8\;10\;7),\\
+n=21:\quad&\beta=(0\;18\;5\;1\;11\;9\;15\;3\;17\;4\;12\;16\;20\;19\;7\;6\;8\;2\;14\;10\;13).
+\end{align*}
+A computer check shows that neither failure happens for any $p,q$. This proves Theorem \ref{A}. \qed
+
+\section{The girth of completely regular semigroups}
+Let $S$ be a finite completely regular semigroup. For $x\in S$ let $x^{-1}$ be its inverse in the largest subgroup containing $x$, and $x^0$ the identity of that subgroup. Both are powers of $x$. We use the standard structure theorem: $S$ is a disjoint union of \emph{components}, each a completely simple semigroup. The component of $xy$ depends only on those of $x$ and $y$, and is the same for $yx$. For idempotents $e,f$ we write $e\le f$ if $ef=fe=e$. Two facts follow.
+\begin{enumerate}
+\item[(P1)] Two commuting idempotents in the same component are equal.
+\item[(P2)] If a component contains a central element $u$, then $u^0$ is its only idempotent, and the component is a group. (The element $u^0$ is a power of $u$, so it is central, and (P1) applies.)
+\end{enumerate}
+
+Let $C$ be a shortest cycle, of length $g\ge5$. Then the graph has no triangles and no $4$-cycles. We call two vertices \emph{adjacent} if they are joined. Each $x$ on $C$ has exactly two neighbors on $C$.
+
+\subsection*{Step 1. If $x\in C$, then $x=x^{-1}$, and if $x$ is not idempotent, then $x^0$ is central}
+The elements $x$ and $x^{-1}$ commute with the same elements. If they were different, they would form a triangle with a neighbor of $x$. So $x^2=x^0$. If $x\ne x^0$ and $x^0$ were not central, then $x$, $x^0$ and a neighbor of $x$ other than $x^0$ would form a triangle, because $x^0$ commutes with everything that $x$ commutes with.
+
+So the vertices of $C$ are of two types. \emph{Type I} are the idempotents. \emph{Type J} are the $x$ with $x\ne x^0$, where $x^0$ is central.
+
+\subsection*{Step 2. If $x,y\in C$ are adjacent and both of type I, then $x<y$ or $y<x$}
+The product $z=xy$ is idempotent and commutes with $x$ and $y$. If $z$ is $x$ or $y$, we are done. If it is neither and not central, then $x,y,z$ is a triangle. So suppose $z$ is central. By (P2) its component is a group with identity $z$.
+
+First, let $x',y'$ be idempotents in the components of $x$ and $y$. Then $x'z$ and $y'z$ are idempotents in the component of $z$, so both equal $z$. Also $x'y'$ lies in that component, so $x'y'=x'y'z=z$, and in the same way $y'x'=z$. If both components had a second idempotent, say $x'\ne x$ and $y'\ne y$, then $x,x',y,y'$ would all be noncentral by (P2), and $x,y,x',y'$ would be a $4$-cycle. (The two components are different by (P1).) So we may assume that $x$ is the only idempotent of its component, which is then a group with identity $x$.
+
+As $x$ is not central, choose $w$ with $xw\ne wx$. Let $D$ be the component of $xw$ and $wx$. It is not the component of $x$, because otherwise $xw=xwx=wx$. Let $u=xwx\in D$ and $f=u^0$. Then $xf=fx=f$, so $f<x$.
+The idempotent $f$ is not central. Otherwise $D$ is a group with identity $f$, and $xw=xwf=xfw=fw$ and in the same way $wx=wf=fw$, a contradiction.
+
+Now $yf=y(xf)=zf$ and $fy=(fx)y=fz=zf$, so $y$ commutes with $f$. Also $y\ne f$, since $xf=f$ is not central and $xy=z$ is. So $x,y,f$ is a triangle, a contradiction.
+
+\subsection*{Step 3. If $x\in C$ is of type J with $e=x^0$, and $n$ is a neighbor of $x$ on $C$, then $en=n$ and $xn=nx=n$}
+The element $ne$ commutes with $x$ and $n$. As there is no triangle, $ne$ is $x$, or central, or $n$.
+
+\emph{$ne=x$ is impossible.} Everything that commutes with $n$ commutes with $ne=x$. So the other neighbor of $n$ on $C$ would form a triangle with $x$ and $n$.
+
+\emph{$ne=c$ central, $c\ne n$, is impossible.} For $u\in Se$ we have $nu=neu=cu=uc=uen=un$, so $n$ commutes with all of $Se$. Let $m$ be the other neighbor of $x$ on $C$. By the previous case, applied to $m$, we have $me\ne x$. If $me=m$, then $m\in Se$, and $x,n,m$ is a triangle. So $me$ is central, and $m$ also commutes with all of $Se$. Choose $t$ with $xt\ne tx$. Then $x(te)=xt$ and $(te)x=tx$. So $te$ is a noncentral element of $Se$ that does not commute with $x$. Hence $te$ is not $x$, $n$ or $m$, and $n,x,m,te$ is a $4$-cycle, a contradiction.
+
+So $ne=n$. Next, $xn$ commutes with $x$ and $n$, so it is $x$, or central, or $n$. If $xn=x$, then $e=x\cdot x=x\cdot xn=en=n$ is central, a contradiction. If $xn=c$ is central, then $n=en=x\cdot xn=xc$, so everything that commutes with $x$ commutes with $n$, and the other neighbor of $x$ gives a triangle. So $xn=n$.
+
+\subsection*{Step 4. Two vertices of type J are not adjacent}
+Suppose $x,n\in C$ are adjacent and both of type J. By Step 3, used in both directions, $xn=n$ and $xn=nx=x$. So $x=n$, a contradiction.
+
+\subsection*{Step 5. The end of the proof}
+Give each edge of $C$ a direction: from type J to type I, and from the larger to the smaller idempotent. By Steps 2 and 4 every edge gets one. Suppose a vertex $y$ has an edge coming in from $v$ and an edge going out to $y'$. Then $y$ and $y'$ are idempotents with $y'<y$, and $vy=yv=y$ by Step 2 or Step 3. So $vy'=vyy'=yy'=y'$ and in the same way $y'v=y'$. Thus $v,y,y'$ is a triangle, a contradiction. So at each vertex of $C$ both edges come in or both go out. The two kinds of vertices alternate around $C$, so $g$ is even. This proves Theorem \ref{B}. \qed
+
+\section{What was checked, and how}\label{checks}
+\begin{itemize}
+\item \textbf{Review.} A second Claude agent, which had not seen the proofs before, re-derived both proofs line by line and found no gap. A third agent did the same with the final text.
+\item \textbf{Computation for Theorem \ref{A}.} The two pairs in Step 3 were checked by separate programs. The bounds in Step 2 were compared with exact values for all odd composite $n<700$.
+\item \textbf{Computation for Theorem \ref{B}.} Two programs produced about $369{,}000$ and $128{,}000$ random completely regular semigroups and found no odd girth above $3$. This is weak evidence, because girth above $4$ was rare among them.
+\item \textbf{Lean.} The proof assistant Lean~4 (version 4.37.1, with Mathlib) has checked Theorem \ref{B} in full, without assuming the structure theorem: the facts needed from it are proved in the file. For Theorem \ref{A} it has checked the condition of Step 1, and that the pairs in Step 3 for $n=15$ and $n=21$ are at distance exactly $5$. It has \emph{not} checked the count in Step 2, the results we quote from \cite{ABK} (the upper bound $5$ for all pairs of vertices, and the case of prime powers), or the examples of girth $3$.
+\item \textbf{Earlier work.} We searched arXiv, GitHub and the web on December 26, 2026, and found no earlier answer to the question on the diameter and no complete answer to the one on girth. Some databases could not be searched, so an earlier answer may exist.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{ABK} J. Ara\'ujo, W. Bentz, J. Konieczny, \emph{The commuting graph of the symmetric inverse semigroup}, \href{https://arxiv.org/abs/1205.1664v1}{arXiv:1205.1664v1}, 2012. Published in Israel J. Math. 207 (2015), 103--149. Numbers of results refer to the arXiv version.
+\bibitem{EG} S. Eberhard, D. Garzoni, \emph{Random generation with cycle type restrictions}, \href{https://arxiv.org/abs/1904.12180}{arXiv:1904.12180}, 2019. Published in Algebraic Combinatorics, \href{https://doi.org/10.5802/alco.149}{doi:10.5802/alco.149}.
+\bibitem{P} T. Paulista, \emph{Commuting graphs of inverse semigroups and completely regular semigroups}, \href{https://arxiv.org/abs/2511.10612v1}{arXiv:2511.10612v1}, 2025.
+\bibitem{Q} \emph{Q3101: odd-cycle obstructions for bands and completely regular semigroups}, in the GitHub repository \href{https://github.com/10m-u/open-problems-catalog}{10m-u/open-problems-catalog}, October 9, 2026.
+\end{thebibliography}
+\end{document}

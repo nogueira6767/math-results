@@ -1,0 +1,232 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem*{conjecture}{Conjecture}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\title[Five conjectures on sumsets]{Five conjectures from Bajnok's book on additive combinatorics}
+\author{nogueira6767}
+\date{Draft, December 26, 2026. Not checked by a human expert.}
+\begin{document}
+\begin{abstract}
+We settle five conjectures about sums in the cyclic group $\Z_n$ from B.~Bajnok's book \emph{Additive Combinatorics: A Menu of Research Problems}. Three are true. The main one gives the largest size of a set in $\Z_n$ in which no $h$ elements, repetitions allowed, add up to $0$. The other two are false. For one of these, due to Matzke, we also find the correct formula. The main result relies on a structure theorem from a preprint of Grynkiewicz. Everything else uses only Kneser's theorem and results from the book. The proof assistant Lean has verified that the other two true conjectures hold and that the two false ones fail.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $\Z_n$ for the integers modulo $n$. Additive combinatorics asks how large or small a set must be when its sums are restricted. A simple example: how many numbers can we choose modulo $n$ so that no three of them, repetitions allowed, add up to $0$? Modulo $9$ the answer is $2$, for example $\lbrace1,2\rbrace$. Modulo $10$ it is $5$, for example the five odd numbers.
+
+Bajnok's book \cite{B} collects hundreds of open problems of this kind. This paper settles five of its conjectures.
+
+\subsection*{Notation} Let $A\subseteq\Z_n$, and let $h,s\ge0$ be integers.
+\begin{itemize}
+\item $hA$ is the set of all sums of $h$ elements of $A$, repetitions allowed.
+\item $h_\pm A$ is the set of all sums $\sum_{a\in A}\lambda_a a$ with integers $\lambda_a$ and $\sum|\lambda_a|=h$. If we ask only that $\sum|\lambda_a|\le s$, we write $[0,s]_\pm A$.
+\item For positive integers $g,h$,
+\[v_g(n,h)=\max_{d\mid n}\Bigl(\Bigl\lfloor\frac{d-1-\gcd(d,g)}h\Bigr\rfloor+1\Bigr)\frac nd.\]
+\end{itemize}
+The number $v_g(n,h)$ looks technical, but it comes from a simple construction: take a block of consecutive residues modulo a divisor $d$ of $n$, and then all numbers modulo $n$ that reduce to it.
+
+\subsection*{The three conjectures that hold}
+\begin{theorem}[Conjecture F.5]\label{F5}
+For all $n,h\ge1$, the largest set $A\subseteq\Z_n$ with $0\notin hA$ has size $v_h(n,h)$.
+\end{theorem}
+\begin{theorem}[Conjecture F.22]\label{F22}
+For all $n\ge1$, the largest set $A\subseteq\Z_n$ with $0\notin3_\pm A$ has size $v_3(n,3)$.
+\end{theorem}
+\begin{theorem}[Conjecture G.55]\label{G55}
+For all $n\ge1$, the largest set $A\subseteq\Z_n$ such that $\lbrace0\rbrace$, $A$ and $2A$ are pairwise disjoint has size $v_2(n,4)$.
+\end{theorem}
+In all three cases the lower bound was known (Theorem F.6, Proposition F.21 and Corollary G.54 of \cite{B}), so we prove the upper bounds. Theorem \ref{F5} was known for $h=1,2$. The book also gives the upper bound $v_1(n,h)$ in Theorem F.6. The two bounds often agree, but not always: for $h=3$ they differ at $n=3,9,21,27,\dots$
+
+The proof of Theorem \ref{F5} depends on Theorem 1.1 and Lemma 3.1 of Grynkiewicz \cite{G}. We have read their statements, but not checked their proofs. Bajnok and Matzke \cite{BM} studied a neighboring problem, sets for which $kA$ and $lA$ are disjoint, with $k>l\ge1$. Theorem \ref{F5} is the case $l=0$, which they exclude.
+
+\subsection*{The two conjectures that fail}
+Call a set $B$ \emph{dissociated} if the only way to write $\sum_{b\in B}\lambda_b b=0$ with every $\lambda_b$ equal to $-1$, $0$ or $1$ is to take all $\lambda_b=0$. Let $\dim A$ be the largest size of a dissociated subset of $A$, and let $\dim(\Z_n,m)$ be the smallest value of $\dim A$ over all sets $A\subseteq\Z_n$ of size $m$. Conjecture F.190 says that $\dim(\Z_n,m)=\floor{\log_2m}$ for all $m\le n$.
+\begin{theorem}\label{F190}
+Conjecture F.190 is false. For $k\ge4$, $n=2^k+1$ and $m\in\lbrace2^k-2,2^k-1\rbrace$ we have $\dim(\Z_n,m)=k$, but $\floor{\log_2m}=k-1$.
+\end{theorem}
+The first case of this family is $n=17$ with $m=14$ or $15$. The proof uses the dissociated sets $\lbrace\pm u2^i\rbrace$ modulo $2^k+1$. Cambie, Gao, Kim and Liu \cite{CGKL} proved that these are \emph{all} the dissociated sets with $k$ elements. We only need the easy direction.
+
+The last conjecture is about small sets of signed sums. Let $\rho(n,m,s)$ be the smallest size of $[0,s]_\pm A$ over all $A\subseteq\Z_n$ with $m$ elements. Let $v(x)$ be the exponent of $2$ in $x$, and put $f_d(m)=(s\ceil{m/d}-s+1)d$. Matzke showed that
+\[\rho(n,m,s)\le u(n,m,s):=\min_{d\mid n}\begin{cases}f_d(m)&\text{if }v(n)\ge v(d\ceil{m/d}),\\f_d(m+d)&\text{otherwise,}\end{cases}\]
+and conjectured equality (Theorem D.37 and Conjecture D.38 of \cite{B}). The book introduces the formula for $s\ge2$ and $m\ge2$, so we take $s\ge2$.
+\begin{theorem}\label{D38}
+Conjecture D.38 is false. If $p$ is a prime, $s\ge2$ and $4s<p$, then $\rho(2p,4,s)=4s$, but $u(2p,4,s)=4s+1$.
+
+For all $s\ge2$ and $1\le m\le n$, the correct value is $\rho(n,m,s)=\min_{d\mid n}c_d$. Here $\sigma=\ceil{m/d}$, $N=n/d$ and
+\[c_d=\begin{cases}(s\sigma-s+1)d&\text{if }v(\sigma)\le v(N),\\(s\sigma+1)d&\text{if }v(\sigma)>v(N)\text{ and }N\text{ is odd},\\s\sigma d&\text{if }v(\sigma)>v(N)\text{ and }N\text{ is even}.\end{cases}\]
+\end{theorem}
+Only the third line differs from Matzke's formula, which has $(s\sigma+1)d$ there. The smallest failure is easy to check by hand. In $\Z_{22}$ take $A=\lbrace0,1,11,21\rbrace$. Then
+\[[0,2]_\pm A=\lbrace0,1,2,10,11,12,20,21\rbrace\]
+has $8$ elements, while $u(22,4,2)=9$.
+
+\subsection*{How this paper was made}
+The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert has reviewed them. Section \ref{checks} says what was checked and how.
+
+\section{Tools}
+The \emph{stabilizer} of a set $X$ in a finite abelian group is the subgroup of all $g$ with $g+X=X$. The set is \emph{aperiodic} if its stabilizer is $\lbrace0\rbrace$, and \emph{$H$-periodic} if it is a union of cosets of the subgroup $H$.
+
+\medskip\noindent\textbf{Kneser's theorem} (see Theorem C of \cite{G}). If $X_1,\dots,X_h$ are nonempty and $K$ is the stabilizer of $X_1+\dots+X_h$, then $|X_1+\dots+X_h|\ge\sum|X_i+K|-(h-1)|K|$.
+
+\medskip
+If we pass to the quotient by $K$, the image of the sumset is aperiodic. In particular, if $hX$ is aperiodic, then $|hX|\ge h|X|-h+1$.
+
+\begin{lemma}\label{unique}
+If some element $c$ of $X+Y$ can be written as $x+y$ with $x\in X$, $y\in Y$ in only one way, then $|X+Y|\ge|X|+|Y|-1$.
+\end{lemma}
+\begin{proof}
+Let $K$ be the stabilizer of $X+Y$. For each nonzero $k\in K$, at most one of $x+k\in X$ and $y-k\in Y$ holds. So $|(x+K)\cap X|+|(y+K)\cap Y|\le|K|+1$. Thus $X+K$ and $Y+K$ together have at least $2|K|-(|K|+1)=|K|-1$ elements more than $X$ and $Y$. Kneser's theorem gives $|X+Y|\ge|X|+|Y|+|K|-1-|K|$.
+\end{proof}
+
+\noindent\textbf{Grynkiewicz's theorem} (Theorem 1.1 of \cite{G}, for cyclic groups). Let $X\subseteq\Z_d$ with $|X|\ge4$ not lie in a coset of a proper subgroup. Let $h\ge3$, let $hX$ be aperiodic, and let $|hX|<(|X|+1)h-3$. Then one of the following holds. Here $H$ is a subgroup, $H\ne\lbrace0\rbrace$, $H\neq\Z_d$, $y\notin H$, $r\ge1$, and $z\in\Z_d$.
+\begin{enumerate}
+\item[(i)] $X$ lies in an arithmetic progression with at most $|X|+1$ terms.
+\item[(iii)] $|H|=2$ and $z+X=\lbrace x\rbrace\cup(y+H)\cup\dots\cup(ry+H)\cup\lbrace(r+1)y\rbrace$ with $x\in H$. Moreover $|hX|=h|X|$ or $|hX|=h|X|-1=d-1$.
+\item[(iv)] $z+X=\lbrace0\rbrace\cup(y+(H\setminus\lbrace x\rbrace))\cup(2y+H)\cup\dots\cup(ry+H)$ with $x\in H$, and $r\ge2$ if $|H|=2$. Moreover $|hX|=h|X|$ or $|hX|=h|X|-1=d-1$.
+\item[(v)] $z+X$ is contained in $P=A_0\cup(y+H)\cup\dots\cup(ry+H)$ and contains $A_0$, where $\emptyset\ne A_0\subseteq H$ and $hA_0$ is aperiodic. Moreover $|P|=|X|+\varepsilon$ with $\varepsilon\in\lbrace0,1\rbrace$, and $|hX|-h|X|=|hA_0|-h|A_0|+\varepsilon h$.
+\end{enumerate}
+(Case (ii) of the theorem needs a subgroup that is not cyclic, so it cannot occur here.)
+
+\begin{lemma}\label{prog}
+Let $X\subseteq\Z_d$ lie in a progression with $|X|+1$ terms and difference $1$, but not in one with $|X|$ terms. Let $b=|X|\ge3$, $h\ge2$, and let $hX$ be aperiodic with $|hX|\le hb-1$. Then $d=hb$, and up to a change of sign $X=a+\lbrace0,2,3,\dots,b\rbrace$ and $hX=\Z_d\setminus\lbrace ha+1\rbrace$.
+\end{lemma}
+\begin{proof}
+Write $X=a+([0,b]\setminus\lbrace t\rbrace)$ with $0<t<b$. If $2\le t\le b-2$, every integer from $0$ to $hb$ is a sum of $h$ elements of $[0,b]\setminus\lbrace t\rbrace$. So $|hX|=\min(d,hb+1)$. The value $hb+1$ is too large, and $hX=\Z_d$ is periodic. So $t=1$ or $t=b-1$, and by a change of sign $t=1$. Now the sums are $0,2,3,\dots,hb$. If $d>hb$ they are $hb$ different residues, which is too many. If $d<hb$ they cover $\Z_d$. So $d=hb$, and only $ha+1$ is missing.
+\end{proof}
+
+\section{Two short proofs: Theorems \ref{F22} and \ref{G55}}
+\begin{proof}[Proof of Theorem \ref{F22}]
+Let $0\notin3_\pm A$, and let $S=A\cup(-A)$. We have $0\notin A$, because $3\cdot0=0$. We claim $0\notin3S$. A sum of three elements $\pm a,\pm b,\pm c$ is a signed sum of weight $3$, unless two of its terms cancel as $a-a$. In that case the sum is the third term, which is not $0$.
+
+So $|S|\le v_1(n,3)$ by Theorem F.6 of \cite{B}. For a divisor $d$ of $n$ that is not a multiple of $3$, the terms of $v_1(n,3)$ and $v_3(n,3)$ are the same. If $3\mid d$, the terms are $n/3$ and $n/3-n/d$. So if $v_1(n,3)>v_3(n,3)$, then $3\mid n$ and $v_1(n,3)=n/3$. In that case no divisor $d$ of $n$ is $2$ modulo $3$, since its term $\frac{d+1}3\cdot\frac nd$ would be larger than $n/3$. In particular $n$ is odd, and so is $n/3$. But $|S|$ is even, because $0\notin S$ and no other element is its own negative. Hence $|A|\le|S|\le n/3-1$, which is the term $d=n$ of $v_3(n,3)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{G55}]
+For every $d\mid n$ the term of $v_2(n,4)$ equals $\floor{(d+1)/4}\,n/d$. (Check $d$ odd and $d$ even separately.) Let $A$ be nonempty with $\lbrace0\rbrace$, $A$, $2A$ pairwise disjoint. If $a-b=c$ or $a-b=-c$ with $a,b,c\in A$, then $a=b+c$ or $b=a+c$, which is impossible. So $A-A$ contains no element of $A\cup(-A)$. Also $A$ and $-A$ are disjoint, since $a+b\ne0$.
+
+Let $K$ be the stabilizer of $A-A$, let $d=n/|K|$, let $U$ be the image of $A$ in $\Z_n/K\cong\Z_d$, and let $t=|U\cup(-U)|$. Since $A-A$ is a union of cosets of $K$, the sets $U-U$ and $U\cup(-U)$ are disjoint. Kneser's theorem gives $|U-U|\ge2|U|-1$. So
+\[2|U|-1+t\le d,\qquad |A|=\tfrac12|A\cup(-A)|\le\tfrac12t|K|.\]
+If $t$ is even, then $|U|\ge t/2$ gives $t/2\le(d+1)/4$, so $|A|\le\floor{(d+1)/4}\,n/d$. If $t$ is odd, some $x\in U\cup(-U)$ satisfies $x=-x$. It is not $0$, because $0\in U-U$. So $d$ is even, and so is $n$. Now $|U|\ge(t+1)/2$ gives $t\le d/2$. So $|A|\le n/4$, and since $n$ is even, $|A|\le\floor{(n+1)/4}$. This is the term for the divisor $n$.
+\end{proof}
+
+\section{Proof of Theorem \ref{F190}}
+Let $k\ge4$ and $n=2^k+1$. For $u$ coprime to $n$ let $C_u=\lbrace\pm u2^i:0\le i<k\rbrace$. It consists of $k$ pairs $\lbrace w,-w\rbrace$. Choose one element from each pair. We claim that the result is dissociated. A relation would give $u\sum\lambda_i2^i=0$ in $\Z_n$ with $\lambda_i\in\lbrace-1,0,1\rbrace$. The integer $\sum\lambda_i2^i$ has absolute value at most $2^k-1<n$, so it is $0$. Looking at the smallest $i$ with $\lambda_i\ne0$ gives a contradiction.
+
+Next, $C_1$ and $C_7$ are disjoint. First, $7$ does not divide $n$, because $2^k+1$ is $2$, $3$ or $5$ modulo $7$. Since $2^k=-1$ in $\Z_n$, the set $C_1$ is the group generated by $2$, and $C_7$ is its coset of $7$. If they met, then $7\in C_1$. Among the integers from $0$ to $n$, the elements of $C_1$ are $2^i$ and $2^k+1-2^i$. The equation $7=2^k+1-2^i$ means $2^i(2^{k-i}-1)=6$, so $i=1$ and $k=3$. This is excluded.
+
+Let $A$ have $m\ge2^k-2$ elements. It misses at most $3$ elements of $\Z_n$. To destroy a pair in $C_1$ and a pair in $C_7$, it would have to miss $4$. So $A$ meets every pair in one of the two classes and contains a dissociated set of size $k$. On the other hand, no dissociated set in $\Z_n$ has more than $\floor{\log_2n}=k$ elements, because its $2^{|B|}$ subset sums are different. So $\dim(\Z_n,m)=k$, while $\floor{\log_2m}=k-1$. \qed
+
+\section{Proof of Theorem \ref{D38}}
+Adding $0$ and all negatives to $A$ gives the set $S=A\cup(-A)\cup\lbrace0\rbrace$, and $[0,s]_\pm A=sS$. So $\rho(n,m,s)$ is the smallest size of $sS$ over all symmetric $S$ (that is, $S=-S$) with $0\in S$ and $|S|\ge m$.
+
+\subsection*{Upper bound}
+Let $d\mid n$, $N=n/d$ and $\sigma=\ceil{m/d}\le N$. We give a symmetric $T\subseteq\Z_N$ with $0\in T$, $|T|\ge\sigma$ and $|sT|\le c_d/d$. The set of all elements of $\Z_n$ that reduce to $T$ then works. Write $[a,b]$ for the residues of the integers from $a$ to $b$.
+\begin{itemize}
+\item \emph{$v(\sigma)\le v(N)$.} Let $e=2^{v(\sigma)}$ and $\sigma=e(2j+1)$. Let $T$ be the set of elements that reduce to $[-j,j]$ modulo $N/e$. It has $\sigma$ elements, and $|sT|\le e(2sj+1)=s\sigma-(s-1)e\le s\sigma-s+1$.
+\item \emph{$v(\sigma)>v(N)$, $N$ odd.} Then $\sigma$ is even and $\sigma<N$. Take $T=[-\sigma/2,\sigma/2]$. It has $\sigma+1$ elements, and $|sT|\le s\sigma+1$.
+\item \emph{$v(\sigma)>v(N)$, $N$ even.} Then $4\mid\sigma$. Let $c=\sigma/4$ and $T=[-c,c]\cup(N/2+[-(c-1),c-1])$. The two parts are disjoint because $4c\le N$, so $|T|=4c=\sigma$. A sum with an even number of terms from the second part lies in $[-sc,sc]$. With an odd number it lies in $N/2+[-(sc-1),sc-1]$. So $|sT|\le4sc=s\sigma$.
+\end{itemize}
+
+\subsection*{Lower bound}
+\begin{lemma}\label{sym}
+Let $s\ge1$, let $T\subseteq\Z_N$ be symmetric with $0\in T$, and let $sT$ be aperiodic. If $|T|$ is even, then $|sT|\ge s|T|$.
+\end{lemma}
+\begin{proof}
+A symmetric set consists of pairs $\lbrace x,-x\rbrace$ with $x\ne-x$, and of elements with $x=-x$. In $\Z_N$ the latter are $0$ and, if $N$ is even, $w=N/2$. As $0\in T$ and $|T|$ is even, $N$ is even and $w\in T$. For every $j\ge1$ the set $jT$ is symmetric and contains $0$ and $w$. So $|jT|$ is even. It is also aperiodic, because an element that stabilizes $jT$ also stabilizes $sT$ for $j\le s$. For $j<s$, Kneser's theorem gives $|(j+1)T|\ge|jT|+|T|-1$. The left side is even and the right side is odd, so $|(j+1)T|\ge|jT|+|T|$. Now use induction on $j$.
+\end{proof}
+
+Now let $S\subseteq\Z_n$ be symmetric with $0\in S$ and $|S|\ge m$. Let $K$ be the stabilizer of $sS$, let $d=|K|$ and $N=n/d$, and let $T$ be the image of $S$ in $\Z_n/K\cong\Z_N$. Then $sT$ is aperiodic, $|sS|=d|sT|$, and $t=|T|\ge\sigma=\ceil{m/d}$. Kneser's theorem gives $|sT|\ge st-s+1$. We show $|sT|\ge c_d/d$.
+\begin{itemize}
+\item If $v(\sigma)\le v(N)$, this is Kneser's bound.
+\item If $v(\sigma)>v(N)$ and $N$ is odd, then $\sigma$ is even and $t$ is odd. So $t\ge\sigma+1$ and $|sT|\ge s\sigma+1$.
+\item If $v(\sigma)>v(N)$ and $N$ is even, then either $t\ge\sigma+1$ and $|sT|\ge s\sigma+1$, or $t=\sigma$. In the second case $t$ is even, and Lemma \ref{sym} shows $|sT|\ge s\sigma$.
+\end{itemize}
+This proves the formula.
+
+\subsection*{The counterexamples}
+Let $n=2p$, $m=4$ and $4s<p$. For $d=1$ we have $\sigma=4$ and $v(4)>v(2p)$, so $c_1=4s$, while Matzke's term is $4s+1$. For $d=2$ both formulas give $4s+2$. For $d=p$ and $d=2p$ the terms are $p$ and $2p$, both larger than $4s$. So $\rho=4s$ and $u=4s+1$. The value $4s$ is attained by $A=\lbrace0,1,p,-1\rbrace$. \qed
+
+\section{Proof of Theorem \ref{F5}}
+For $h\le2$ the result is in \cite{B}. Let $h\ge3$. For $c\ge1$ put
+\[q(c)=\Bigl\lfloor\frac{c-1-\gcd(c,h)}h\Bigr\rfloor+1\ge0,\qquad V(d)=\max_{c\mid d}\frac{q(c)}c .\]
+Then $v_h(n,h)=nV(n)$, and $V(d')\le V(d)$ if $d'\mid d$. We prove by induction on $d$:
+\begin{quote}
+$P(d)$: if $B\subseteq\Z_d$ and $0\notin hB$, then $|B|\le dV(d)$.
+\end{quote}
+Let $B$ be nonempty with $0\notin hB$, let $b=|B|$ and $g=\gcd(d,h)$. The assumptions and the claim do not change if we multiply $B$ by a number coprime to $d$.
+
+\subsection*{Step 1: reduction to one equation}
+Suppose $hB$ has a stabilizer $K\ne\lbrace0\rbrace$. Let $B'$ be the image of $B$ in $\Z_d/K$. Then $0\notin hB'$, so induction gives $|B|\le|K||B'|\le dV(d/|K|)\le dV(d)$. So let $hB$ be aperiodic. Kneser's theorem gives $h(b-1)+1\le|hB|\le d-1$. If $h(b-1)\le d-1-g$, then $b\le q(d)$ and we are done. Otherwise $h(b-1)$ lies between $d-g$ and $d-2$. It is a multiple of $g$, and so is $d$. Hence
+\begin{equation}\label{star}
+h(b-1)=d-g .
+\end{equation}
+If $b=1$, then $g=d$ divides $h$, so $hB=\lbrace0\rbrace$, a contradiction. So $b\ge2$. We will often use that
+\begin{equation}\label{size}
+|hB|\le d-1=h(b-1)+g-1\le hb-1 .
+\end{equation}
+
+\subsection*{Step 2: $B$ lies in a coset $x+F$ of a proper subgroup $F$}
+Let $f=|F|$ and $D=d/f\ge2$. If $hx\notin F$, then $D\nmid h$, so $\gcd(D,h)\le D/2$ and $q(D)\ge1$. Hence $b/d\le f/d=1/D\le V(d)$. If $hx\in F$, then $hB\subseteq F$ misses $0$, so $h(b-1)\le f-2\le d/2-2$. By (\ref{star}) $g>d/2$. So $g=d$ and $b=1$, a contradiction.
+
+From now on, $B$ does not lie in a coset of a proper subgroup.
+
+\subsection*{Step 3: $B$ lies in a progression with at most $b+1$ terms}
+We may take the difference to be $1$. If $B=a+[0,b-1]$, then $hB=ha+[0,d-g]$ by (\ref{star}). As $0\notin hB$, we get $ha\equiv i$ modulo $d$ for some $1\le i\le g-1$. This is impossible because $g$ divides $h$ and $d$. Otherwise $b\ge3$, and Lemma \ref{prog} gives $d=hb$ and $ha+1=0$ in $\Z_d$, up to sign. So $h\mid1$, a contradiction.
+
+This settles $b=2$. For $b\ge3$ we have $|hB|\le hb-1<(b+1)h-3$, so the results of \cite{G} apply.
+
+\subsection*{Step 4: $b=3$}
+We use Lemma 3.1 of \cite{G}, which lists the possible $B$ in this case.
+
+In its case (i)(a), $B$ lies in a progression with at most $4$ terms, which is Step 3. Its case (ii)(a) gives the last two situations below. Its case (iii) needs a group that is not cyclic.
+
+\emph{Exceptional sizes.} In all other cases, namely (i)(b), (i)(c), (ii)(b), (ii)(c) and (iv), the lemma says $|hB|=d-1\in\lbrace4h-5,4h-4\rbrace$. By (\ref{size}), $d-1\le3h-1$, so $h\le4$. By (\ref{star}), $d=2h+g$ with $g\mid h$. This leaves only $(h,d)=(3,9)$ and $(4,12)$. For $(4,12)$ we have $q(3)=1$, so $V(12)\ge1/3$ and $b=3\le12V(12)$. For $(3,9)$, no element $x$ of $B$ is a multiple of $3$, since $3x\neq0$. Also $y\ne-2x=7x$ for all $x,y\in B$. Multiplication by $7$ moves the other six residues in the two cycles $1\to7\to4\to1$ and $2\to5\to8\to2$, and $B$ contains at most one element from each. So $b\le2$, a contradiction.
+
+\emph{$B=\lbrace u,u+D,u+y\rbrace$, where $H=\lbrace0,D\rbrace$ and $D=d/2$.} By (\ref{star}), $D=h+g/2$ and $g$ is even. By Step 2, $y$ generates $\Z_d/H\cong\Z_D$. The set $hB$ consists of the cosets $hu+jy+H$ for $0\le j\le h-1$ and the point $h(u+y)$. These lie in different cosets, as $D>h$. Now $0\notin hB$ leaves two possibilities.
+\begin{itemize}
+\item $h(u+y)+D=0$. Then $g\mid D$. But $D=h+g/2$ is $g/2$ modulo $g$, a contradiction.
+\item $hu+jy\equiv0$ modulo $D$ for some $j$ with $h<j<h+g/2$. Since $g/2$ divides $h$ and $D$, and $y$ is coprime to $D$, the number $g/2$ divides $j$. This is impossible in that range.
+\end{itemize}
+
+\emph{$B=z+\lbrace0,w,y\rbrace$, where $w$ generates a subgroup $H$ of order $3$.} The coset of $y$ generates $\Z_d/H$. For $0\le j\le h-2$ the sums with $j$ terms $z+y$ fill the coset $hz+jy+H$. For $j=h-1$ there are two sums, and for $j=h$ there is one. If $d/3>h$, this gives $|hB|=3h$, against (\ref{size}). If $d/3<h$, then $hB=\Z_d$. So $d/3=h$, and the only missing element is $hz+(h-1)y+2w$. It must be $0$. Modulo $H$, $hz$ is $0$, so $(h-1)y=-y$ is also $0$. But $y$ generates a group of order $h\ge3$, a contradiction.
+
+\subsection*{Step 5: $b\ge4$}
+We go through the cases of Grynkiewicz's theorem. Case (i) is Step 3.
+
+\emph{Case} (iii). By (\ref{size}), $|hB|=hb-1=d-1$. So $d=hb$ with $b=2r+2$, and $d$ is even. If $h$ is odd, then $q(2)=1$, so $V(d)\ge1/2$, and $b=d/h\le d/2$. Let $h$ be even. The group $\Z_d/H$ has order $d/2=h(r+1)$. The sums in $h(z+B)$ that lie in $H$ are $hx=0$ and $h(r+1)y=(d/2)y$, and all other cosets are full. Only one element is missing, so $(d/2)y=0$. So $y$ is even. Since $y$ and $d/2$ generate $\Z_d$, the number $d/2$ is odd. But $d/2=h(r+1)$ is even, a contradiction.
+
+\emph{Case} (iv). Again $d=hb$, now with $b=r|H|$. So $y$ generates the group $\Z_d/H$ of order $hr$. The only element missing from $h(z+B)=hz+hB$ is $y+x$. As $0\notin hB$, we get $hz=y+x$. So the coset of $y$ is $h$ times another element. But $h$ divides the order of the group, so $y$ is not a generator, a contradiction.
+
+\emph{Case} (v). If $\varepsilon=1$, then $|hA_0|\le h|A_0|-h-1$ by (\ref{size}), against Kneser's theorem. So $\varepsilon=0$. Then $B=B_1\cup B_0$, where $B_1$ is a nonempty union of cosets of $H$ and $B_0$ is a translate of $A_0$. Put $f=|H|$ and $D=d/f$. Let $\varphi:\Z_d\to\Z_d/H\cong\Z_D$ be the quotient map, $\beta=|\varphi(B)|\ge2$, and $\varphi(B_0)=\lbrace\gamma\rbrace$. Every sum that uses $B_1$ fills its coset. As $hB$ is aperiodic, $h\gamma$ has only one representation in $h\varphi(B)$, namely $\gamma+\dots+\gamma$.
+
+If $0\notin h\varphi(B)$, then $b\le f\beta\le fDV(D)\le dV(d)$ by induction. So let $0\in h\varphi(B)$. The coset $H$ is not full in $hB$. So $h\gamma=0$ and $0\notin hB_0$. Lemma \ref{unique}, applied $h-1$ times, gives $D\ge|h\varphi(B)|\ge h(\beta-1)+1$. Write $D-1=h(\beta-1)+s$ with an integer $s\ge0$ (not related to the $s$ in Theorem \ref{D38}). With $b=(\beta-1)f+|B_0|$, equation (\ref{star}) becomes
+\begin{equation}\label{B0}
+h(|B_0|-1)=(1+s)f-g .
+\end{equation}
+
+\emph{If $s=0$}, then $D\equiv1$ modulo $h$, so $\gcd(D,h)=1$. From $h\gamma=0$ we get $\gamma=0$, so $B_0\subseteq H\cong\Z_f$. By induction $|B_0|/f\le q(c)/c$ for some $c\mid f$. Since $\gcd(Dc,h)=\gcd(c,h)$, we have $q(Dc)=(D-1)c/h+q(c)$. So
+\[\frac bd=\frac1D\Bigl(\frac{D-1}h+\frac{|B_0|}f\Bigr)\le\frac{q(Dc)}{Dc}\le V(d).\]
+
+\emph{If $s\ge1$}, then $hB_0$ is aperiodic, and it is contained in $H\setminus\lbrace0\rbrace$. Kneser's theorem gives $h(|B_0|-1)\le f-2$. By (\ref{B0}), $sf\le g-2<h$. So $f<h$, hence $B_0=\lbrace x\rbrace$ and $g=(1+s)f$. As $D=h(\beta-1)+(1+s)$ and $1+s$ divides $h$, we have $\gcd(D,h)=1+s$. From $hx\equiv0$ modulo $D$ it follows that $x$ is a multiple of $D/(1+s)$. So $hx$ is a multiple of $D\cdot\frac h{1+s}$. Since $(1+s)f=g$ divides $h$, the last factor is a multiple of $f$. So $hx$ is a multiple of $Df=d$. That means $0=hx\in hB_0$, a contradiction. This proves $P(d)$ and Theorem \ref{F5}. \qed
+
+\section{What was checked, and how}\label{checks}
+\begin{itemize}
+\item \textbf{Lean.} The proof assistant Lean~4 (version 4.37.1, with Mathlib) has checked Theorems \ref{F22} and \ref{G55} in full, for every $n$, with both the upper and the lower bounds. Kneser's theorem for finite abelian groups is not in that version of Mathlib, so it is proved in the files. For Theorem \ref{F22} the Lean proof of the upper bound differs from the one above: it applies Kneser's theorem to $S+S$ instead of quoting Theorem F.6. Lean has also checked that Conjectures F.190 and D.38 are false, including both infinite families: $\dim(\Z_n,m)\ge k$ in Theorem \ref{F190}, and $\rho\le4s<4s+1=u$ in Theorem \ref{D38}. It has \emph{not} checked Theorem \ref{F5}, the corrected formula in Theorem \ref{D38}, or the exact values of $\dim$ and $\rho$ in the two families.
+\item \textbf{Review.} A second Claude agent, which had not seen the proofs before, re-derived them line by line. It found one gap, in the first case of Step 4 with $|H|=2$, and repaired it. The repaired proof is the one above. After that, the text was reorganized for this paper. A third agent then read the text, re-derived every step and found no gap. The short proof of Lemma \ref{sym} was found after that review. It replaces a longer one that used \cite{G}.
+\item \textbf{Computation.} For Theorem \ref{F5}, an exhaustive search for $n\le48$ and $3\le h\le48$ covered every case in which the two bounds of Theorem F.6 differ, and agreed. For Theorem \ref{D38}, the formula was compared with exact values for $n\le30$ and $2\le s\le6$, and agreed. Among $s\ge2$, Matzke's formula first fails at $n=22$.
+\item \textbf{Earlier work.} We searched arXiv, GitHub and the web on December 26, 2026, and found no earlier answer to these five conjectures. Some databases could not be searched, so an earlier answer may exist.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{B} B. Bajnok, \emph{Additive Combinatorics: A Menu of Research Problems}, \href{https://arxiv.org/abs/1705.07444v2}{arXiv:1705.07444v2}, 2017. Also published as a book by CRC Press, 2018. Numbers of results refer to the arXiv version, where the conjectures are on pages 189 (D.38), 268 (F.5), 274 (F.22), 324 (F.190) and 348 (G.55).
+\bibitem{BM} B. Bajnok, R. Matzke, \emph{The maximum size of $(k,l)$-sum-free sets in cyclic groups}, \href{https://arxiv.org/abs/1809.01767}{arXiv:1809.01767}, 2018.
+\bibitem{CGKL} S. Cambie, J. Gao, Y. Kim, H. Liu, \emph{The Erd\H{o}s distinct subset sums problem in a modular setting}, \href{https://arxiv.org/abs/2308.03748}{arXiv:2308.03748}, 2023.
+\bibitem{G} D. J. Grynkiewicz, \emph{Iterated sumsets and subsequence sums}, \href{https://arxiv.org/abs/1709.09285}{arXiv:1709.09285}, 2017.
+\end{thebibliography}
+\end{document}
