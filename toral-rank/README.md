@@ -4,6 +4,16 @@
 
 **Paper:** [`trc-note.pdf`](trc-note.pdf) (source: [`trc-note.tex`](trc-note.tex))
 
+## In plain words
+
+A *Lie algebra* is a vector space with a product $[x,y]$, called the bracket, that obeys certain rules. It is *nilpotent* if taking brackets again and again always ends in zero. Its *center* $Z$ is the set of elements whose bracket with everything is zero.
+
+Each Lie algebra $L$ has a *cohomology* $H^\ast(L)$. For this page it is enough to know that its total dimension is a whole number that measures how complicated $L$ is. The conjecture says that a large center forces a large cohomology: if the center has dimension $r$, then the cohomology has total dimension at least $2^r$.
+
+*Example.* The Heisenberg algebra has a basis $x,y,z$ with $[x,y]=z$ and all other brackets of basis elements zero. Its center is spanned by $z$, so $r=1$. Its cohomology has total dimension $1+2+2+1=6$, which is at least $2^1$.
+
+**Why it matters.** The conjecture comes from a question of Halperin in topology: if a torus (a product of circles) acts on a space so that only finitely many of its elements fix any given point, how complicated must the space be? For nilpotent Lie algebras it has been open since the 1980s. This note claims it for algebras of dimension at most 18, and for those whose center takes up all but at most 10 of the dimensions.
+
 ## What is claimed
 
 Let $L$ be a finite-dimensional nilpotent Lie algebra over a field of characteristic 0, with center $Z$. The toral rank conjecture (Halperin) predicts
@@ -29,7 +39,10 @@ No earlier proof was found for the remaining cases in class 4 and higher, but th
 
 ## The idea
 
-Contraction by central elements acts on the Hochschild-Serre spectral sequence of $Z \subset L$. This limits how fast the ranks of the differentials can grow. Adding that to standard constraints gives a family of linear programs, and lower bounds for them are certified in exact arithmetic.
+1. **Start with something too big.** Combine the cohomology of $L/Z$ with that of $Z$. The result has dimension $2^{\dim Z}\cdot\dim H^\ast(L/Z)$, which is larger than needed. A standard tool, the *Hochschild-Serre spectral sequence*, turns this into the cohomology of $L$ in several rounds of cancellation. We must show that not too much cancels.
+2. **Limit the cancellation.** The amounts that cancel are the ranks of certain linear maps, the *differentials*. The new ingredient is an inequality between these ranks. It holds because contraction with an element of the center is compatible with all the differentials.
+3. **Turn it into a finite computation.** The unknown ranks and dimensions satisfy a list of linear inequalities. Finding the smallest possible $\dim H^\ast(L)$ under these inequalities is a *linear program*, a standard kind of optimization problem. There is one for each choice of a few small dimensions.
+4. **Check the answers exactly.** For each linear program the files here contain a certificate, a list of whole numbers that proves the lower bound. It can be checked with exact arithmetic.
 
 ## Checking the computations
 
