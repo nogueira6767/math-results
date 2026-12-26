@@ -1,0 +1,139 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem*{question}{Question}
+\tikzset{v/.style={circle,fill,inner sep=1.5pt}}
+\title[Two questions on averaged matching polynomials]{Two questions on averaged matching polynomials}
+\author{nogueira6767}
+\date{Draft, December 26, 2026. Not checked by a human expert.}
+\begin{document}
+\begin{abstract}
+Mira-Alban\'es defined a polynomial $\bar A(G)$ of a graph $G$ as the average of the determinants of its matching matrices over all labellings of the vertices, and left two questions open. We show that for unicyclic graphs $\bar A(G)$ is determined by the polynomials $\bar A(G-v)$ of the vertex-deleted subgraphs. We also show that $\bar A(G)$ is not in general the determinant of a matrix attached to $G$ canonically, already for the $4$-cycle. Without the word ``canonically'', such a matrix exists if and only if $\bar A(G;x,-1)$ has only real roots.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Mira-Alban\'es \cite{MA} attaches to each graph $G$ a polynomial $\bar A(G)$, which is the average of certain determinants over all ways to number the vertices of $G$. The definition is given in Section \ref{defs}. The paper \cite{MA} leaves two questions about it open.
+
+\begin{question}[Remark 6.10 of \cite{MA}]
+The \emph{vertex deck} of $\bar A(G)$ is the collection of the polynomials $\bar A(G-v)$, one for each vertex $v$. Does it determine $\bar A(G)$ when $G$ is unicyclic, that is, connected with exactly one cycle?
+\end{question}
+\begin{question}[Remark 6.7 of \cite{MA}]
+Is $\bar A(G)$ itself a determinant, of a matrix that is attached to $G$ in a canonical way?
+\end{question}
+
+The first is a version of the reconstruction problem, which asks whether a graph can be recovered from the pieces left after removing one vertex at a time. We show that the answer is \textbf{yes} (Theorem \ref{deck}). For graphs in general it is no: \cite{MA} gives $C_6$ and two disjoint triangles as an example.
+
+A positive answer to the second question would prove Conjecture 6.6 of \cite{MA}, which says that $\bar A(G;x,-1)$ has only real roots. We show that the answer is \textbf{no} already for the cycle with $4$ vertices, if ``canonical'' means at least that symmetries of $G$ preserve the matrix up to signs (Theorem \ref{nocan}). If the matrix may depend on arbitrary choices, then it exists exactly when the conjecture holds for $G$ (Proposition \ref{equiv}).
+
+We do not prove Conjecture 6.6. Another project has \href{https://github.com/the-omega-institute/trureturing/issues/46279}{announced a proof with a Lean formalization}, and says there that it leaves Remark 6.7 open.
+
+\section{Definitions and facts from the paper of Mira-Alban\'es}\label{defs}
+Let $G$ have $n$ vertices.
+
+\textbf{The polynomial $\bar A$.} A \emph{labelling} numbers the vertices from 1 to $n$. It gives a matrix $B$ with one row and one column for each vertex. For an edge $uv$, the entry $B_{uv}$ is $1$ if $u$ has the smaller number and $-1$ if $v$ has. All other entries are 0. So $B$ is \emph{skew-symmetric}, meaning $B_{vu}=-B_{uv}$. Then $\bar A(G;w_1,w_2)$ is the average of $\det(w_1I+sB)$ over all $n!$ labellings, where $s$ is a symbol with $s^2=w_2$. We also write $\mathbf w$ for the pair $(w_1,w_2)$.
+
+\textbf{The matching polynomial $M$.} A \emph{matching} is a set of edges with no vertex in common. It is \emph{perfect} if it covers every vertex. If $m_k$ is the number of matchings with $k$ edges, then $M(G;\mathbf w)=\sum_km_kw_1^{n-2k}w_2^k$.
+
+\textbf{Theorem 6.3 of \cite{MA}.} Let $t_N$ be the coefficients of $\tanh x=\sum t_Nx^N=x-\frac13x^3+\frac2{15}x^5-\cdots$. Write $|Z|$ for the number of vertices of a cycle $Z$, and $G-Z$ for $G$ with those vertices removed. Then
+\[\bar A(G;\mathbf w)=\sum_C\Big(\prod_{Z\in C}2t_{|Z|-1}w_2^{|Z|/2}\Big)M(G-C;\mathbf w),\]
+where $C$ runs over all sets of cycles of even length with no vertex in common, including the empty set. If $G$ has only one cycle $Z$, and its length $g$ is even, there are just two terms:
+\[\bar A(G;\mathbf w)=M(G;\mathbf w)+2t_{g-1}w_2^{g/2}M(G-Z;\mathbf w).\]
+
+If $G$ has no even cycle, then $\bar A(G;\mathbf w)=M(G;\mathbf w)$.
+
+\textbf{Example.} The cycle $C_4$ has 4 edges and 2 perfect matchings, so $M(C_4;\mathbf w)=w_1^4+4w_1^2w_2+2w_2^2$. Since $2t_3=-\frac23$, we get $\bar A(C_4;\mathbf w)=w_1^4+4w_1^2w_2+\frac43w_2^2$.
+
+\textbf{The derivative formula (Remark 6.10 of \cite{MA}).} Write $G-v$ for $G$ with the vertex $v$ removed. Then
+
+\[\frac{\partial\bar A(G)}{\partial w_1}=\sum_v\bar A(G-v).\]
+
+\section{The deck determines the polynomial for unicyclic graphs}
+\textbf{What has to be found.} The deck is the collection of the polynomials $\bar A(G-v)$, one for each vertex $v$. By the derivative formula it determines $\partial\bar A(G)/\partial w_1$, and so every term of $\bar A(G)$ that contains $w_1$. Only the term without $w_1$ is missing. When $n$ is odd there is no such term, and we are done.
+
+So let $n$ be even, and let $c(G)$ be the coefficient of $w_2^{n/2}$ in $\bar A(G)$. This one number is all that we still need. In the same way, $c(K)$ is defined for every graph $K$ with an even number of vertices.
+
+\textbf{What the deck offers.} For each vertex $v$, let $d(v)$ be the coefficient of $w_1w_2^{(n-2)/2}$ in $\bar A(G-v)$, which can be read from the deck. Taking the terms without $w_1$ in the derivative formula for $G-v$ gives
+
+\[d(v)=\sum_{x\ne v}c(G-v-x).\]
+
+\begin{theorem}\label{deck}
+Let $G$ be unicyclic with $n$ even. If $G$ is not a cycle, then $c(G)=\min_v d(v)$. If $G=C_n$, then every $d(v)=n/2$. The two cases can be told apart from the deck, so the deck determines $\bar A(G)$.
+\end{theorem}
+
+\noindent\textbf{The plan.} Step 1 shows that $c$ can take very few values. Steps 2 and 3 show that $c(G)$ is the smallest of the numbers $d(v)$ when $G$ is not a cycle. Step 4 shows how to recognize a cycle from its deck.
+
+\begin{proof}
+\textbf{Step 1: the possible values of $c$.} In $M(K;\mathbf w)$ the coefficient without $w_1$ is the number of perfect matchings of $K$. So if $K$ has no even cycle, $c(K)$ is that number. If $K$ has one cycle $Z$, of even length $g$, then by the formula above
+\[c(K)=(\text{perfect matchings of }K)+2t_{g-1}\cdot(\text{perfect matchings of }K-Z).\]
+
+We also use that a graph without cycles has at most one perfect matching. The reason is that two different ones would differ along an even cycle.
+
+Write $s_g=2+2t_{g-1}$ for even $g\ge4$.
+
+Claim: if a graph $K$ of even order has at most one cycle, then $c(K)\in\lbrace 0,1\rbrace$ or $c(K)=s_g$, where $g$ is the length of its cycle. Also $c(K)>0$ exactly when $K$ has a perfect matching.
+\begin{itemize}
+\item Suppose $K$ has an even cycle $Z$ and $K-Z$ has a perfect matching. Every tree attached to $Z$ then has an even number of vertices, and it is joined to $Z$ by a single edge. A perfect matching of $K$ cannot use that edge, because it would leave an odd number of vertices in the tree. So a perfect matching of $K$ consists of one of the 2 perfect matchings of $Z$ and the only perfect matching of $K-Z$. This gives exactly 2 of them, and $c(K)=2+2t_{g-1}=s_g$.
+\item In all other cases $c(K)$ is the number of perfect matchings of $K$. Two different ones would differ along an even cycle, which must be the only cycle $Z$, and then $K-Z$ would have a perfect matching. So the number is 0 or 1.
+\end{itemize}
+
+Claim: $1<s_g<3$ and $s_g\ne2$. Since $s_g=2+2t_{g-1}$, this says that $0<|t_N|<\frac12$ for odd $N\ge3$. Comparing coefficients in $\tanh'=1-\tanh^2$, for odd $N\ge3$ we have $Nt_N=-\sum t_it_{N-1-i}$ over odd $i$ with $1\le i\le N-2$. That is $(N-1)/2$ terms, all nonzero with the same sign. Each product is at most 1 in absolute value, so by induction $0<|t_N|\le\frac{N-1}{2N}<\frac12$.
+
+So $c$ is never negative, and every nonzero value of $c$ is at least 1.
+
+\textbf{Step 2: some $d(v)$ equals $c(G)$.} If $G$ is not a cycle, it has a leaf $u$, that is, a vertex with only one neighbor. Call the neighbor $v$. In $G-v$ the vertex $u$ has no neighbor left, so $G-v-x$ has no perfect matching and $c(G-v-x)=0$, unless $x=u$. Hence $d(v)=c(G-u-v)$. No cycle passes through $u$, so every perfect matching counted in $c(G)$ uses the edge $uv$, and $c(G)=c(G-u-v)=d(v)$.
+
+\textbf{Step 3: no $d(v)$ is smaller than $c(G)$.} All the $c(G-v-x)$ are nonnegative, so this is clear if $c(G)=0$. Otherwise $G$ has a perfect matching, and it is enough to find one or more $x$ for which $c(G-v-x)$ is large enough.
+\begin{itemize}
+\item If $c(G)=1$: let $x$ be the partner of $v$ in a perfect matching, that is, the vertex it is matched to. Then $G-v-x$ has a perfect matching, so $d(v)\ge c(G-v-x)\ge1$.
+\item If $c(G)=s_g$ and $v$ is not on the cycle $Z$: let $x$ be the partner of $v$ in the perfect matching of $G-Z$. Then $G-v-x$ still contains $Z$, and $G-v-x-Z$ has a perfect matching. So $c(G-v-x)=s_g$ and $d(v)\ge s_g$.
+\item If $c(G)=s_g$ and $v$ is on $Z$: number the path $Z-v$ as $1,\dots,g-1$. Taking $x$ to be any of the $g/2$ odd-numbered vertices splits the rest of the path into pieces with an even number of vertices, so $G-v-x$ has a perfect matching. Each of these $x$ adds at least 1 to $d(v)$. Hence $d(v)\ge g/2$. For $g\ge6$ this is at least $3>s_g$. For $g=4$ it is $2>\frac43=s_4$.
+\end{itemize}
+
+\textbf{Step 4: cycles.} If $G=C_n$, removing any vertex leaves the path on $n-1$ vertices. Its odd-numbered vertices are the $n/2$ vertices whose removal leaves a perfect matching, and that matching is unique, so $d(v)=n/2$. If $G$ is not a cycle, $\min_vd(v)=c(G)$ is 0, 1, or a number strictly between 1 and 3 other than 2. For even $n\ge4$, $n/2$ is an integer that is at least 2, so it is never one of these values. So the deck shows whether $G=C_n$: this is the case exactly when $\min_vd(v)=n/2$. If it is, then $c(G)=s_n$. If not, then $c(G)=\min_vd(v)$.
+\end{proof}
+
+\section{A determinant, but not a canonical one}
+The question in Remark 6.7 is whether $\bar A(G;\mathbf w)=\det(w_1I_n+sX)$ for some real skew-symmetric matrix $X=X(G)$ that is \emph{supported on the edges} of $G$ (its entry $X_{uv}$ is 0 unless $uv$ is an edge) and \emph{canonically attached} to $G$. The answer depends on whether we insist on the word ``canonically''.
+
+\begin{proposition}\label{equiv}
+For any graph $G$, a real skew-symmetric $X$ supported on edges of $G$ with $\bar A(G;\mathbf w)=\det(w_1I_n+sX)$ exists if and only if $\bar A(G;x,-1)$ has only real roots.
+\end{proposition}
+\begin{proof}
+We prove the two directions separately.
+\begin{itemize}
+\item \emph{Only if:} this is the argument given in \cite{MA}. Put $w_1=x$ and $w_2=-1$, so $s=i$. The matrix $iX$ is Hermitian, so its eigenvalues are real, and they give the roots of $\det(xI_n+iX)$.
+\item \emph{If:} write $\bar A=\sum_ka_kw_1^{n-2k}w_2^k$ and let $r$ be the largest $k$ with $a_k\ne0$. Real roots give $\bar A(G;x,-1)=x^{n-2r}\prod_{j=1}^r(x^2-\mu_j^2)$ with $\mu_j>0$. Since $a_r\ne0$, some disjoint edges and even cycles of $G$ cover exactly $2r$ vertices. Even cycles have perfect matchings, so $G$ has a matching with $r$ edges $e_1,\dots,e_r$. Let $X$ have entries $\pm\mu_j$ on $e_j$ and 0 elsewhere. Then $\det(w_1I_n+sX)=w_1^{n-2r}\prod_j(w_1^2+w_2\mu_j^2)=\bar A(G;\mathbf w)$.
+\end{itemize}
+\end{proof}
+
+So if Conjecture 6.6 holds, such an $X$ always exists, and it can be supported on a matching. Remark 6.7 says the converse ``need not hold''. Without ``canonically'', it does hold.
+
+The matrix $X$ in this proof depends on choosing a matching. A canonical choice should not depend on such choices. Take ``canonically attached'' to mean at least this: every symmetry (\emph{automorphism}) of $G$ keeps $X(G)$ the same, up to the signs of its entries.
+
+\begin{theorem}\label{nocan}
+Let $n\ge4$ be even. There is no real skew-symmetric matrix $X$ supported on the edges of the cycle $C_n$ that is canonically attached to $C_n$ in this sense and satisfies $\bar A(C_n;\mathbf w)=\det(w_1I_n+sX)$.
+\end{theorem}
+\begin{proof}
+Every edge of $C_n$ can be moved to every other by an automorphism, so the entries of $X$ on the edges all have the same absolute value $a$. Now compare two coefficients.
+\begin{itemize}
+\item The coefficient of $w_1^{n-2}w_2$ in the determinant is the sum of $X_{uv}^2$ over the edges $uv$, which is $na^2$. In $\bar A(C_n)$ it is the number of edges, $n$. So $a=1$.
+\item The coefficient of $w_2^{n/2}$ in the determinant is $\det X$, which is the square of the Pfaffian of $X$. The Pfaffian is a sum with one term for each perfect matching. Here there are two, and each term is $\pm1$, so the square is 0 or 4. But in $\bar A(C_n)$ this coefficient is $s_n$, which lies strictly between 1 and 3. For $C_4$ it is $\frac43$.
+\end{itemize}
+\end{proof}
+
+\section*{Checks and use of AI tools}
+The formula $c(G)=\min_vd(v)$ in Theorem \ref{deck} was confirmed in exact arithmetic for every unicyclic graph with $4$, $6$ or $8$ vertices that is not a cycle. On December 23, 2026, a search found no earlier answer to either question. It was not exhaustive.
+
+The arguments, the Lean code and the text of this note were produced by Claude, an AI model, working from the author's prompts. The author has not verified the mathematics, and no human expert has checked it. Two statements have been checked in Lean 4, directly from the definition of $\bar A$ (file \texttt{AveragedMatching.lean}): that the deck determines $\bar A$ for all unicyclic graphs (\texttt{deck\_determines\_avg}), and Theorem \ref{nocan} for $n=4$ (\texttt{no\_canonical\_matrix}). The Lean file works at $w_2=1$, which loses nothing because $\bar A$ is homogeneous when $w_2$ is given degree $2$. Proposition \ref{equiv} and Theorem \ref{nocan} for $n\ge6$ are \emph{not} checked in Lean. The Lean file uses no \texttt{sorry} and only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). It is in the same folder as this note, at \url{https://github.com/nogueira6767/math-results}.
+
+\begin{thebibliography}{9}
+\bibitem{MA} J. J. Mira-Alban\'es, \emph{On matching polynomials and matching matrices of graphs}, preprint, December 17, 2026, \href{https://arxiv.org/abs/2612.29742v1}{arXiv:2612.29742v1}.
+\end{thebibliography}
+\end{document}

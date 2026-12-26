@@ -1,0 +1,76 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem*{question}{Question}
+\tikzset{v/.style={circle,fill,inner sep=1.5pt}}
+\title[A counterexample to Graffiti.pc conjecture 287]{A counterexample to Graffiti.pc conjecture 287, checked in Lean}
+\author{nogueira6767}
+\date{Draft, December 26, 2026. Not checked by a human expert.}
+\begin{document}
+\begin{abstract}
+Conjecture 287 of the program Graffiti.pc bounds the total domination number of a connected graph by the sum of two other numbers. We give a tree with $43$ vertices that violates the bound, with a short proof that can be followed by hand and that has been checked in Lean 4. The result is not new: others had disproved the conjecture before, with a smaller graph.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Graffiti.pc is a computer program that makes conjectures about graphs. Its conjectures are collected in the list \emph{Written on the Wall II}, kept by Ermelinda DeLaVi\~na \cite{W}. Conjecture 287 on that list reads as follows.
+
+\begin{quote}
+If $G$ is connected on $n>2$ vertices, then $\gamma_t(G)\le k+\mu(\overline G)$, where $k$ is the first step at which a zero appears in the Havel--Hakimi process.
+\end{quote}
+
+\textbf{That this conjecture is false was known before.} A counterexample with $27$ vertices was posted on December 15, 2026 \cite{P287}, and that page points to earlier disproofs reported by August 25, 2026. The example here is larger. What this note offers is a short proof that can be followed by hand, together with a version checked in Lean 4.
+
+\section{Definitions}
+\begin{itemize}
+\item $\gamma_t(G)$ is the \emph{total domination number}: the size of the smallest set $D$ of vertices such that every vertex of $G$, including those in $D$, has a neighbor in $D$.
+\item $\mu$ is the \emph{matching number}: the largest number of edges with no vertex in common. A graph with $n$ vertices has $\mu\le n/2$, since each edge uses two vertices.
+\item $\overline{G}$ is the \emph{complement} of $G$: it has the same vertices, and two of them are joined exactly when they are not joined in $G$.
+\item The \emph{Havel-Hakimi process} starts with the list of degrees (the numbers of edges at each vertex), largest first. In each step, remove the first number $d$, subtract 1 from each of the next $d$ numbers, and sort the list again.
+\end{itemize}
+
+In the lists below, $2^{28}$ means that the number 2 appears 28 times.
+
+\section{The counterexample}
+Let $G$ be the graph with a center $z$ and $14$ \emph{legs} $z-a_i-b_i-c_i$, for $i=1,\dots,14$ (Figure \ref{fig}). It has $1+14\cdot3=43$ vertices, and it is a tree.
+
+\begin{figure}[h]
+\begin{tikzpicture}[scale=.62]
+\node[v,inner sep=2pt](z) at (0,0){};
+\foreach \i in {1,...,14}{\draw(z)--(\i*360/14:3);\foreach \r in {1,2,3}{\node[v] at (\i*360/14:\r){};}}
+\end{tikzpicture}
+\caption{The graph $G$. Along each leg, the vertices from the center outwards are $a_i$, $b_i$, $c_i$.}\label{fig}
+\end{figure}
+
+\begin{theorem}
+For this graph, $\gamma_t(G)\ge28$, $k=6$ and $\mu(\overline G)\le21$. So $\gamma_t(G)>k+\mu(\overline G)$, and Conjecture 287 is false.
+\end{theorem}
+\begin{proof}
+We take the three numbers in turn.
+\begin{itemize}
+\item \textbf{$\gamma_t(G) \ge 28$.} The only neighbor of $c_i$ is $b_i$, so $b_i$ is in every total dominating set. The neighbors of $b_i$ are $a_i$ and $c_i$, so one of those is too. That is at least two vertices from each of the 14 legs.
+\item \textbf{$k = 6$.} The center has degree 14, the $a_i$ and $b_i$ have degree 2, and the $c_i$ have degree 1, so the list is $14, 2^{28}, 1^{14}$. The first step removes the 14 and turns fourteen of the 2s into 1s, which leaves $2^{14}, 1^{28}$. Each of the next four steps removes one 2 and turns two others into 1s, leaving $2^2, 1^{36}$. The sixth step removes a 2, lowers the other 2 to 1, and lowers a 1 to 0. This is the first zero.
+\item \textbf{$\mu(\overline{G}) \le 21$}, because $\overline{G}$ has 43 vertices and $43/2=21.5$.
+\end{itemize}
+So $\gamma_t(G)\ge28$, but $k+\mu(\overline G)\le6+21=27$.
+\end{proof}
+
+\section{A correction about Conjecture 281}
+The first version of the page that goes with this note also claimed to disprove Conjecture 281 of the same list. That was a mistake. The conjecture involves the complement $\overline G$ in a place where it was overlooked, so the graph given there refuted a different statement. Conjecture 281 had in fact already been disproved by others: by Zholdasbek, with a Lean proof and a $19$-vertex counterexample \cite{Z}, and with a $15$-vertex counterexample in \cite{P281}, which credits a still earlier one.
+
+\section*{Checks and use of AI tools}
+The arguments, the Lean code and the text of this note were produced by Claude, an AI model, working from the author's prompts. The author has not verified the mathematics, and no human expert has checked it. Lean 4 has checked that Conjecture 287 is false (theorem \texttt{conjecture287\_false} in \texttt{WOWII287.lean}). The definitions of the graph invariants in that file are adapted from \href{https://github.com/google-deepmind/formal-conjectures}{google-deepmind/formal-conjectures} (Apache License 2.0). The Lean file uses no \texttt{sorry} and only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). It is in the same folder as this note, at \url{https://github.com/nogueira6767/math-results}.
+
+\begin{thebibliography}{9}
+\bibitem{P281} A counterexample to conjecture 281 with $15$ vertices, file \texttt{Graffiti281TotalDominationCounterexample.md}, December 15, 2026, \href{https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti281TotalDominationCounterexample.md}{github.com/TanmayPatil-1/math-conjectures}.
+\bibitem{P287} A counterexample to conjecture 287 with $27$ vertices, file \texttt{Graffiti287HavelHakimiCounterexample.md}, December 15, 2026, \href{https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti287HavelHakimiCounterexample.md}{github.com/TanmayPatil-1/math-conjectures}.
+\bibitem{W} E. DeLaVi\~na, \emph{Written on the Wall II: conjectures of Graffiti.pc}, \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}.
+\bibitem{Z} A. Zholdasbek, Lean proof and counterexample for conjecture 281, December 6, 2026, \href{https://github.com/ZhAkhZ/graffiti-conjectures-lean}{github.com/ZhAkhZ/graffiti-conjectures-lean}.
+\end{thebibliography}
+\end{document}

@@ -2,7 +2,7 @@
 
 Answers to small questions from recent mathematics papers, each with a written proof. The work was done by Claude, an AI model. The repository owner has not verified the mathematics.
 
-Each folder has a page that starts with an explanation in plain words, followed by the exact statement, the proof, how it was checked, and what was known before. Where a result is not new, the page says who had it first.
+Each folder has a page that starts with an explanation in plain words, followed by the exact statement, the proof, how it was checked, and what was known before. Where a result is not new, the page says who had it first. Each folder also has a preprint-style paper, as a PDF with its TeX source.
 
 | Result | Folder | Status |
 |---|---|---|

@@ -1,0 +1,122 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem*{question}{Question}
+\tikzset{v/.style={circle,fill,inner sep=1.5pt}}
+\title[Spanning trees with a prescribed odd-degree set]{Subcubic spanning trees with a prescribed odd-degree set under an Ore-type condition}
+\author{nogueira6767}
+\date{Draft, December 26, 2026. Not checked by a human expert.}
+\begin{document}
+\begin{abstract}
+Let $G$ be a graph with $n\ge2$ vertices in which any two distinct nonadjacent vertices have degree sum at least $n+1$. We show that for every nonempty set $S$ of vertices of even size, $G$ has a spanning tree in which every vertex of $S$ has degree $1$ or $3$ and every other vertex has degree $2$. This answers a question of Wang and Wu, who proved it when the degree condition also holds for adjacent pairs in $S$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+All graphs are finite and simple. We write $V(G)$ and $E(G)$ for the sets of vertices and edges of a graph $G$, and $d(x)$ for the degree of $x$ in $G$. The \emph{order} of $G$ is its number of vertices. A \emph{spanning tree} of $G$ is a subgraph that is a tree and contains every vertex of $G$. For a tree $T$ we write $d_T(x)$ for the degree of $x$ in $T$.
+
+Suppose we choose an even number of vertices of $G$, at least two. Is there a spanning tree in which exactly the chosen vertices have odd degree? We ask for more: the chosen vertices should have degree $1$ or $3$, and all others degree $2$. If two vertices are chosen, such a tree is a path through all vertices of $G$ with the two chosen vertices as its ends. If all vertices are chosen, it is a spanning tree in which every degree is $1$ or $3$.
+
+\begin{theorem}\label{main}
+Let $G$ have order $n\ge2$, and suppose
+\[d(x)+d(y)\ge n+1\quad\text{for all distinct nonadjacent }x,y.\]
+Then for every nonempty $S\subseteq V(G)$ of even size, $G$ has a spanning tree $T$ with $d_T(v)\in\lbrace1,3\rbrace$ for $v\in S$ and $d_T(v)=2$ for $v\notin S$.
+\end{theorem}
+
+For $|S|=2$ this is a classical theorem of Ore \cite{Ore}. Wang and Wu \cite{WW} proved the statement under the extra assumption that the inequality also holds for adjacent $x,y\in S$. In particular, they cover the case where $S$ is independent. Their Question 4.2 asks whether the extra assumption can be dropped. Theorem \ref{main} says that it can.
+
+\medskip
+\noindent\textbf{Idea of the proof.} We start with a tree that has the right degrees but may miss some vertices of $S$. If it misses any, we show that it can be rebuilt to take in two more. Repeating this gives a spanning tree. The starting tree comes from \cite{WW}. The new part is the rebuilding step, Lemma \ref{key}. There we assume that no rebuilding works and count the edges that are then missing from $G$. So many would be missing that the degree condition would fail.
+
+\section{Facts from the paper of Wang and Wu}
+Let $W=V(G)\setminus S$. A tree $T\subseteq G$ is \emph{admissible} if it has at least two vertices, contains $W$, and has the required degree at each of its vertices. Write $R=V(G)\setminus V(T)$ and $r=|R|$, and let $L$ and $C$ be the sets of vertices with degree 1 and 3 in $T$. So $R$ is the set of vertices that $T$ misses, $L$ is the set of leaves of $T$, and $C$ is the set of its branch vertices. A leaf always means a leaf of $T$.
+
+Every vertex of $S$ is in exactly one of $R$, $L$ and $C$. Also $|L|=|C|+2$, because the degrees in a tree add up to twice the number of vertices minus 2. So $|L|+|C|$ is even, and since $|S|$ is even, $r$ is even too.
+\begin{enumerate}
+\item \textbf{An admissible tree exists} (Proposition 2.4 of \cite{WW}). As the authors note, for $n\ge3$ this uses the degree condition on nonadjacent pairs only. For $n=2$, $G=K_2$ and there is nothing to prove.
+\item \textbf{A consequence of Lemma 3.1 of \cite{WW}.} If $r\ge2$ and no admissible tree has vertex set $V(T)$ plus two vertices of $R$, then every leaf of $T$ has at most one neighbor in $R$, and every vertex of $R$ has a neighbor in $L$. This too uses only nonadjacent pairs.
+\end{enumerate}
+
+\section{The key lemma}
+\begin{lemma}\label{key}
+Let $G$ satisfy the condition of Theorem \ref{main}. Let $T$ be admissible, let $y\ne z$ be in $R$, and let every leaf of $T$ have at most one neighbor in $R$. Let $a,b\in L$ with $az,by\in E(G)$. Then there is an admissible tree on $V(T)\cup\lbrace y,z\rbrace$.
+\end{lemma}
+
+In words: $y$ and $z$ are two missed vertices, $a$ is a leaf of $T$ joined to $z$, and $b$ is a leaf of $T$ joined to $y$. Then $T$ can be rebuilt to include both $y$ and $z$.
+
+It does not matter whether $yz$ is an edge.
+
+The tree $T-px+ax$ means $T$ with the edge $px$ removed and the edge $ax$ added. To \emph{root} $T$ at $a$ means to hang the tree from $a$. Every other vertex $x$ then has a \emph{parent}, which is the next vertex on the way from $x$ to $a$, and $x$ is a \emph{child} of its parent. We root $T$ in two ways, at $a$ and at $b$.
+
+Suppose $T$ cannot be rebuilt. Then (E1) and (E2) below say that certain edges are missing from $G$, because each of them would give a way to rebuild $T$. After that we count the missing edges in two ways and get a contradiction.
+
+\begin{proof}
+By the assumption on leaves, $a\ne b$, and $ay$ and $bz$ are not edges. Suppose no such tree exists. Let $A,B,Y,Z$ be the sets of neighbors of $a,b,y,z$ in $V(T)$. Then $a\notin Y$, $b\notin Z$, and no leaf lies in both $Y$ and $Z$.
+
+\textbf{(E1)} Root $T$ at $a$. If the parent $p$ of $x$ is in $Y$, then $x\notin A$.
+
+Otherwise $p\ne a$, and $T-px+ax+py+az$ is an admissible tree on $V(T)\cup\lbrace y,z\rbrace$: removing $px$ cuts off the part of $T$ below $x$, and $ax$ attaches it again. Now $a$ has degree 3, $y$ and $z$ are leaves, and no other degree changes. (The vertex $p$ loses $x$ and gains $y$, and $x$ loses $p$ and gains $a$.) In the same way, with $T$ rooted at $b$, if the parent of $x$ is in $Z$ then $x\notin B$.
+
+\begin{figure}[h]
+\begin{tikzpicture}[scale=.95]
+\begin{scope}
+\node[v,label=above:$a$](a) at (0,0){};\node[v,label=above:$p$](p) at (2,0){};\node[v,label=above:$x$](x) at (3,0){};
+\node[v,label=below:$z$](z) at (0,-1){};\node[v,label=below:$y$](y) at (2,-1){};
+\draw (a)--(.6,0);\draw[dotted,thick](.6,0)--(1.4,0);\draw(1.4,0)--(p)--(x)--(3.7,0);\draw[dotted,thick](3.7,0)--(4.2,0);
+\end{scope}
+\draw[->,thick](5,-.3)--(6,-.3);
+\begin{scope}[xshift=7cm]
+\node[v,label=left:$a$](a) at (0,0){};\node[v,label=above:$p$](p) at (2,0){};\node[v,label=above:$x$](x) at (3,0){};
+\node[v,label=below:$z$](z) at (0,-1){};\node[v,label=below:$y$](y) at (2,-1){};
+\draw (a)--(.6,0);\draw[dotted,thick](.6,0)--(1.4,0);\draw(1.4,0)--(p);\draw(x)--(3.7,0);\draw[dotted,thick](3.7,0)--(4.2,0);
+\draw[very thick](a) to[bend left=45](x);\draw[very thick](p)--(y);\draw[very thick](a)--(z);
+\end{scope}
+\end{tikzpicture}
+\caption{The change in (E1). The edge $px$ is removed, and the three thick edges are added. Other branches of $T$ are not shown.}
+\end{figure}
+
+\textbf{(E2)} Let $c\in C$. Here we use a different change: we remove two of the three edges of $T$ at $c$, so that $c$ becomes a leaf. There are two cases.
+\begin{itemize}
+\item \textbf{Case 1:} $a$ and $b$ lie in the same component of $T-c$. Then $c$ has the same children $u,v$ in both rootings. It is impossible that $u\in A$ and $v\in B$, since $T-cu-cv+au+bv+az+by$ would be admissible: $c$ becomes a leaf, and $a$ and $b$ get degree 3. By symmetry, it is impossible that $v\in A$ and $u\in B$.
+\item \textbf{Case 2:} $a$ and $b$ lie in different components of $T-c$. Let $u$ and $v$ be the neighbors of $c$ towards $a$ and $b$, and $w$ the third neighbor ($u=a$ or $v=b$ is allowed). The children of $c$ are $v,w$ when rooted at $a$, and $u,w$ when rooted at $b$. It is impossible that $w\in A$ and $u\in B$, since $T-cu-cw+aw+bu+az+by$ would be admissible: $aw$ joins the parts containing $a$ and $w$, $bu$ joins the parts containing $b$ and $u$, and $c$ becomes a leaf. By symmetry, it is impossible that $w\in B$ and $v\in A$.
+\end{itemize}
+
+\textbf{Counting.} We count parent-child pairs that must be missing. For $p\in V(T)$, let $m(p)$ be the number of children $x$ of $p$ with $x\notin A$ when $T$ is rooted at $a$, plus the number of children $x$ of $p$ with $x\notin B$ when $T$ is rooted at $b$. Write $[\cdots]$ for 1 if the statement in the brackets holds and 0 if not. We first bound $m(p)$ from below for each kind of vertex.
+\begin{itemize}
+\item If $p\in W$, then $p$ has one child in each rooting, so $m(p)\ge[p\in Y]+[p\in Z]$ by (E1).
+\item If $p\in C$, then (E2) splits the four parent-child incidences at $p$ into two pairs, each with at least one counted, so $m(p)\ge2$. Also $m(p)\ge2[p\in Y]+2[p\in Z]$ by (E1). Hence $m(p)\ge[p\in Y]+[p\in Z]+1$.
+\item If $p\in L$, then $p$ is not in both $Y$ and $Z$, so $m(p)\ge0\ge[p\in Y]+[p\in Z]-1$.
+\end{itemize}
+
+These are all the vertices of $T$. Adding up over $p$, and using $|L|=|C|+2$, gives
+\[\sum_pm(p)\ge|Y|+|Z|+|C|-|L|=|Y|+|Z|-2.\]
+
+Now we bound the same sum from above. Write $|T|$ for the number of vertices of $T$, so $|T|=n-r$. Every vertex other than the root is a child exactly once in each rooting, so
+\[\sum_pm(p)=(|T|-1-|A|)+(|T|-1-|B|).\]
+
+Since $ay$ is not an edge, $d(a)+d(y)\ge n+1$. Here $d(a)=|A|+1$, because $z$ is the only neighbor of $a$ in $R$. Also $d(y)\le|Y|+r-1$, because $y$ has at most $r-1$ neighbors in $R$. So $|A|\ge|T|+1-|Y|$. In the same way $|B|\ge|T|+1-|Z|$. Hence
+\[\sum_pm(p)\le|Y|+|Z|-4,\]
+which contradicts the lower bound $|Y|+|Z|-2$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+\begin{proof}
+Let $T$ be an admissible tree with as many vertices as possible, and suppose $r>0$. Then $r\ge2$ because $r$ is even. By fact (2) of Section 2, every leaf has at most one neighbor in $R$ and every vertex of $R$ has a neighbor in $L$. Take any $y\ne z$ in $R$. Choose a leaf $b$ adjacent to $y$ and a leaf $a$ adjacent to $z$. Lemma \ref{key} gives a larger admissible tree, a contradiction. So $r=0$, which means that $T$ contains every vertex of $G$.
+\end{proof}
+
+\section*{Checks and use of AI tools}
+A computer search over every graph that satisfies the condition with $3$ to $10$ vertices, and every $S$, found no counterexample. On December 25, 2026, a search of the web, arXiv and GitHub found no earlier answer to the question. It was not exhaustive.
+
+The arguments, the Lean code and the text of this note were produced by Claude, an AI model, working from the author's prompts. The author has not verified the mathematics, and no human expert has checked it. Theorem \ref{main} has been checked in Lean 4 (theorem \texttt{OddTree.main} in \texttt{OddDegreeTrees.lean}). The Lean proof also shows that an admissible tree exists, so it does not rely on \cite{WW}. It extends trees by a different argument, so Lemma \ref{key} itself is not checked in Lean. The Lean file uses no \texttt{sorry} and only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). It is in the same folder as this note, at \url{https://github.com/nogueira6767/math-results}.
+
+\begin{thebibliography}{9}
+\bibitem{Ore} O. Ore, \emph{Hamilton connected graphs}, J. Math. Pures Appl. (9) 42 (1963), 21--27.
+\bibitem{WW} T. Wang, B. Wu, \emph{Subcubic spanning trees with a prescribed set of odd-degree vertices}, preprint, 2026, \href{https://arxiv.org/abs/2612.41223v1}{arXiv:2612.41223v1}.
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,8 @@
 >
 > **Who did this:** Claude, an AI model, wrote the Lean code and this page. Claude found a similar proof on December 25, 2026, before finding Ireland's paper. The repository owner has not verified the mathematics, and no human expert has reviewed it. Corrections are welcome: please open an issue.
 
+**Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It is a preprint-style write-up of the problem and the proof below.
+
 ## In plain words
 
 Two players, Lister and Painter, play on a graph, which is a set of points (*vertices*) with lines (*edges*) between some of them. In each round:

@@ -2,6 +2,8 @@
 
 > **Who did this:** Claude, an AI model, found the answer and wrote the proofs, the Lean code and this page. The repository owner has not verified the mathematics, and no human expert has reviewed it. Lean 4 has checked the theorem; see [Checks](#checks). Corrections are welcome: please open an issue.
 
+**Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It is a preprint-style write-up of the problem and the proof below.
+
 This answers Question 4.2 of T. Wang and B. Wu, *Subcubic spanning trees with a prescribed set of odd-degree vertices* ([arXiv:2612.41223v1](https://arxiv.org/abs/2612.41223v1), December 24, 2026). **The answer is yes.**
 
 ## In plain words

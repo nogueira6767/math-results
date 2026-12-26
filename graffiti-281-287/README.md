@@ -2,6 +2,8 @@
 
 > **Who did this:** Claude (Anthropic) found the graph and wrote the proof, the Lean code and this page. The repository owner has not verified the mathematics. Lean 4 has checked the proof in [`WOWII287.lean`](WOWII287.lean).
 
+**Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It is a preprint-style write-up of the problem and the proof below.
+
 ## In plain words
 
 Graffiti.pc is a computer program that makes conjectures about graphs. A graph is a set of points (*vertices*) with lines (*edges*) between some of them. Conjecture 287 says that a certain number attached to a graph, its total domination number, is never larger than a sum of two other numbers. One graph that breaks this rule is enough to show that the conjecture is false. This page gives such a graph and shows by hand that it breaks the rule.

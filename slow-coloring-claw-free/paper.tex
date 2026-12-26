@@ -1,0 +1,126 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem*{question}{Question}
+\tikzset{v/.style={circle,fill,inner sep=1.5pt}}
+\title[Slow coloring of claw-free graphs in Lean]{A Lean proof of Ireland's theorem on slow coloring of claw-free graphs}
+\author{nogueira6767}
+\date{Draft, December 26, 2026. Not checked by a human expert.}
+\begin{document}
+\begin{abstract}
+In the slow-coloring game, one player marks vertices of a graph and scores a point for each, and the other player colors an independent set of marked vertices. Dylan Ireland proved that on a claw-free graph the value of this game equals the chromatic sum, which settles three conjectures of Mahoney and Rose on rook graphs. We present a proof of this theorem that has been checked in Lean 4. The theorem is not new, and the proof is close to Ireland's.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\textbf{The theorem in this note is not new.} It is due to Dylan Ireland \cite{I}, who describes the argument as a variant of one by J. Graves \cite{G}. What we add is a proof in Lean 4. This note states the theorem and writes out the proof that the Lean file follows, which is close to Ireland's.
+
+\medskip
+\noindent\textbf{The game.} Two players, Lister and Painter, play on a graph $G$. In each round Lister marks a nonempty set $M$ of vertices that are not colored yet, and scores $|M|$ points. Painter then colors a nonempty subset of $M$ that is \emph{independent}, which means that no two of its vertices are joined by an edge. The game ends when all vertices are colored. Lister wants a high score, and Painter wants a low one. This is the slow-coloring game of Mahoney, Puleo and West \cite{MPW}.
+
+Write $V(G)$ for the set of vertices, $|M|$ for the size of a set $M$, and $G-I$ for the graph $G$ with the vertices of $I$ removed. The value $\mathring s(G)$ of the game is 0 when no vertex is left, and otherwise
+\[\mathring s(G)=\max_{\emptyset\ne M\subseteq V(G)}\Big(|M|+\min_I\mathring s(G-I)\Big),\]
+where $I$ runs over all nonempty independent subsets of $M$. Here $M$ is the set that Lister marks and $I$ is the set that Painter colors.
+
+\medskip
+\noindent\textbf{The chromatic sum.} A \emph{proper coloring} gives each vertex a color so that joined vertices get different colors. Here the colors are the numbers $1,2,3,\dots$. The \emph{chromatic sum} $\Sigma(G)$ is the least possible total of the colors over all proper colorings of $G$.
+
+Suppose Lister always marks everything that is left. A vertex that Painter colors in round $k$ has then scored exactly $k$ points, so the total score is the sum of the colors in a proper coloring. Hence $\mathring s(G)\ge\Sigma(G)$ for every graph \cite{MPW}. On some graphs Lister can do better. For the \emph{claw} (Figure \ref{claw}) the chromatic sum is $5$ and the value of the game is $6$ \cite{I}. A graph is \emph{claw-free} if no vertex has three neighbors that are pairwise not joined.
+
+\begin{figure}[h]
+\begin{tikzpicture}
+\node[v,label=above:$2$](c) at (0,0){};
+\foreach \t in {90,210,330}{\node[v](n\t) at (\t-30:1){};\draw(c)--(n\t);}
+\node at (60:1.3){$1$};\node at (180:1.3){$1$};\node at (300:1.3){$1$};
+\end{tikzpicture}
+\caption{The claw, with a proper coloring of sum $2+1+1+1=5$.}\label{claw}
+\end{figure}
+
+\begin{theorem}[Ireland \cite{I}]\label{main}
+If $G$ is claw-free, then $\mathring s(G)=\Sigma(G)$.
+\end{theorem}
+
+\section{Rook graphs}
+In a \emph{rook graph} the vertices are cells of a board, and two cells are joined if they are in the same row or the same column. The full board with $m$ rows and $n$ columns gives the graph written $K_m\mathbin{\square}K_n$. A \emph{Ferrers board} has rows that all start at the left edge and never get longer as you go down. Among any three neighbors of a cell, two are in the same row or the same column, so rook graphs are claw-free. More generally, $H\mathbin{\square}K_n$ is made of $n$ copies of a graph $H$, where all copies of the same vertex are joined to each other. As Ireland shows, Theorem \ref{main} therefore proves three conjectures of Mahoney and Rose \cite{MR}.
+
+\begin{corollary}[Ireland \cite{I}; Conjectures 3.10, 3.11 and 3.12 of \cite{MR}]\label{cor}\leavevmode
+\begin{enumerate}
+\item If $H$ is a graph with $m$ vertices and $n\ge m$, then $\mathring s(H\mathbin{\square}K_n)=\Sigma(H\mathbin{\square}K_n)=m\cdot\frac{n(n+1)}2$. In particular, this holds for $K_m\mathbin{\square}K_n$.
+\item $\mathring s(G)=\Sigma(G)$ for the rook graph $G$ of every Ferrers board.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Part (2) follows from Theorem \ref{main}, because rook graphs are claw-free. For part (1), color the cell in row $i$ and column $j$ of the full board with the number in $\{1,\dots,n\}$ that is congruent to $i+j$ modulo $n$. Since $m\le n$, this is a proper coloring of $K_m\mathbin{\square}K_n$. It uses each of the $n$ colors $m$ times, so $\Sigma(K_m\mathbin{\square}K_n)\le m\cdot\frac{n(n+1)}2$. The graph $H\mathbin{\square}K_n$ is a subgraph of $K_m\mathbin{\square}K_n$, and it contains $m$ copies of $K_n$ with no vertex in common. Each copy needs $n$ different colors, so its colors add up to at least $\frac{n(n+1)}2$. The value of the game does not go up when we pass to a subgraph \cite{MPW}. Together,
+\[m\cdot\tfrac{n(n+1)}2\le\Sigma(H\mathbin{\square}K_n)\le\mathring s(H\mathbin{\square}K_n)\le\mathring s(K_m\mathbin{\square}K_n)=\Sigma(K_m\mathbin{\square}K_n)\le m\cdot\tfrac{n(n+1)}2.\qedhere\]
+\end{proof}
+The value of $\Sigma(K_m\mathbin{\square}K_n)$ was already noted in \cite{MR}.
+
+\section{Proof of Theorem \ref{main}}
+We have seen that $\mathring s(G)\ge\Sigma(G)$. It remains to show that $\mathring s(G)\le\Sigma(G)$ when $G$ is claw-free.
+
+\medskip
+\noindent\textbf{The idea.} Fix a best coloring of $G$. Lister marks a set $M$ and scores $|M|$. We look for a set $I$ that Painter can color so that the rest of the graph has a coloring whose sum is smaller by at least $|M|$. Then Lister's gain in this round is paid for by the drop in the sum, and we can repeat the argument on what is left.
+
+\begin{proof}
+We use induction on the number of vertices. Let $C_1,\dots,C_t$ be the color classes of a proper coloring with sum $\Sigma(G)$, so $C_k$ is the set of vertices with color $k$. Let $M$ be the nonempty set that Lister marks.
+
+We go through the classes from the top one, $C_t$, down to $C_1$, and carry along an independent set of marked vertices. Write $X_k$ for the set that we carry after dealing with $C_k$. At each class we may exchange some vertices: carried vertices are put down and get color $k$, and vertices of $C_k$ are picked up. Write $C_k'$ for the set of vertices that have color $k$ afterwards.
+
+\textbf{One step.} Start with $X_{t+1}=\emptyset$. Suppose we arrive at $C_k$ carrying $X_{k+1}$, an independent subset of $M$ whose vertices come from $C_{k+1},\dots,C_t$. Let $H$ be the part of $G$ formed by the vertices of $X_{k+1}$ and $C_k$ and the edges between them.
+
+Both $X_{k+1}$ and $C_k$ are independent, so every edge of $H$ goes from one to the other. If a vertex had three neighbors in $H$, those three would lie in the same independent set, and $G$ would contain a claw. So every vertex of $H$ has at most two neighbors in $H$. This means that each connected piece of $H$ is a path or a cycle whose vertices alternate between $X_{k+1}$ and $C_k$.
+
+Take one piece, with $x$ vertices in $X_{k+1}$ and $c$ vertices in $C_k$. Because they alternate, $x\ge c-1$.
+\begin{itemize}
+\item \textbf{Exchange:} if all its vertices in $C_k$ are marked and $c>x$, pick up its vertices in $C_k$ (they go into $X_k$) and put down its vertices in $X_{k+1}$ (they go into $C_k'$).
+\item \textbf{Keep:} otherwise, go on carrying its vertices in $X_{k+1}$ (they go into $X_k$) and leave its vertices in $C_k$ where they are (they go into $C_k'$).
+\end{itemize}
+
+No edge joins two different pieces, so $X_k$ and $C_k'$ are again independent. Every vertex of $X_k$ is marked.
+
+\textbf{Claim:} $|X_k|\ge|C_k\cap M|$. In words, we leave class $k$ carrying at least as many vertices as there were marked vertices in it. It is enough to check this in each piece.
+\begin{itemize}
+\item If all $c$ of its vertices in $C_k$ are marked, we carry on the larger of the two sides, so $\max(x,c)\ge c$ vertices.
+\item If not, at most $c-1$ of them are marked, and we carry on $x\ge c-1$ vertices.
+\end{itemize}
+
+\textbf{The new sum.} Let $I=X_1$ be the set that we still carry at the end. It is an independent subset of $M$. Every other vertex lies in exactly one of $C_1',\dots,C_t'$, so these sets give a proper coloring of $G-I$. In step $k$ the vertices of $C_k$ and $X_{k+1}$ are shared out between $C_k'$ and $X_k$, so
+\[|C_k'|=|C_k|+|X_{k+1}|-|X_k|.\]
+
+The sum of the new coloring is therefore
+\[\Sigma(G)+\sum_kk\big(|X_{k+1}|-|X_k|\big)=\Sigma(G)-\sum_k|X_k|,\]
+because $|X_k|$ is counted $k-1$ times with a plus sign and $k$ times with a minus sign. By the claim, this is at most
+\[\Sigma(G)-\sum_k|C_k\cap M|=\Sigma(G)-|M|.\]
+
+\textbf{The end.} So $\Sigma(G-I)\le\Sigma(G)-|M|$. In particular $I$ is not empty, since otherwise the sum would drop without removing a vertex. Painter colors $I$. The graph $G-I$ is still claw-free and has fewer vertices, so $\mathring s(G-I)=\Sigma(G-I)$ by induction. With this answer to $M$, the total score is
+\[|M|+\mathring s(G-I)=|M|+\Sigma(G-I)\le\Sigma(G).\]
+
+This works for every $M$ that Lister can mark, so $\mathring s(G)\le\Sigma(G)$.
+\end{proof}
+
+\section{The Lean proof}
+The file \texttt{SlowColoring.lean} contains these theorems:
+\begin{itemize}
+\item \texttt{slow\_eq\_chromSum}: Theorem \ref{main}, for every finite claw-free graph;
+\item \texttt{slow\_rook}: $\mathring s=\Sigma$ for the rook graph on any set of cells of a board, which includes every Ferrers board;
+\item \texttt{conjecture\_3\_11} and \texttt{conjecture\_3\_10}: part (1) of Corollary \ref{cor}, for $H\mathbin{\square}K_n$ and for $K_m\mathbin{\square}K_n$.
+\end{itemize}
+
+\textbf{Earlier Lean work.} Ireland's paper cites a \href{https://github.com/rainwangphy/aftd-platform/blob/178c034eaa3b551ecd55c16997be920058cdba88/lean/AFTD/Kb/GameTheoryEconomics/ChromaticSumBoxProdCompleteGraph.lean}{formal proof by the AFTD project} of the value of $\Sigma(H\mathbin{\square}K_n)$, the part of Conjecture 3.11 that does not involve the game. AFTD also \href{https://github.com/rainwangphy/aftd-platform/blob/main/lean/AFTD/Kb/GameTheoryEconomics/SumColorCost.lean}{defines the game in Lean}. In the copy we read on December 25, 2026, it listed Conjectures 3.10 and 3.11 as open. We found no earlier Lean proof of the statements about $\mathring s$, but the search was not exhaustive. This file was written separately and uses its own definitions.
+
+\section*{Checks and use of AI tools}
+Claude found a similar proof on December 25, 2026, before finding Ireland's paper, which is dated December 24, 2026. The arguments, the Lean code and the text of this note were produced by Claude, an AI model, working from the author's prompts. The author has not verified the mathematics, and no human expert has checked it. Lean 4 has checked the theorems listed above. The Lean file uses no \texttt{sorry} and only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). It is in the same folder as this note, at \url{https://github.com/nogueira6767/math-results}.
+
+\begin{thebibliography}{9}
+\bibitem{G} J. Graves, \emph{The slow-coloring game on path power graphs}, master's thesis, Auburn University, 2022, \url{https://etd.auburn.edu/handle/10415/8443}.
+\bibitem{I} D. Ireland, \emph{Slow coloring of $k$-trees and of claw-free graphs}, preprint, December 24, 2026, \href{https://hexagonmath.org/2612.07336}{Hexagon 2612.07336}.
+\bibitem{MPW} T. Mahoney, G. J. Puleo, D. B. West, \emph{Online sum-paintability: the slow-coloring game}, Discrete Math. 341 (2018), 1084--1093, \href{https://arxiv.org/abs/1507.06513}{arXiv:1507.06513}.
+\bibitem{MR} T. Mahoney, J. Rose IV, \emph{Slow coloring of Ferrers rook graphs}, preprint, 2026, \href{https://arxiv.org/abs/2612.32287}{arXiv:2612.32287}.
+\end{thebibliography}
+\end{document}
