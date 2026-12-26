@@ -87,7 +87,7 @@ I_k=\int_0^\pi\re\bigl[\varphi(\theta)e^{-ik\theta}\bigr](1-\cos\theta)\,d\theta
 If $I_k>0$ for some $s\ge0$, then $a_k^2>a_{k-1}a_{k+1}$.
 \end{lemma}
 \begin{proof}
-Since $p_j=\frac1{2\pi}\int_{-\pi}^{\pi}\varphi(\theta)e^{-ij\theta}d\theta$, we get $2p_k-p_{k-1}-p_{k+1}=\frac2\pi I_k>0$. So $p_k>\frac12(p_{k-1}+p_{k+1})\ge\sqrt{p_{k-1}p_{k+1}}$. In $p_k^2>p_{k-1}p_{k+1}$ the powers of $x$ cancel.
+Since $p_j=\frac1{2\pi}\int_{-\pi}^{\pi}\varphi(\theta)e^{-ij\theta}d\theta$, we get $2p_k-p_{k-1}-p_{k+1}=\frac2\pi I_k>0$ (using $\varphi(-\theta)=\overline{\varphi(\theta)}$). So $p_k>\frac12(p_{k-1}+p_{k+1})\ge\sqrt{p_{k-1}p_{k+1}}$. In $p_k^2>p_{k-1}p_{k+1}$ the powers of $x$ cancel.
 \end{proof}
 
 We may choose $s$ freely, and we take the $s$ for which $k$ is the mean. As $s$ goes from $0$ to $\infty$, $\mu(s)$ decreases continuously from $N/2$ to $0$. So for each $0<k\le N/2$ there is exactly one $s\ge0$ with $\mu(s)=k$. From now on $s$ is this number, and for $s>0$
@@ -100,7 +100,7 @@ If $k\ge2000$ this gives $M\ge34.8$. So for $n\ge2000$ and $n\le k\le N/2$, one 
 \item Range B: $0\le u\le4$.
 \end{itemize}
 
-\noindent\textbf{The phase.} We have $\log(\varphi(\theta)e^{-ik\theta})=F(s-i\theta)-F(s)-ik\theta$. Since $F'(s)=-k$, the linear terms cancel. The quadratic term $-F''(s)\theta^2/2$ is real. So the argument of $\varphi(\theta)e^{-ik\theta}$ is at most
+\noindent\textbf{The phase.} We have $\log(\varphi(\theta)e^{-ik\theta})=F(s-i\theta)-F(s)-ik\theta$. Since $F'(s)=-k$, the linear terms cancel. The quadratic term $-F''(s)\theta^2/2$ is real. So the absolute value of the argument of $\varphi(\theta)e^{-ik\theta}$ is at most
 \begin{equation}\label{phase}
 \frac{\theta^3}{6}\sup_{0\le\eta\le\theta}|F'''(s-i\eta)| .
 \end{equation}
@@ -151,18 +151,18 @@ $u=10$, $M=34.8$ & $0.191$ & $0.040$\\
 $u=4$, $M=200$ & $0.205$ & $0.034$
 \end{tabular}
 \end{center}
-These two cases are enough. The quantities $\Phi$ and $\nu$ decrease as $u$ grows. As $M$ grows, $P$ increases, because the range gets longer and the angle in the cosine smaller, and $E_1$ decreases. $E_2$ and $E_3$ also decrease, since $M$ times the exponent is always more than $3/2$ in $E_2$ and more than $11/2$ in $E_3$. So $I_k>0$ in Range A.
+These two cases are enough. The quantities $\Phi$ and $\nu$ decrease as $u$ grows. As $M$ grows, $P$ increases, because the range gets longer and the angle in the cosine smaller, and $E_1$ decreases. $E_2$ and $E_3$ also decrease, since each exponent is $-M$ times a number that does not depend on $M$, and its size is always more than $3/2$ in $E_2$ and more than $11/2$ in $E_3$. So $I_k>0$ in Range A.
 
 \medskip
 \noindent\textbf{End of the proof of Lemma \ref{r}.} The same argument works for $\prod_{j\ge2}(1-q^j)^{-1}$ in place of $C_n(q)$ and any $k\ge2000$. There are then no terms with $m>n$, so $\Phi=\nu=0$, and again $M\ge34.8$. \qed
 
 \section{Range B}\label{B}
 Now $n\ge2000$ and $0\le u\le4$. Put $t=\theta n$ and $w=u+it$, and let
-\[h(y)=\log\frac{\sinh(y/2)}{y/2},\qquad a(y)=h(yu)-\re h(yw),\qquad K(w)=\int_1^2y^2h''(yw)\,dy-\int_0^1y^2h''(yw)\,dy .\]
+\[h(y)=\log\frac{\sinh(y/2)}{y/2},\qquad a(y)=h(yu)-\re h(yw),\]\[K(w)=\int_1^2y^2h''(yw)\,dy-\int_0^1y^2h''(yw)\,dy .\]
 
 \noindent\textbf{Size of $\varphi$ for $t\le2.5$.} Writing $1-e^{-y}=2e^{-y/2}\sinh(y/2)$ in \eqref{def}, all other factors cancel and
 \[-\log|\varphi|=\sum_{j=2}^n\bigl[a(1+\tfrac jn)-a(\tfrac jn)\bigr].\]
-Up to a constant, $a(y)$ is $-\frac12\log\bigl(1+\sin^2(yt/2)/\sinh^2(yu/2)\bigr)$. So $a$ is increasing on $[0,2]$, because $yt/2\le2.5<\pi$ there. Comparing the sums with integrals gives
+Up to a constant, $a(y)$ is $-\frac12\log\bigl(1+\sin^2(yt/2)/\sinh^2(yu/2)\bigr)$ (for $u=0$ take the limit $u\to0$). So $a$ is increasing on $[0,2]$, because $yt/2\le2.5<\pi$ there. Since $a(0)=0$, also $a\ge0$. Comparing the sums with integrals gives
 \begin{equation}\label{E}
 \bigl|-\log|\varphi|-nE\bigr|\le2a(2),\qquad E=\int_1^2a-\int_0^1a=\int_0^t(t-\rho)\re K(u+i\rho)\,d\rho .
 \end{equation}
@@ -189,7 +189,7 @@ A sum of independent $0$--$1$ variables has a single-peaked distribution. As $\p
 
 Finally, by Fourier inversion in the value of $T$, and since $|1-p+pe^{iy}|\le e^{-p(1-p)(1-\cos y)}$,
 \[\rho_r\le\frac1{P(T=r)}\max_\eta\prod_j\bigl|\mathbb E e^{i(\eta+j\theta)X_j}\bigr|\le\frac{e^{-(W-R)}}{P(T=r)},\qquad R=\Bigl|\sum_jw_je^{ij\theta}\Bigr| .\]
-The numbers $w_j$ rise and then fall and are at most $\frac14$. A sum of $e^{ij\theta}$ over an interval of $j$ has modulus at most $1/\sin(\theta/2)$, so $R\le1/(4\sin(\theta/2))$. Comparing $W=\sum_j\frac1{4\cosh^2(s(j-n-1/2)/2)}$ with the integral over $[-n,n]$ gives the bound for $W$.
+The numbers $w_j$ rise and then fall and are at most $\frac14$. A sum of $e^{ij\theta}$ over an interval of $j$ has modulus at most $1/\sin(\theta/2)$, so $R\le1/(4\sin(\theta/2))$. Comparing $W=\sum_j\frac1{4\cosh^2(s(j-n-1/2)/2)}$ with the integral over $[-n,n]$ gives the bound for $W$, since each half loses at most $\frac18$.
 \end{proof}
 For $u\le4$ and $t\ge2.5$ this gives $W-R\ge(0.2410-0.2001)n-\frac14\ge81$, so $|\varphi|$ is extremely small.
 
@@ -200,13 +200,13 @@ P&=\int_0^{\tau_1}e^{-v\tau^2/2}\cos\Bigl(\frac{c\tau^3}{6\sqrt n}\Bigr)\tau^2\B
 E_1=\int_{\tau_1}^\infty e^{-\alpha\tau^2}\tau^2d\tau,\\
 E_2&=4\pi n^{9/2}\cdot4.3(2n+1)\sqrt n\;e^{-(W-R)}.
 \end{align*}
-At $n=2000$ the computation gives $(E_1+E_2)/P<0.001$ on every interval. As $n$ grows, $c$ and $v$ do not increase and $\alpha$ does not decrease. So $\tau_1=(3\pi/c)^{1/3}n^{1/6}$ increases, $P$ increases, and $E_1$ and $E_2$ decrease. Hence $I_k>0$ for all $n\ge2000$ in Range B.
+At $n=2000$ we get $(E_1+E_2)/P<0.001$ on every interval. (The other program bounds $c$ more crudely and gets $0.15$, which is also enough.) Here $E_1$ covers $t_1\le t\le2.5$ and $E_2$ covers $t\ge2.5$. As $n$ grows, $c$ and $v$ do not increase and $\alpha$ does not decrease. So $\tau_1=(3\pi/c)^{1/3}n^{1/6}$ increases, $P$ increases, and $E_1$ and $E_2$ decrease. Hence $I_k>0$ for all $n\ge2000$ in Range B.
 
 \section{End of the proof}
 \begin{proof}[Proof of Theorem \ref{main}(i) and Corollary \ref{uni}]
 Let $n\ge2000$. For $72\le k\le n-1$, the numbers $a_{k-1},a_k,a_{k+1}$ are $r(k-1),r(k),r(k+1)$ by Lemma \ref{ends}, and Lemma \ref{r} applies. For $n\le k\le N/2$, Sections \ref{A} and \ref{B} give $I_k>0$, and Lemma \ref{key} applies. For $k>N/2$ use $a_k=a_{N-k}$. This proves (i) for $n\ge2000$.
 
-For the corollary, $r(k)\le r(k+1)$ for $k\ge1$ (add $1$ to the largest part), so $a_1\le\dots\le a_n$. On $71\le k\le N-71$ the sequence is positive, log-concave and symmetric, so it rises up to $N/2$ and then falls. The two ranges overlap.
+For the corollary, $r(k)\le r(k+1)$ for $k\ge1$ (add $1$ to the largest part), so $a_1\le\dots\le a_n$. For $72\le k\le N-72$ we proved $a_k^2>a_{k-1}a_{k+1}\ge0$, so $a_k>0$, and $a_{71}=r(71)>0$. So on $71\le k\le N-71$ the sequence is positive, log-concave and symmetric, so it rises up to $N/2$ and then falls. The two ranges overlap.
 
 For $n\le2000$ all coefficients were computed exactly from $C_{n+1}=C_n\,(1+q^{n+1})(1-q^{2n+1})/(1-q^{n+2})$. For each $21\le n\le2000$ log-concavity holds for $72\le k\le N/2$, and for each $16\le n\le2000$ the coefficients do not decrease for $1\le k\le N/2$.
 \end{proof}

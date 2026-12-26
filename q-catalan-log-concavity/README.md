@@ -39,7 +39,7 @@ Let $a_0,\dots,a_N$ be the coefficients of $C_n(q)=\prod_{j=2}^{n}\frac{1-q^{n+j
 | Log-concavity for $n\le2000$ | Exact computation. A second program agrees for $n\le400$ |
 | Log-concavity for $n\ge2000$ | Written proof, re-derived line by line by Claude. The computer inequalities were done by two separately written programs that use the same interval arithmetic library. **Not checked in Lean** |
 
-The review found one gap in the first version: a constant had been checked only at $n=2000$ but was used for all larger $n$. It is fixed in the paper and the programs.
+A second Claude agent, which had not seen the proof before, then tried to break the paper and found no gap. An earlier review found one gap in the first version: a constant had been checked only at $n=2000$ but was used for all larger $n$. It is fixed in the paper and the programs.
 
 **Earlier work.** We searched the web, arXiv and GitHub on December 26, 2026 and found no earlier proof of the log-concavity conjecture. Zenodo and Hexagon could only be covered through a general web search.
 

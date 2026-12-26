@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.IntervalCases
@@ -307,8 +308,9 @@ theorem logConcave_small {n : ℕ} (h1 : 21 ≤ n) (h2 : n ≤ 26) {C : ℤ⟦X�
 /-! ### The algebraic step of the reduction lemma (Lemma 5 of the paper) -/
 
 /-- If the tilted coefficients `p_j = a_j x^j` satisfy `2 p_k > p_(k-1) + p_(k+1)`, then
-`a_k^2 > a_(k-1) a_(k+1)`. -/
-theorem logConcave_of_midpoint (a b c x : ℚ) (k : ℕ) (hx : 0 < x) (ha : 0 ≤ a) (hc : 0 ≤ c)
+`a_k^2 > a_(k-1) a_(k+1)`. It is stated over any ordered field, so it covers the real `x = e^(-s)` of the paper. -/
+theorem logConcave_of_midpoint {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (a b c x : K) (k : ℕ) (hx : 0 < x) (ha : 0 ≤ a) (hc : 0 ≤ c)
     (h : a * x ^ k + c * x ^ (k + 2) < 2 * (b * x ^ (k + 1))) : a * c < b ^ 2 := by
   have hxk : 0 < x ^ k := pow_pos hx k
   have h1 : a + c * x ^ 2 < 2 * (b * x) := by
