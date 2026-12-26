@@ -53,6 +53,8 @@ Lean is a program that checks proofs step by step.
 - `conjecture_3_11`: if $H$ has $m$ vertices and $n\ge m$, then $\mathring s(H\mathbin{\square}K_n)=\Sigma(H\mathbin{\square}K_n)=m\cdot\frac{n(n+1)}2$;
 - `conjecture_3_10`: the same for $K_m\mathbin{\square}K_n$.
 
+The facts used from earlier papers are proved in the same file: $\Sigma\le\mathring s$ (`chromSum_le_slow`), and that adding edges never lowers $\mathring s$ (`slow_mono`). So nothing is taken on trust from another paper.
+
 It uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). With [Lean](https://lean-lang.org/) installed:
 
 ```sh

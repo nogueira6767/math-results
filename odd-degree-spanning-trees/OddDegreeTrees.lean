@@ -15,7 +15,8 @@ of odd-degree vertices", arXiv:2612.41223.
 * `OddTree.main`: the full theorem, with no hypothesis beyond the degree condition and
   `S` nonempty of even size.
 * `OddTree.exists_spanning_admissible`: a nonspanning admissible tree yields a spanning one.
-* `OddTree.exists_admissible`: an admissible tree exists.
+* `OddTree.exists_admissible`: an admissible tree exists (Proposition 2.4 of the paper).
+* `OddTree.leaf_facts`: the consequence of Lemma 3.1 of the paper that our written proof uses.
 
 Trees are handled as vertex set plus degree function (`TreeDeg`), and rooted at any chosen vertex by
 parent pointers with a height function (`Rooted`), which makes edge exchanges and counting short.
@@ -766,6 +767,142 @@ lemma extend (hO : Ore G) {S : Finset V} (hS : Even S.card) {P : Finset V} (hPu 
       · simp [e, h0]
       · simp [e, h0]; omega
   omega
+
+/-- The two facts used in the written proof of the key lemma (part of Lemma 3.1 of Wang and Wu, here
+under the condition on nonadjacent pairs only). Let `T` be an admissible tree on `P` that misses at
+least two vertices, and suppose that no admissible tree has vertex set `P` plus two missed vertices.
+Then every leaf of `T` has at most one neighbour outside `P`, and every vertex outside `P` is
+adjacent to a leaf of `T`. -/
+theorem leaf_facts (hO : Ore G) {S P : Finset V} {d : V → ℕ} (hA : Adm G S P d)
+    (hr : 2 ≤ Pᶜ.card)
+    (hno : ¬ ∃ y z d', y ∉ P ∧ z ∉ P ∧ y ≠ z ∧ Adm G S (insert z (insert y P)) d') :
+    (∀ a ∈ P, d a = 1 → dR G P a ≤ 1) ∧ ∀ z ∉ P, ∃ a ∈ P, d a = 1 ∧ G.Adj a z := by
+  -- two missed vertices cannot both be hung on a leaf `a`
+  have hins : ∀ y z a, y ∉ P → z ∉ P → y ≠ z → a ∈ P → d a = 1 →
+      TreeDeg G (insert z (insert y P)) (d1 (d1 d a y 3) y z 1) → False := by
+    intro y z a hy hz hyz ha hda hT
+    refine hno ⟨y, z, _, hy, hz, hyz, hT,
+      fun x hx => mem_insert_of_mem (mem_insert_of_mem (hA.2.1 x hx)), ?_⟩
+    have hyS : y ∈ S := by by_contra hs; exact hy (hA.2.1 y hs)
+    have hzS : z ∈ S := by by_contra hs; exact hz (hA.2.1 z hs)
+    have haS := hA.memS ha (by omega)
+    intro x hx
+    unfold d1
+    by_cases h1 : x = z
+    · subst h1; simp [hzS]
+    by_cases h2 : x = y
+    · subst h2; simp [hyS, h1]
+    by_cases h3 : x = a
+    · subst h3; simp [haS, h1, h2]
+    · simp only [mem_insert, h1, h2, false_or] at hx
+      simpa [h1, h2, h3] using hA.2.2 x hx
+  have hins' : ∀ y z a, y ∉ P → z ∉ P → y ≠ z → a ∈ P → d a = 1 →
+      TreeDeg G (insert y P) (d1 d a y 2) → G.Adj a z → False := by
+    intro y z a hy hz hyz ha hda hT haz
+    have hya : y ≠ a := fun e => hy (e ▸ ha)
+    have hza : z ≠ a := fun e => hz (e ▸ ha)
+    refine hins y z a hy hz hyz ha hda (hT.addLeaf (mem_insert_of_mem ha) (by simp [hz, hyz.symm])
+      haz ?_ ?_ ?_)
+    · simp [d1, hya.symm, hza.symm]
+    · simp [d1]
+    · intro x hx hxa
+      have hxz : x ≠ z := by rintro rfl; simp [hz, hyz.symm] at hx
+      by_cases hxy : x = y
+      · subst hxy; simp [d1, hxz]
+      · simp [d1, hxz, hxy, hxa]
+  have hd1 : ∀ a ∈ P, d a = 1 → ∀ y ∉ P, d1 d a y 2 a = d a + 1 ∧ d1 d a y 2 y = 1 ∧
+      ∀ x ∈ P, x ≠ a → d1 d a y 2 x = d x := by
+    intro a ha hda y hy
+    have : a ≠ y := fun e => hy (e ▸ ha)
+    refine ⟨by simp [d1, this, hda], by simp [d1], fun x hx hxa => ?_⟩
+    have : x ≠ y := fun e => hy (e ▸ hx)
+    simp [d1, this, hxa]
+  have hL : ∀ a ∈ P, d a = 1 → dR G P a ≤ 1 := by
+    intro a ha hda
+    by_contra hlt
+    obtain ⟨y, hy, z, hz, hyz⟩ := one_lt_card.1 (not_le.1 hlt)
+    rw [mem_filter, mem_compl] at hy hz
+    obtain ⟨e1, e2, e3⟩ := hd1 a ha hda y hy.1
+    exact hins' y z a hy.1 hz.1 hyz ha hda (hA.1.addLeaf ha hy.1 hy.2 e1 e2 e3) hz.2
+  refine ⟨hL, fun z hz => ?_⟩
+  by_contra hcon
+  push Not at hcon
+  -- `z` has no leaf among its neighbours, so its neighbours contribute nothing positive
+  have hbz : ∀ p ∈ P, G.Adj z p → 2 - (d p : ℤ) ≤ 0 := by
+    intro p hp e
+    have h1 : d p ≠ 1 := fun h => hcon p hp h e.symm
+    have := hA.val hp; omega
+  -- `z` can be hung on any leaf
+  have hput : ∀ a ∈ P, d a = 1 → TreeDeg G (insert z P) (d1 d a z 2) := by
+    intro a ha hda
+    obtain ⟨e1, e2, e3⟩ := hd1 a ha hda z hz
+    rcases hA.1.exchange' hO ha hz (hcon a ha hda) ∅ (by simp) with h | h | h
+    · exact h _ e1 e2 e3
+    · simp at h
+    · exfalso
+      have h1 := dR_lt (G := G) hz
+      have h2 := hL a ha hda
+      have h3 : ∑ p ∈ P.filter (G.Adj z), (2 - (d p : ℤ)) ≤ 0 := sum_nonpos fun p hp =>
+        hbz p (mem_filter.1 hp).1 (mem_filter.1 hp).2
+      simp only [card_empty] at h
+      omega
+  by_cases hex : ∃ a ∈ P, d a = 1 ∧ 0 < dR G P a
+  · obtain ⟨a, ha, hda, hpos⟩ := hex
+    obtain ⟨y, hy⟩ := card_pos.1 hpos
+    rw [mem_filter, mem_compl] at hy
+    have hzy : z ≠ y := by rintro rfl; exact hcon a ha hda hy.2
+    exact hins' z y a hz hy.1 hzy ha hda (hput a ha hda) hy.2
+  · push Not at hex
+    obtain ⟨a, ha, hda⟩ : ∃ a ∈ P, d a = 1 := by
+      by_contra hc
+      push Not at hc
+      have h1 : ∑ p ∈ P, d p ≥ ∑ p ∈ P, 2 := sum_le_sum fun p hp => by
+        have := hA.val hp; have := hc p hp; omega
+      have h2 := hA.1.sum
+      simp at h1; omega
+    obtain ⟨y, hy, hyz⟩ := exists_mem_ne (lt_of_lt_of_le one_lt_two hr) z
+    have hy := mem_compl.1 hy
+    have hout : ∀ p ∈ P, d p = 1 → ∀ v ∉ P, ¬ G.Adj p v := by
+      intro p hp hdp v hv e
+      have h1 : 0 < dR G P p := card_pos.2 ⟨v, mem_filter.2 ⟨mem_compl.2 hv, e⟩⟩
+      have := hex p hp hdp; omega
+    obtain ⟨e1, e2, e3⟩ := hd1 a ha hda z hz
+    have hyP : y ∉ insert z P := by simp [hy, hyz]
+    have hza : z ≠ a := fun e => hz (e ▸ ha)
+    have hya : y ≠ a := fun e => hy (e ▸ ha)
+    rcases (hput a ha hda).exchange' hO (mem_insert_of_mem ha) hyP (hout a ha hda y hy) ∅ (by simp)
+      with h | h | h
+    · refine hins z y a hz hy hyz.symm ha hda (h _ ?_ ?_ ?_)
+      · simp [d1, hya.symm, hza.symm]
+      · simp [d1]
+      · intro x hx hxa
+        have hxy : x ≠ y := by rintro rfl; exact hyP hx
+        by_cases hxz : x = z
+        · subst hxz; simp [d1, hxy]
+        · simp [d1, hxz, hxy, hxa]
+    · simp at h
+    · have h1 := dR_lt (G := G) hyP
+      have h0 := hex a ha hda
+      have h2 : dR G (insert z P) a ≤ dR G P a := by
+        apply card_le_card
+        apply filter_subset_filter
+        exact compl_subset_compl.2 (subset_insert _ _)
+      have h3 : ∑ p ∈ (insert z P).filter (G.Adj y), (2 - (d1 d a z 2 p : ℤ)) ≤ 1 := by
+        calc _ ≤ ∑ p ∈ (insert z P).filter (G.Adj y), (if p = z then (1 : ℤ) else 0) := by
+              apply sum_le_sum
+              intro p hp
+              obtain ⟨hp1, hp2⟩ := mem_filter.1 hp
+              by_cases hpz : p = z
+              · subst hpz; simp [d1]
+              · have hpP : p ∈ P := by simpa [hpz] using hp1
+                have hpa : p ≠ a := by
+                  rintro rfl; exact hout p ha hda y hy hp2.symm
+                rw [e3 p hpP hpa, ite_eq_right hpz]
+                have h4 : d p ≠ 1 := fun e => hout p hpP e y hy hp2.symm
+                have := hA.val hpP; omega
+          _ ≤ 1 := by rw [sum_ite_eq']; split_ifs <;> simp
+      simp only [card_empty] at h
+      omega
 
 /-- `T` is an admissible tree for `S`: a subtree of `G` with at least two vertices that contains
 every vertex outside `S`, with degree `1` or `3` at its vertices in `S` and `2` at the others. -/
@@ -2677,3 +2814,4 @@ end OddTree
 #print axioms OddTree.main
 #print axioms OddTree.exists_spanning_admissible
 #print axioms OddTree.exists_admissible
+#print axioms OddTree.leaf_facts

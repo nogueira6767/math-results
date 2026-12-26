@@ -97,7 +97,7 @@ Let $T$ be an admissible tree with as many vertices as possible, and suppose $r\
 
 ## Checks
 
-**Lean** is a program that checks proofs step by step. [`OddDegreeTrees.lean`](OddDegreeTrees.lean) proves the theorem above as `OddTree.main`, stated only with Mathlib's own definitions. It also proves that an admissible tree exists (`OddTree.exists_admissible`), so it does not rely on the paper for any step. For extending a tree it uses a different argument from the one on this page, so the key lemma above is not checked in Lean. It uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). With [Lean](https://lean-lang.org/) installed:
+**Lean** is a program that checks proofs step by step. [`OddDegreeTrees.lean`](OddDegreeTrees.lean) proves the theorem above as `OddTree.main`, stated only with Mathlib's own definitions. It also proves that an admissible tree exists (`OddTree.exists_admissible`), so it does not rely on the paper for any step. Fact 2 above, the consequence of their Lemma 3.1, is proved separately as `OddTree.leaf_facts`, so both facts this page takes from the preprint are checked. For the theorem itself, the Lean file extends trees by a different argument from the one on this page, so the key lemma above is not checked in Lean. It uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). With [Lean](https://lean-lang.org/) installed:
 
 ```sh
 lake exe cache get

@@ -1,4 +1,23 @@
-import Mathlib
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Data.Nat.Cast.Order.Field
+import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Topology.Algebra.Order.Polynomial
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Two questions on averaged matching polynomials
@@ -17,6 +36,13 @@ degree 2, so `avg G` and `n` determine it.
 * `no_canonical_matrix` (Remark 6.7): for the 4-cycle, no real skew-symmetric matrix `M` that is
   supported on the edges and is preserved by all automorphisms, up to the signs of its entries,
   satisfies `det (x I + M) = avg`.
+* `no_canonical_matrix_even`: the same for every cycle of even length `n ≥ 4`.
+* `realRooted_iff`: a real skew-symmetric matrix `M` supported on the edges of `G` with
+  `det (x I + M) = avg` exists if and only if `Ā(G; x, -1)` has only real roots.
+
+Everything is derived from the definition of the average. No theorem of the paper is assumed. In
+particular the derivative formula of its Remark 6.10 is proved here (`derivative_avg`), and its
+Theorem 6.3 is not used.
 
 Proofs and code by Claude (Anthropic).
 -/
@@ -1273,9 +1299,836 @@ theorem no_canonical_matrix : ¬ ∃ M : Matrix (Fin 4) (Fin 4) ℝ, M.transpose
     rcases sq_eq_one_iff.1 hq with h' | h' <;>
     rw [h, h'] at h0 <;> norm_num at h0
 
+/-! ### Nonsingular skew-symmetric matrices and perfect matchings -/
+
+/-- If a skew-symmetric matrix is nonsingular, its index set splits into pairs `u, v` with
+`M u v ≠ 0`. -/
+lemma exists_perfect : ∀ (n : ℕ) (ι : Type) [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℝ),
+    Fintype.card ι = n → (∀ i j, M j i = - M i j) → M.det ≠ 0 →
+    ∃ (k : ℕ) (g : Fin 2 × Fin k → ι), Function.Bijective g ∧ ∀ a, M (g (0, a)) (g (1, a)) ≠ 0 := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro ι _ _ M hn hsk hdet
+  rcases isEmpty_or_nonempty ι with he | ⟨⟨u⟩⟩
+  · exact ⟨0, fun x => x.2.elim0, ⟨fun x => x.2.elim0, fun x => he.elim x⟩, fun a => a.elim0⟩
+  have hu : IsUnit M.det := isUnit_iff_ne_zero.2 hdet
+  set N := M⁻¹ with hNdef
+  have hMN : M * N = 1 := Matrix.mul_nonsing_inv M hu
+  have hNM : N * M = 1 := Matrix.nonsing_inv_mul M hu
+  have hNsk : ∀ i j, N j i = - N i j := by
+    have h1 : (-N.transpose) * M = 1 := by
+      have h2 : M = - M.transpose := by ext i j; simp [hsk j i]
+      calc (-N.transpose) * M = (-N.transpose) * (- M.transpose) := by rw [← h2]
+        _ = (M * N).transpose := by rw [Matrix.transpose_mul]; simp
+        _ = 1 := by rw [hMN]; simp
+    have h3 : N = -N.transpose := Matrix.inv_eq_left_inv h1
+    intro i j
+    have := congrFun (congrFun h3 j) i
+    simpa using this
+  obtain ⟨v, hMv, hNv⟩ : ∃ v, M u v ≠ 0 ∧ N v u ≠ 0 := by
+    by_contra hc
+    push Not at hc
+    have h1 := congrFun (congrFun hMN u) u
+    rw [Matrix.mul_apply, Matrix.one_apply_eq, Finset.sum_eq_zero] at h1
+    · norm_num at h1
+    · intro v _
+      by_cases h : M u v = 0
+      · simp [h]
+      · simp [hc v h]
+  have huv : v ≠ u := by
+    rintro rfl
+    have := hsk v v
+    exact hMv (by linarith)
+  have hNd : ∀ i, N i i = 0 := fun i => by have := hNsk i i; linarith
+  let κ := {x : ι // x ≠ u ∧ x ≠ v}
+  let D : Matrix κ κ ℝ := M.submatrix Subtype.val Subtype.val
+  have hD : D.det ≠ 0 := by
+    intro h0
+    obtain ⟨w, hw, hDw⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
+    let W : ι → ℝ := fun x => if h : x ≠ u ∧ x ≠ v then w ⟨x, h⟩ else 0
+    have hsum : ∀ i, (M.mulVec W) i = ∑ x : κ, M i x * w x := by
+      intro i
+      calc (M.mulVec W) i = ∑ x, M i x * W x := rfl
+        _ = ∑ x ∈ univ.filter (fun x => x ≠ u ∧ x ≠ v), M i x * W x := by
+          refine (Finset.sum_subset (Finset.subset_univ _) fun x _ hx => ?_).symm
+          have : ¬(x ≠ u ∧ x ≠ v) := fun h => hx (by simp [h])
+          simp only [W]; rw [dif_neg this, mul_zero]
+        _ = ∑ x : κ, M i x.1 * W x.1 := Finset.sum_subtype _ (by simp) _
+        _ = _ := Finset.sum_congr rfl fun x _ => by simp only [W]; rw [dif_pos x.2]
+    set y := M.mulVec W with hy
+    have hy0 : ∀ x, x ≠ u ∧ x ≠ v → y x = 0 := by
+      intro x hx
+      rw [hsum]
+      exact congrFun hDw ⟨x, hx⟩
+    have hWy : ∀ x, W x = N x u * y u + N x v * y v := by
+      intro x
+      have h1 : W = N.mulVec y := by
+        rw [hy, Matrix.mulVec_mulVec, hNM, Matrix.one_mulVec]
+      rw [congrFun h1 x]
+      simp only [Matrix.mulVec, dotProduct]
+      rw [← Finset.sum_subset (Finset.subset_univ {u, v}), Finset.sum_pair huv.symm]
+      intro z _ hz
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hz
+      rw [hy0 z hz, mul_zero]
+    have hWu : W u = 0 := by simp [W]
+    have hWv : W v = 0 := by simp [W]
+    have e1 := hWy u
+    have e2 := hWy v
+    rw [hWu, hNd, zero_mul, zero_add, hNsk v u] at e1
+    rw [hWv, hNd, zero_mul, add_zero] at e2
+    have hyu : y u = 0 := by
+      rcases mul_eq_zero.1 e2.symm with h | h
+      · exact absurd h hNv
+      · exact h
+    have hyv : y v = 0 := by
+      rcases mul_eq_zero.1 e1.symm with h | h
+      · exact absurd (neg_eq_zero.1 h) hNv
+      · exact h
+    apply hw
+    funext x
+    have := hWy x.1
+    rw [hyu, hyv, mul_zero, mul_zero, add_zero] at this
+    simp only [W] at this
+    rw [dif_pos x.2] at this
+    exact this
+  have hcard : Fintype.card κ < n := by
+    rw [← hn]
+    exact Fintype.card_subtype_lt (x := u) (by simp)
+  obtain ⟨k, g, hg, hgM⟩ := ih _ hcard κ D rfl (fun i j => hsk _ _) hD
+  refine ⟨k + 1, fun x => Fin.cases (if x.1 = 0 then u else v) (fun a => (g (x.1, a)).1) x.2,
+    ⟨?_, ?_⟩, ?_⟩
+  · rintro ⟨a, i⟩ ⟨b, j⟩ h
+    induction i using Fin.cases with
+    | zero =>
+      induction j using Fin.cases with
+      | zero =>
+        fin_cases a <;> fin_cases b <;>
+          first | rfl | exact absurd h huv | exact absurd h huv.symm
+      | succ j =>
+        exfalso
+        have := (g (b, j)).2
+        simp only [Fin.cases_zero, Fin.cases_succ] at h
+        rw [← h] at this
+        split_ifs at this <;> simp at this
+    | succ i =>
+      induction j using Fin.cases with
+      | zero =>
+        exfalso
+        have := (g (a, i)).2
+        simp only [Fin.cases_zero, Fin.cases_succ] at h
+        rw [h] at this
+        split_ifs at this <;> simp at this
+      | succ j =>
+        simp only [Fin.cases_succ] at h
+        have := hg.1 (Subtype.ext h)
+        simp only [Prod.mk.injEq] at this ⊢
+        exact ⟨this.1, by rw [this.2]⟩
+  · intro x
+    by_cases h1 : x = u
+    · exact ⟨(0, 0), by simp [h1]⟩
+    by_cases h2 : x = v
+    · exact ⟨(1, 0), by simp [h2]⟩
+    obtain ⟨⟨a, i⟩, hi⟩ := hg.2 ⟨x, h1, h2⟩
+    exact ⟨(a, i.succ), by simp [hi]⟩
+  · intro a
+    induction a using Fin.cases with
+    | zero => simpa using hMv
+    | succ a => exact hgM a
+
+lemma exists_sub {V : Type*} (G : SimpleGraph V) : ∀ (m : ℕ) (S : Finset V),
+    (av G S).coeff m ≠ 0 → ∃ T ⊆ S, T.card + m = S.card ∧ c0 G T ≠ 0 := by
+  intro m
+  induction m with
+  | zero => exact fun S hS => ⟨S, subset_rfl, rfl, hS⟩
+  | succ m ih =>
+    intro S hS
+    have h1 : (derivative (av G S)).coeff m ≠ 0 := by
+      rw [coeff_derivative]
+      exact mul_ne_zero hS (by positivity)
+    rw [derivative_av, Polynomial.finsetSum_coeff] at h1
+    obtain ⟨v, hv, hv0⟩ := Finset.exists_ne_zero_of_sum_ne_zero h1
+    obtain ⟨T, hT, hc, h0⟩ := ih _ hv0
+    refine ⟨T, hT.trans (erase_subset _ _), ?_, h0⟩
+    have := card_erase_add_one hv
+    omega
+
+/-- If the coefficient of `x ^ m` in the averaged polynomial is not zero, then `G` has a matching
+that misses exactly `m` vertices. -/
+lemma exists_matching {n : ℕ} (G : SimpleGraph (Fin n)) (m : ℕ) (h : (avg G).coeff m ≠ 0) :
+    ∃ (k : ℕ) (g : Fin 2 × Fin k → Fin n), 2 * k + m = n ∧ Function.Injective g ∧
+      ∀ a, G.Adj (g (0, a)) (g (1, a)) := by
+  rw [← av_univ] at h
+  obtain ⟨T, -, hc, h0⟩ := exists_sub G m _ h
+  rw [c0, av, avg_coeff_zero] at h0
+  obtain ⟨σ, -, hσ⟩ := Finset.exists_ne_zero_of_sum_ne_zero (right_ne_zero_of_mul h0)
+  set K := G.comap fun i => ((T.equivFin.symm i : T) : Fin n) with hK
+  obtain ⟨k, g, hg, hgB⟩ := exists_perfect _ (Fin T.card) (B K σ) rfl
+    (fun i j => congrFun (congrFun (B_skew K σ) i) j) hσ
+  refine ⟨k, fun x => ((T.equivFin.symm (g x) : T) : Fin n), ?_, ?_, fun a => ?_⟩
+  · have := Fintype.card_of_bijective hg
+    simp at this hc
+    omega
+  · exact (Subtype.val_injective.comp T.equivFin.symm.injective).comp hg.1
+  · by_contra hna
+    apply hgB a
+    have : ¬ K.Adj (g (0, a)) (g (1, a)) := hna
+    simp [B, this]
+
+/-! ### The averaged polynomial as a determinant -/
+
+/-- The averaged polynomial at `w₁ = z`, `w₂ = -1`, straight from the definition: the average of
+`det (z I + i B)` over all labellings. -/
+def avgNeg {n : ℕ} (G : SimpleGraph (Fin n)) (z : ℂ) : ℂ :=
+  ((n.factorial : ℂ))⁻¹ * ∑ σ : Perm (Fin n),
+    (z • (1 : Matrix (Fin n) (Fin n) ℂ) + Complex.I • (B G σ).map Complex.ofReal).det
+
+lemma aeval_det {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (w : ℂ) :
+    aeval w (pencil M).det = (w • (1 : Matrix (Fin n) (Fin n) ℂ) + M.map Complex.ofReal).det := by
+  rw [← AlgHom.coe_toRingHom, RingHom.map_det]
+  congr 1
+  ext i j
+  simp only [pencil, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply,
+    Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
+  split <;> simp
+
+lemma avgNeg_eq {n : ℕ} (G : SimpleGraph (Fin n)) (z : ℂ) :
+    avgNeg G z = Complex.I ^ n * aeval (-Complex.I * z) (avg G) := by
+  have h : ∀ σ : Perm (Fin n),
+      (z • (1 : Matrix (Fin n) (Fin n) ℂ) + Complex.I • (B G σ).map Complex.ofReal).det =
+      Complex.I ^ n * aeval (-Complex.I * z) (pencil (B G σ)).det := by
+    intro σ
+    rw [aeval_det]
+    have hs := Matrix.det_smul ((-Complex.I * z) • (1 : Matrix (Fin n) (Fin n) ℂ) +
+      (B G σ).map Complex.ofReal) Complex.I
+    rw [Fintype.card_fin] at hs
+    rw [← hs]
+    congr 1
+    rw [smul_add, smul_smul]
+    congr 2
+    rw [← mul_assoc, mul_neg, Complex.I_mul_I]; simp
+  simp only [avgNeg, avg, h, map_mul, map_sum, aeval_C, ← Finset.mul_sum]
+  simp
+  ring
+
+/-- A real polynomial whose complex roots are all purely imaginary is a product of a power of `x`
+and factors `x² + μ²`. -/
+lemma imag_factor : ∀ (n : ℕ) (p : ℝ[X]), p.Monic → p.natDegree = n →
+    (∀ z : ℂ, aeval z p = 0 → z.re = 0) →
+    ∃ (m r : ℕ) (μ : Fin r → ℝ), (∀ j, μ j ≠ 0) ∧ p = X ^ m * ∏ j, (X ^ 2 + C (μ j ^ 2)) := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro p hp hn hz
+  rcases Nat.eq_zero_or_pos n with h0 | hpos
+  · refine ⟨0, 0, fun j => j.elim0, fun j => j.elim0, ?_⟩
+    rw [hp.natDegree_eq_zero.1 (hn.trans h0)]; simp
+  have hdeg : p.degree ≠ 0 := by
+    rw [degree_eq_natDegree hp.ne_zero, hn]; exact_mod_cast hpos.ne'
+  obtain ⟨z, hz0⟩ := IsAlgClosed.exists_aeval_eq_zero ℂ p hdeg
+  have hre := hz z hz0
+  by_cases him : z.im = 0
+  · -- the root 0
+    have hzz : z = 0 := Complex.ext hre him
+    have h1 : X ∣ p := by
+      rw [X_dvd_iff]
+      rw [hzz, ← coeff_zero_eq_aeval_zero'] at hz0
+      exact Complex.ofReal_eq_zero.1 hz0
+    obtain ⟨q, rfl⟩ := h1
+    have hq : q.Monic := monic_X.of_mul_monic_left hp
+    have hqn : q.natDegree + 1 = n := by
+      rw [← hn, natDegree_X_mul hq.ne_zero]
+    obtain ⟨m, r, μ, hμ, hqe⟩ := ih _ (by omega) q hq rfl (fun w hw => hz w (by simp [hw]))
+    exact ⟨m + 1, r, μ, hμ, by rw [hqe]; ring⟩
+  · have hI : aeval z (X ^ 2 + C (z.im ^ 2) : ℝ[X]) = 0 := by
+      have : z = z.im * Complex.I := Complex.ext (by simp [hre]) (by simp)
+      simp only [map_add, map_pow, aeval_X, aeval_C, Complex.coe_algebraMap]
+      rw [this]; simp [mul_pow]
+    have hqm : (X ^ 2 + C (z.im ^ 2) : ℝ[X]).Monic := monic_X_pow_add_C _ (by norm_num)
+    have hqd : (X ^ 2 + C (z.im ^ 2) : ℝ[X]).natDegree = 2 := natDegree_X_pow_add_C
+    have h1 : (X ^ 2 + C (z.im ^ 2) : ℝ[X]) ∣ p := by
+      rw [← modByMonic_eq_zero_iff_dvd hqm]
+      set t := p %ₘ (X ^ 2 + C (z.im ^ 2) : ℝ[X]) with ht
+      have h2 : aeval z t = 0 := by
+        rw [ht, aeval_modByMonic_eq_self_of_root hI, hz0]
+      have h3 : t.natDegree ≤ 1 := by
+        have := natDegree_modByMonic_lt p hqm (by intro h; rw [h] at hqd; simp at hqd)
+        rw [hqd] at this
+        exact Nat.le_of_lt_succ this
+      obtain ⟨a, b, hab⟩ := exists_eq_X_add_C_of_natDegree_le_one h3
+      rw [hab] at h2 ⊢
+      simp only [map_add, map_mul, aeval_X, aeval_C, Complex.coe_algebraMap] at h2
+      have h4 := congrArg Complex.im h2
+      have h5 := congrArg Complex.re h2
+      simp [hre] at h4 h5
+      have ha : a = 0 := h4.resolve_right him
+      rw [ha, h5]; simp
+    obtain ⟨q, rfl⟩ := h1
+    have hq : q.Monic := hqm.of_mul_monic_left hp
+    have hqn : 2 + q.natDegree = n := by
+      rw [← hn, hqm.natDegree_mul hq, hqd]
+    obtain ⟨m, r, μ, hμ, hqe⟩ := ih _ (by omega) q hq rfl
+      (fun w hw => hz w (by rw [map_mul, hw, mul_zero]))
+    refine ⟨m, r + 1, Fin.cons z.im μ, fun j => ?_, ?_⟩
+    · induction j using Fin.cases with
+      | zero => simpa using him
+      | succ j => simpa using hμ j
+    · rw [Fin.prod_univ_succ]
+      simp only [Fin.cons_zero, Fin.cons_succ]
+      conv_lhs => rw [hqe]
+      ring
+
+lemma avg_monic {n : ℕ} (G : SimpleGraph (Fin n)) : (avg G).Monic ∧ (avg G).natDegree = n := by
+  have h : ∀ M : Matrix (Fin n) (Fin n) ℝ, (pencil M).det.Monic ∧ (pencil M).det.natDegree = n := by
+    intro M
+    have : (pencil M).det = (-M).charpoly := by
+      rw [Matrix.charpoly]
+      congr 1
+      ext1 i j
+      simp [pencil, Matrix.charmatrix_apply, Matrix.one_apply, Matrix.diagonal_apply]
+    rw [this]
+    exact ⟨Matrix.charpoly_monic _, by simp [Matrix.charpoly_natDegree_eq_dim]⟩
+  have hf : (n.factorial : ℝ) ≠ 0 := by positivity
+  have h1 : (avg G).coeff n = 1 := by
+    rw [avg, coeff_C_mul, Polynomial.finsetSum_coeff]
+    rw [Finset.sum_congr rfl fun σ _ => (show _ = (1 : ℝ) by
+      have := (h (B G σ)).1.coeff_natDegree
+      rwa [(h (B G σ)).2] at this)]
+    simp [Fintype.card_perm, hf]
+  have h2 : (avg G).natDegree ≤ n := by
+    rw [avg]
+    refine (natDegree_C_mul_le _ _).trans (natDegree_sum_le_of_forall_le _ _ fun σ _ => ?_)
+    exact (h _).2.le
+  have h3 : (avg G).natDegree = n := le_antisymm h2 (le_natDegree_of_ne_zero (by rw [h1]; simp))
+  exact ⟨by rw [Monic, leadingCoeff, h3, h1], h3⟩
+
+/-- Pairs `g (0, a), g (1, a)` with numbers `μ a` give a skew-symmetric matrix supported on the
+pairs, and its determinant is `x ^ m * ∏ (x² + μ²)`. -/
+lemma pair_matrix {n r : ℕ} (g : Fin 2 × Fin r → Fin n) (hg : Function.Injective g)
+    (μ : Fin r → ℝ) : ∃ M : Matrix (Fin n) (Fin n) ℝ, M.transpose = -M ∧
+      (∀ i j, M i j ≠ 0 → ∃ a, (i = g (0, a) ∧ j = g (1, a)) ∨ (i = g (1, a) ∧ j = g (0, a))) ∧
+      (pencil M).det = (∏ a, (X ^ 2 + C (μ a ^ 2))) * X ^ (n - 2 * r) := by
+  let e : (Fin 2 × Fin r) ⊕ {x // x ∉ Set.range g} ≃ Fin n :=
+    ((Equiv.ofInjective g hg).sumCongr (Equiv.refl _)).trans (Equiv.sumCompl (· ∈ Set.range g))
+  have he : ∀ x, e (Sum.inl x) = g x := fun x => rfl
+  let K : Fin r → Matrix (Fin 2) (Fin 2) ℝ := fun a => !![0, μ a; -μ a, 0]
+  let N : Matrix ((Fin 2 × Fin r) ⊕ {x // x ∉ Set.range g})
+      ((Fin 2 × Fin r) ⊕ {x // x ∉ Set.range g}) ℝ :=
+    Matrix.fromBlocks (Matrix.blockDiagonal K) 0 0 0
+  refine ⟨N.submatrix e.symm e.symm, ?_, ?_, ?_⟩
+  · have : N.transpose = -N := by
+      ext x y
+      rcases x with ⟨a, i⟩ | x <;> rcases y with ⟨b, j⟩ | y <;>
+        simp [N, Matrix.blockDiagonal_apply]
+      by_cases h : i = j
+      · subst h; fin_cases a <;> fin_cases b <;> simp [K]
+      · simp [h, Ne.symm h]
+    rw [Matrix.transpose_submatrix, this]; rfl
+  · intro i j hij
+    obtain ⟨x, rfl⟩ := e.surjective i
+    obtain ⟨y, rfl⟩ := e.surjective j
+    simp only [Matrix.submatrix_apply, Equiv.symm_apply_apply] at hij
+    rcases x with ⟨a, i⟩ | x <;> rcases y with ⟨b, j⟩ | y <;>
+      simp [N, Matrix.blockDiagonal_apply] at hij
+    obtain ⟨rfl, hij⟩ := hij
+    refine ⟨i, ?_⟩
+    fin_cases a <;> fin_cases b <;> simp [K, he] at hij ⊢
+  · have h1 : pencil (N.submatrix e.symm e.symm) =
+        ((Matrix.fromBlocks (Matrix.blockDiagonal fun a => !![X, C (μ a); -C (μ a), X]) 0 0
+          ((X : ℝ[X]) • 1) : Matrix _ _ ℝ[X])).submatrix e.symm e.symm := by
+      ext1 i j
+      obtain ⟨x, rfl⟩ := e.surjective i
+      obtain ⟨y, rfl⟩ := e.surjective j
+      simp only [pencil, Matrix.add_apply, Matrix.smul_apply, Matrix.map_apply,
+        Matrix.submatrix_apply, Equiv.symm_apply_apply, Matrix.one_apply, e.injective.eq_iff]
+      rcases x with ⟨a, i⟩ | x <;> rcases y with ⟨b, j⟩ | y <;>
+        simp [N, Matrix.blockDiagonal_apply, Matrix.one_apply]
+      by_cases h : i = j
+      · subst h; fin_cases a <;> fin_cases b <;> simp [K]
+      · simp [h]
+    rw [h1, Matrix.det_submatrix_equiv_self, Matrix.det_fromBlocks_zero₂₁, Matrix.det_blockDiagonal]
+    congr 1
+    · refine Finset.prod_congr rfl fun a _ => ?_
+      rw [Matrix.det_fin_two_of, C_pow]; ring
+    · have hc : Fintype.card {x // x ∉ Set.range g} = n - 2 * r := by
+        have := Fintype.card_congr e
+        simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin] at this
+        omega
+      rw [Matrix.det_smul, Matrix.det_one, mul_one, hc]
+
+/-- **Proposition 2 of the note.** The averaged polynomial of `G` is `det (w₁ I + s M)` for some real
+skew-symmetric matrix `M` supported on the edges of `G` exactly when `Ā(G; x, -1)` has only real
+roots. -/
+theorem realRooted_iff {n : ℕ} (G : SimpleGraph (Fin n)) :
+    (∀ z : ℂ, avgNeg G z = 0 → z.im = 0) ↔
+    ∃ M : Matrix (Fin n) (Fin n) ℝ, M.transpose = -M ∧ (∀ i j, ¬ G.Adj i j → M i j = 0) ∧
+      (pencil M).det = avg G := by
+  have hiff : (∀ z : ℂ, avgNeg G z = 0 → z.im = 0) ↔ ∀ w : ℂ, aeval w (avg G) = 0 → w.re = 0 := by
+    constructor
+    · intro h w hw
+      have := h (Complex.I * w) (by
+        rw [avgNeg_eq, ← mul_assoc, neg_mul, Complex.I_mul_I, neg_neg, one_mul, hw, mul_zero])
+      simpa using this
+    · intro h z hz
+      rw [avgNeg_eq] at hz
+      have := h _ ((mul_eq_zero.1 hz).resolve_left (pow_ne_zero _ Complex.I_ne_zero))
+      simpa using this
+  rw [hiff]
+  constructor
+  · intro h
+    obtain ⟨m, r, μ, hμ, hp⟩ := imag_factor n (avg G) (avg_monic G).1 (avg_monic G).2 h
+    have hc : (avg G).coeff m ≠ 0 := by
+      rw [hp, coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self, coeff_zero_eq_eval_zero, eval_prod]
+      refine Finset.prod_ne_zero_iff.2 fun j _ => ?_
+      simpa using hμ j
+    obtain ⟨k, g, hk, hg, hadj⟩ := exists_matching G m hc
+    have hd : m + 2 * r = n := by
+      have h1 := (avg_monic G).2
+      have h2 : (∏ j, (X ^ 2 + C (μ j ^ 2)) : ℝ[X]).Monic :=
+        monic_prod_of_monic _ _ fun j _ => monic_X_pow_add_C _ (by norm_num)
+      rw [hp, (monic_X_pow m).natDegree_mul h2, natDegree_X_pow,
+        natDegree_prod_of_monic _ _ fun j _ => monic_X_pow_add_C _ (by norm_num)] at h1
+      simp only [natDegree_X_pow_add_C, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+        smul_eq_mul] at h1
+      omega
+    obtain rfl : k = r := by omega
+    obtain ⟨M, hM1, hM2, hM3⟩ := pair_matrix g hg μ
+    refine ⟨M, hM1, fun i j hij => ?_, ?_⟩
+    · by_contra h0
+      obtain ⟨a, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩ := hM2 i j h0
+      · exact hij (hadj a)
+      · exact hij (hadj a).symm
+    · rw [hM3, hp, show n - 2 * k = m by omega, mul_comm]
+  · rintro ⟨M, hsk, -, hdet⟩ w hw
+    rw [← hdet, aeval_det] at hw
+    obtain ⟨v, hv, hv0⟩ := Matrix.exists_mulVec_eq_zero_iff.2 hw
+    have sk : ∀ i j, M j i = - M i j := fun i j => congrFun (congrFun hsk i) j
+    have hq : ∀ x : Fin n → ℝ, ∑ i, x i * ∑ j, M i j * x j = 0 := by
+      intro x
+      have h1 : ∑ i, x i * ∑ j, M i j * x j = - ∑ i, x i * ∑ j, M i j * x j := by
+        simp_rw [Finset.mul_sum]
+        conv_lhs => rw [Finset.sum_comm]
+        rw [← Finset.sum_neg_distrib]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [← Finset.sum_neg_distrib]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [sk i j]; ring
+      linarith
+    have hrow : ∀ i, w * v i + ∑ j, (M i j : ℂ) * v j = 0 := by
+      intro i
+      have := congrFun hv0 i
+      rw [Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] at this
+      simpa [Matrix.mulVec, dotProduct] using this
+    have hR : ∀ i, (w.re * (v i).re - w.im * (v i).im) + ∑ j, M i j * (v j).re = 0 := by
+      intro i
+      have := congrArg Complex.re (hrow i)
+      simpa using this
+    have hI : ∀ i, (w.re * (v i).im + w.im * (v i).re) + ∑ j, M i j * (v j).im = 0 := by
+      intro i
+      have := congrArg Complex.im (hrow i)
+      simpa using this
+    have key : w.re * ∑ i, ((v i).re ^ 2 + (v i).im ^ 2) = 0 := by
+      have h1 := hq fun i => (v i).re
+      have h2 := hq fun i => (v i).im
+      have h3 : ∑ i, ((v i).re * ((w.re * (v i).re - w.im * (v i).im) + ∑ j, M i j * (v j).re) +
+          (v i).im * ((w.re * (v i).im + w.im * (v i).re) + ∑ j, M i j * (v j).im)) = 0 :=
+        Finset.sum_eq_zero fun i _ => by rw [hR, hI]; ring
+      calc _ = ∑ i, ((v i).re * ((w.re * (v i).re - w.im * (v i).im) + ∑ j, M i j * (v j).re) +
+          (v i).im * ((w.re * (v i).im + w.im * (v i).re) + ∑ j, M i j * (v j).im)) -
+          ∑ i, (v i).re * ∑ j, M i j * (v j).re - ∑ i, (v i).im * ∑ j, M i j * (v j).im := by
+            rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, Finset.mul_sum]
+            exact Finset.sum_congr rfl fun i _ => by ring
+        _ = 0 := by rw [h1, h2, h3]; ring
+    rcases mul_eq_zero.1 key with h | h
+    · exact h
+    · exfalso
+      apply hv
+      funext i
+      have := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => by positivity).1 h i (mem_univ i)
+      exact Complex.ext (by simp; nlinarith [sq_nonneg (v i).re, sq_nonneg (v i).im])
+        (by simp; nlinarith [sq_nonneg (v i).re, sq_nonneg (v i).im])
+
+/-! ### Even cycles: no canonical matrix -/
+
+/-- The second coefficient of `det (x I + M)` for skew-symmetric `M`. -/
+lemma coeff_second : ∀ (n : ℕ) (M : Matrix (Fin (n + 2)) (Fin (n + 2)) ℝ),
+    (∀ i j, M j i = - M i j) → 2 * (pencil M).det.coeff n = ∑ i, ∑ j, M i j ^ 2 := by
+  intro n
+  induction n with
+  | zero =>
+    intro M sk
+    have d : ∀ i, M i i = 0 := fun i => by have := sk i i; linarith
+    rw [coeff_zero_det, Matrix.det_fin_two]
+    change _ = ∑ i : Fin 2, ∑ j : Fin 2, M i j ^ 2
+    simp only [Fin.sum_univ_two]
+    rw [show M 0 0 = 0 from d 0, show M 1 1 = 0 from d 1, show M 1 0 = - M 0 1 from sk 0 1]
+    ring
+  | succ n ih =>
+    intro M sk
+    have d : ∀ i, M i i = 0 := fun i => by have := sk i i; linarith
+    have h1 : (derivative (pencil M).det).coeff n =
+        ∑ v : Fin (n + 3), (pencil (M.submatrix v.succAbove v.succAbove)).det.coeff n := by
+      rw [derivative_det, Polynomial.finsetSum_coeff]
+    rw [coeff_derivative] at h1
+    have h2 : ∀ v : Fin (n + 3), 2 * (pencil (M.submatrix v.succAbove v.succAbove)).det.coeff n =
+        (∑ i, ∑ j, M i j ^ 2) - 2 * ∑ j, M v j ^ 2 := by
+      intro v
+      rw [ih (M.submatrix v.succAbove v.succAbove) fun i j => sk _ _]
+      have e1 : ∀ f : Fin (n + 3) → ℝ, ∑ i : Fin (n + 2), f (v.succAbove i) = (∑ i, f i) - f v :=
+        fun f => by rw [Fin.sum_univ_succAbove f v]; ring
+      simp only [Matrix.submatrix_apply]
+      rw [Finset.sum_congr rfl fun i _ => e1 fun j : Fin (n + 3) => M (v.succAbove i) j ^ 2]
+      rw [e1 fun i : Fin (n + 3) => (∑ j, M i j ^ 2) - M i v ^ 2, Finset.sum_sub_distrib, d v]
+      rw [Finset.sum_congr rfl fun i _ => (show M i v ^ 2 = M v i ^ 2 by rw [sk v i]; ring)]
+      ring
+    have h3 : 2 * ((pencil M).det.coeff (n + 1) * ((n : ℝ) + 1)) =
+        ((n : ℝ) + 1) * ∑ i, ∑ j, M i j ^ 2 := by
+      rw [h1, Finset.mul_sum, Finset.sum_congr rfl fun v _ => h2 v, Finset.sum_sub_distrib,
+        ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      push_cast; ring
+    have h4 : ((n : ℝ) + 1) ≠ 0 := by positivity
+    apply mul_left_cancel₀ h4
+    linarith
+
+/-- Skew-symmetric, supported on the cycle, with entries `1` or `-1` on the edges. -/
+structure Unit' {m : ℕ} (M : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ) : Prop where
+  sk : ∀ i j, M j i = - M i j
+  supp : ∀ i j, ¬ (cycleGraph (m + 2)).Adj i j → M i j = 0
+  one : ∀ i, M i (i + 1) ^ 2 = 1
+
+/-- The product of the entries going once around the cycle. -/
+def around {m : ℕ} (M : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ) : ℝ := ∏ i, M i (i + 1)
+
+lemma up_ne_down {m : ℕ} (hm : 1 ≤ m) (i : Fin (m + 2)) : i + 1 ≠ i - 1 := by
+  intro h
+  have h2 : (2 : ℕ) • (1 : Fin (m + 2)) = 0 := by
+    rw [two_nsmul]
+    have := congrArg (fun x => x - i + 1) h
+    simpa [add_comm, add_sub_cancel_left, sub_eq_add_neg, add_assoc, add_left_comm] using this
+  have h3 := congrArg Fin.val h2
+  have h4 : ((⟨2, by omega⟩ : Fin (m + 2))) = 2 • (1 : Fin (m + 2)) := fin_nsmul_one ⟨2, by omega⟩
+  rw [← h4] at h3
+  simp at h3
+
+lemma Unit'.zero {m : ℕ} {M : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ} (h : Unit' M)
+    {i j : Fin (m + 2)} (h1 : j ≠ i + 1) (h2 : j ≠ i - 1) : M i j = 0 := by
+  apply h.supp
+  intro e
+  rcases cycleGraph_adj.1 e with e | e
+  · exact h2 (by rw [← e]; abel)
+  · exact h1 (by rw [← e]; abel)
+
+lemma Unit'.row {m : ℕ} (hm : 1 ≤ m) {M : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ} (h : Unit' M)
+    (w : Fin (m + 2) → ℝ) (i : Fin (m + 2)) :
+    (M.mulVec w) i = M i (i + 1) * w (i + 1) - M (i - 1) i * w (i - 1) := by
+  simp only [Matrix.mulVec, dotProduct]
+  rw [← Finset.sum_subset (Finset.subset_univ {i + 1, i - 1}), Finset.sum_pair (up_ne_down hm i),
+    h.sk (i - 1) i]
+  · ring
+  · intro j _ hj
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hj
+    rw [h.zero hj.1 hj.2, zero_mul]
+
+/-- A function on the cycle with prescribed ratios `c i = d (i + 1) / d i`. -/
+lemma exists_gauge {m : ℕ} (c : Fin (m + 2) → ℝ) (h1 : ∀ i, c i ^ 2 = 1) (h : ∏ i, c i = 1) :
+    ∃ d : Fin (m + 2) → ℝ, (∀ i, d i ^ 2 = 1) ∧ ∀ i, d (i + 1) = d i * c i := by
+  let D : ℕ → ℝ := fun t => ∏ s ∈ Finset.range t, c (s • 1)
+  have hD : ∀ t, D t ^ 2 = 1 := fun t => by
+    simp only [D]; rw [← Finset.prod_pow]; exact Finset.prod_eq_one fun s _ => h1 _
+  refine ⟨fun i => D i.val, fun i => hD _, fun i => ?_⟩
+  have hs : D i.val * c i = D (i.val + 1) := by
+    simp only [D]; rw [Finset.prod_range_succ, ← fin_nsmul_one]
+  rw [hs]
+  by_cases hi : i.val = m + 1
+  · have e : i + 1 = 0 := by
+      have := fin_period (m := m) 1
+      rw [fin_nsmul_one i, hi, ← succ_nsmul]; exact this
+    rw [e, hi]
+    have : D (m + 2) = ∏ i : Fin (m + 2), c i := by
+      simp only [D]; rw [Finset.prod_range]
+      exact Finset.prod_congr rfl fun s _ => by rw [← fin_nsmul_one]
+    simp only [Fin.val_zero]
+    rw [this, h]; simp [D]
+  · have : (i + 1).val = i.val + 1 := by
+      have := i.isLt
+      rw [Fin.val_add_one_of_lt]
+      rw [Fin.lt_def, Fin.val_last]; omega
+    show D (i + 1).val = _
+    rw [this]
+
+lemma Unit'.around_sq {m : ℕ} {M : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ} (h : Unit' M) :
+    around M = 1 ∨ around M = -1 := by
+  rw [← sq_eq_one_iff, around, ← Finset.prod_pow]
+  exact Finset.prod_eq_one fun i _ => h.one i
+
+/-- If the product around the cycle is `1`, the matrix is singular. -/
+lemma Unit'.det_pos {m : ℕ} (hm : 1 ≤ m) {M : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ} (h : Unit' M)
+    (ha : around M = 1) : M.det = 0 := by
+  obtain ⟨d, hd1, hd⟩ := exists_gauge (fun i => M i (i + 1)) h.one ha
+  refine Matrix.exists_mulVec_eq_zero_iff.1 ⟨d, ?_, ?_⟩
+  · intro h0
+    have := hd1 0
+    rw [h0] at this; simp at this
+  · funext i
+    rw [h.row hm]
+    have e1 := hd i
+    have e2 := hd (i - 1)
+    simp only [sub_add_cancel] at e1 e2
+    have h1 := h.one i
+    have h2 : M (i - 1) i * d (i - 1) = d i := by rw [e2]; ring
+    rw [h2, e1]
+    simp only [Pi.zero_apply]
+    linear_combination d i * h1
+
+/-- The determinant depends only on the product around the cycle. -/
+lemma Unit'.det_eq {m : ℕ} {M N : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ}
+    (h : Unit' M) (g : Unit' N) (ha : around M = around N) : M.det = N.det := by
+  obtain ⟨d, hd1, hd⟩ := exists_gauge (fun i => M i (i + 1) * N i (i + 1))
+    (fun i => by rw [mul_pow, h.one, g.one, one_mul]) (by
+      rw [Finset.prod_mul_distrib]
+      change around M * around N = 1
+      rw [← ha]; rcases h.around_sq with e | e <;> rw [e] <;> norm_num)
+  have up : ∀ i, N i (i + 1) = d i * M i (i + 1) * d (i + 1) := by
+    intro i
+    rw [hd i]
+    linear_combination (-(N i (i + 1)) * M i (i + 1) ^ 2) * hd1 i - N i (i + 1) * h.one i
+  have e : N = Matrix.diagonal d * M * Matrix.diagonal d := by
+    ext i j
+    rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
+    by_cases h1 : j = i + 1
+    · subst h1; exact up i
+    by_cases h2 : j = i - 1
+    · have h3 : i = j + 1 := by rw [h2]; simp
+      subst h3
+      rw [g.sk j, h.sk j, up j]; ring
+    · rw [h.zero h1 h2, g.zero h1 h2]; ring
+  rw [e, Matrix.det_mul, Matrix.det_mul, Matrix.det_diagonal]
+  have : (∏ i, d i) * (∏ i, d i) = 1 := by
+    rw [← Finset.prod_mul_distrib]
+    exact Finset.prod_eq_one fun i _ => by have := hd1 i; rwa [sq] at this
+  linear_combination (-M.det) * this
+
+/-- For even length, if the product around the cycle is `-1`, the matrix is nonsingular. -/
+lemma Unit'.det_neg {m : ℕ} (hm : 1 ≤ m) (he : Even m) {M : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ}
+    (h : Unit' M) (ha : around M = -1) : M.det ≠ 0 := by
+  intro h0
+  obtain ⟨w, hw, hMw⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
+  let a : ℕ → ℝ := fun s => M (s • 1) (s • 1 + 1)
+  let D : ℕ → ℝ := fun t => ∏ s ∈ Finset.range t, a s
+  let U : ℕ → ℝ := fun t => D t * w (t • 1)
+  have ha1 : ∀ s, a s ^ 2 = 1 := fun s => h.one _
+  have hstep : ∀ t, U (t + 2) = U t := by
+    intro t
+    have h1 := congrFun hMw ((t + 1) • 1)
+    rw [h.row hm, Pi.zero_apply] at h1
+    have e1 : (t + 1) • (1 : Fin (m + 2)) - 1 = t • 1 := by rw [succ_nsmul]; simp
+    have e2 : (t + 1) • (1 : Fin (m + 2)) + 1 = (t + 2) • 1 := (succ_nsmul _ _).symm
+    have e3 : a (t + 1) * w ((t + 2) • 1) = a t * w (t • 1) := by
+      have h2 : M (t • 1) ((t + 1) • 1) = a t := by simp only [a]; rw [← succ_nsmul]
+      have h3 : M ((t + 1) • 1) ((t + 2) • 1) = a (t + 1) := by simp only [a]; rw [← succ_nsmul]
+      rw [e1, e2, h2, h3] at h1
+      linarith
+    simp only [U, D]
+    rw [Finset.prod_range_succ, Finset.prod_range_succ]
+    linear_combination (∏ s ∈ Finset.range t, a s) * a t * e3 +
+      (∏ s ∈ Finset.range t, a s) * w (t • 1) * ha1 t
+  have hper : ∀ t : ℕ, (t + (m + 2)) • (1 : Fin (m + 2)) = t • 1 := fun t => by
+    rw [add_nsmul, fin_period, add_zero]
+  have hDn : ∀ t, D (t + (m + 2)) = - D t := by
+    intro t
+    induction t with
+    | zero =>
+      have : D (m + 2) = around M := by
+        simp only [D, around]; rw [Finset.prod_range]
+        exact Finset.prod_congr rfl fun s _ => by simp only [a]; rw [← fin_nsmul_one]
+      rw [zero_add, this, ha]; simp [D]
+    | succ t ih =>
+      have h1 : D (t + 1 + (m + 2)) = D (t + (m + 2)) * a (t + (m + 2)) := by
+        rw [show t + 1 + (m + 2) = (t + (m + 2)) + 1 by ring]; exact Finset.prod_range_succ _ _
+      have h2 : D (t + 1) = D t * a t := Finset.prod_range_succ _ _
+      have h3 : a (t + (m + 2)) = a t := by
+        simp only [a, hper]
+      rw [h1, h2, h3, ih]; ring
+  have hUn : ∀ t, U (t + (m + 2)) = - U t := by
+    intro t; simp only [U]; rw [hDn, hper]; ring
+  have hU2 : ∀ k t, U (t + 2 * k) = U t := by
+    intro k
+    induction k with
+    | zero => intro t; rfl
+    | succ k ih => intro t; rw [show t + 2 * (k + 1) = (t + 2 * k) + 2 by ring, hstep, ih]
+  obtain ⟨k, hk⟩ := he
+  apply hw
+  funext i
+  have h1 := hU2 (k + 1) i.val
+  rw [show i.val + 2 * (k + 1) = i.val + (m + 2) by omega, hUn] at h1
+  have h2 : U i.val = 0 := by linarith
+  have h3 : D i.val ≠ 0 := by
+    have : D i.val ^ 2 = 1 := by
+      simp only [D]; rw [← Finset.prod_pow]; exact Finset.prod_eq_one fun s _ => ha1 _
+    intro h0; rw [h0] at this; norm_num at this
+  have h4 := (mul_eq_zero.1 h2).resolve_left h3
+  rw [← fin_nsmul_one] at h4
+  exact h4
+
+lemma adj_up {m : ℕ} (i : Fin (m + 2)) : (cycleGraph (m + 2)).Adj i (i + 1) :=
+  cycleGraph_adj.2 (Or.inr (by abel))
+
+lemma B_unit {m : ℕ} (σ : Perm (Fin (m + 2))) : Unit' (B (cycleGraph (m + 2)) σ) where
+  sk i j := congrFun (congrFun (B_skew _ σ) i) j
+  supp i j h := by simp [B, h]
+  one i := by simp only [B, if_pos (adj_up i)]; split <;> norm_num
+
+/-- Rotation of the cycle. -/
+def rotn (m : ℕ) : cycleGraph (m + 2) ≃g cycleGraph (m + 2) where
+  toEquiv := Equiv.addRight 1
+  map_rel_iff' := by intro a b; simp [cycleGraph_adj]
+
+/-- For the identity labelling only the closing edge goes down. -/
+lemma around_id {m : ℕ} : around (B (cycleGraph (m + 2)) 1) = -1 := by
+  have h : ∀ i : Fin (m + 2), B (cycleGraph (m + 2)) 1 i (i + 1) = if i = Fin.last _ then -1 else 1 := by
+    intro i
+    simp only [B, if_pos (adj_up i), Perm.one_apply]
+    by_cases hi : i = Fin.last _
+    · subst hi; simp
+    · have : i < i + 1 := Fin.lt_add_one_iff.2 (Fin.lt_last_iff_ne_last.2 hi)
+      simp [hi, this]
+  simp only [around, h]
+  simp
+
+/-- Exchanging the labels `0` and `1` turns the first edge as well. -/
+lemma around_swap {m : ℕ} (hm : 1 ≤ m) :
+    around (B (cycleGraph (m + 2)) (Equiv.swap 0 1)) = 1 := by
+  have h01 : (0 : Fin (m + 2)) ≠ 1 := by simp
+  have h : ∀ i : Fin (m + 2), B (cycleGraph (m + 2)) (Equiv.swap 0 1) i (i + 1) =
+      (if i = Fin.last _ then -1 else 1) * (if i = 0 then -1 else 1) := by
+    intro i
+    simp only [B, if_pos (adj_up i)]
+    have hl0 : (Fin.last (m + 1)) ≠ 0 := by simp [Fin.ext_iff]
+    have hl1 : (Fin.last (m + 1)) ≠ 1 := by simp [Fin.ext_iff]; omega
+    by_cases hi : i = Fin.last _
+    · subst hi
+      rw [Fin.last_add_one, Equiv.swap_apply_left, Equiv.swap_apply_of_ne_of_ne hl0 hl1]
+      have : ¬ Fin.last (m + 1) < 1 := by simp [Fin.lt_def]
+      simp [this, hl0]
+    by_cases h0 : i = 0
+    · subst h0
+      simp [Equiv.swap_apply_left, Equiv.swap_apply_right, Ne.symm hl0]
+    have hv : (i + 1).val = i.val + 1 :=
+      Fin.val_add_one_of_lt (Fin.lt_last_iff_ne_last.2 hi)
+    have hi0 : i.val ≠ 0 := fun e => h0 (Fin.ext e)
+    have hj0 : i + 1 ≠ 0 := by intro e; rw [e] at hv; simp at hv
+    have hj1 : i + 1 ≠ 1 := by intro e; rw [e] at hv; simp at hv; exact h0 hv
+    rw [Equiv.swap_apply_of_ne_of_ne hj0 hj1]
+    have : Equiv.swap 0 1 i < i + 1 := by
+      by_cases h1 : i = 1
+      · subst h1; rw [Equiv.swap_apply_right, Fin.lt_def, hv]; simp
+      · rw [Equiv.swap_apply_of_ne_of_ne h0 h1, Fin.lt_def, hv]; omega
+    simp [this, hi, h0]
+  simp only [around, h, Finset.prod_mul_distrib]
+  simp
+
+/-- **Remark 6.7 for all even cycles.** For even `n ≥ 4`, no real skew-symmetric matrix that is
+supported on the edges of the cycle on `n` vertices and is preserved by its automorphisms, up to the
+signs of the entries, has the averaged polynomial as its determinant `det (x I + M)`. -/
+theorem no_canonical_matrix_even {n : ℕ} (hn : 4 ≤ n) (he : Even n) :
+    ¬ ∃ M : Matrix (Fin n) (Fin n) ℝ, M.transpose = -M ∧
+      (∀ i j, ¬ (cycleGraph n).Adj i j → M i j = 0) ∧
+      (∀ φ : cycleGraph n ≃g cycleGraph n, ∀ i j, |M (φ i) (φ j)| = |M i j|) ∧
+      (pencil M).det = avg (cycleGraph n) := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+  have hm : 1 ≤ m := by omega
+  have hme : Even m := by rw [Nat.even_iff] at he ⊢; omega
+  rintro ⟨M, hsk, hsupp, hsym, hdet⟩
+  have sk : ∀ i j, M j i = - M i j := fun i j => congrFun (congrFun hsk i) j
+  have hf : ((m + 2).factorial : ℝ) ≠ 0 := by positivity
+  -- all entries on edges have the same square `α`
+  have hrot : ∀ i, M (i + 1) (i + 1 + 1) ^ 2 = M i (i + 1) ^ 2 := by
+    intro i
+    have := hsym (rotn m) i (i + 1)
+    rw [← sq_abs, ← sq_abs (M i (i + 1))]
+    exact congrArg (· ^ 2) this
+  set α := M 0 1 ^ 2 with hα
+  have hall : ∀ i, M i (i + 1) ^ 2 = α := by
+    have h1 : ∀ t : ℕ, M (t • 1) (t • 1 + 1) ^ 2 = α := by
+      intro t
+      induction t with
+      | zero => simp [hα]
+      | succ t ih => rw [succ_nsmul, hrot, ih]
+    intro i; have := h1 i.val; rwa [← fin_nsmul_one] at this
+  have hsq : ∀ i j, M i j ^ 2 = α * (if (cycleGraph (m + 2)).Adj i j then 1 else 0) := by
+    intro i j
+    split
+    · next h =>
+      rw [mul_one]
+      rcases cycleGraph_adj.1 h with e | e
+      · have : i = j + 1 := by rw [← e]; abel
+        subst this; rw [sk j, neg_sq]; exact hall j
+      · have : j = i + 1 := by rw [← e]; abel
+        subst this; exact hall i
+    · next h => rw [hsupp i j h]; simp
+  -- comparing the second coefficients gives `α = 1`
+  set E : ℝ := ∑ i : Fin (m + 2), ∑ j : Fin (m + 2),
+    (if (cycleGraph (m + 2)).Adj i j then (1 : ℝ) else 0) with hE
+  have hEpos : 0 < E := by
+    refine Finset.sum_pos' (fun i _ => Finset.sum_nonneg fun j _ => by split <;> norm_num)
+      ⟨0, mem_univ _, Finset.sum_pos' (fun j _ => by split <;> norm_num)
+        ⟨0 + 1, mem_univ _, by rw [if_pos (adj_up 0)]; norm_num⟩⟩
+  have hc1 : 2 * (pencil M).det.coeff m = α * E := by
+    rw [coeff_second m M sk, hE, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => hsq i j
+  have hc2 : 2 * (avg (cycleGraph (m + 2))).coeff m = E := by
+    have h1 : ∀ σ : Perm (Fin (m + 2)), (pencil (B (cycleGraph (m + 2)) σ)).det.coeff m = E / 2 := by
+      intro σ
+      have h2 : 2 * (pencil (B (cycleGraph (m + 2)) σ)).det.coeff m = E := by
+        rw [coeff_second m _ (B_unit σ).sk]
+        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+        unfold B; split
+        · split <;> norm_num
+        · norm_num
+      linarith
+    rw [avg, coeff_C_mul, Polynomial.finsetSum_coeff, Finset.sum_congr rfl fun σ _ => h1 σ]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
+    field_simp
+  have hα1 : α = 1 := by
+    rw [hdet, hc2] at hc1
+    exact mul_right_cancel₀ hEpos.ne' (by rw [← hc1, one_mul])
+  have hM : Unit' M := ⟨sk, hsupp, fun i => by rw [hall, hα1]⟩
+  -- the constant coefficients
+  set δ := (B (cycleGraph (m + 2)) 1).det with hδ
+  have hδ0 : 0 < δ := lt_of_le_of_ne (skew_det_nonneg _ (B_skew _ _))
+    ((B_unit 1).det_neg hm hme around_id).symm
+  have two : ∀ N : Matrix (Fin (m + 2)) (Fin (m + 2)) ℝ, Unit' N → N.det = 0 ∨ N.det = δ := by
+    intro N hN
+    rcases hN.around_sq with e | e
+    · exact Or.inl (hN.det_pos hm e)
+    · exact Or.inr (hN.det_eq (B_unit 1) (by rw [e, around_id]))
+  have hc0 : M.det * ((m + 2).factorial : ℝ) =
+      ∑ σ : Perm (Fin (m + 2)), (B (cycleGraph (m + 2)) σ).det := by
+    rw [← coeff_zero_det, hdet, avg_coeff_zero]; field_simp
+  have hpos : 0 < ∑ σ : Perm (Fin (m + 2)), (B (cycleGraph (m + 2)) σ).det :=
+    Finset.sum_pos' (fun σ _ => skew_det_nonneg _ (B_skew _ σ)) ⟨1, mem_univ _, hδ0⟩
+  have hlt : ∑ σ : Perm (Fin (m + 2)), (B (cycleGraph (m + 2)) σ).det <
+      δ * ((m + 2).factorial : ℝ) := by
+    calc _ < ∑ σ : Perm (Fin (m + 2)), δ := by
+          refine Finset.sum_lt_sum (fun σ _ => ?_) ⟨Equiv.swap 0 1, mem_univ _, ?_⟩
+          · rcases two _ (B_unit σ) with e | e <;> rw [e]; exact hδ0.le
+          · rw [(B_unit _).det_pos hm (around_swap hm)]; exact hδ0
+      _ = _ := by
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+            nsmul_eq_mul]
+          ring
+  rcases two M hM with e | e
+  · rw [e, zero_mul] at hc0; linarith
+  · rw [e] at hc0; linarith
+
 end
 
 end AvgMatching
 
 #print axioms AvgMatching.deck_determines_avg
 #print axioms AvgMatching.no_canonical_matrix
+#print axioms AvgMatching.no_canonical_matrix_even
+#print axioms AvgMatching.realRooted_iff
+#print axioms AvgMatching.derivative_avg

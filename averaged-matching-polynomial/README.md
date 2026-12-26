@@ -105,10 +105,11 @@ So if Conjecture 6.6 holds, such an $X$ always exists, and it can be supported o
 
 ## Checks
 
-**Lean** is a program that checks proofs step by step. [`AveragedMatching.lean`](AveragedMatching.lean) proves these two statements directly from the definition of $\bar A$ as an average over all labellings:
+**Lean** is a program that checks proofs step by step. [`AveragedMatching.lean`](AveragedMatching.lean) proves these statements directly from the definition of $\bar A$ as an average over all labellings:
 
 - `deck_determines_avg`: Remark 6.10, for all unicyclic graphs;
-- `no_canonical_matrix`: Remark 6.7 fails for the 4-cycle, under the meaning of "canonically" given above.
+- `no_canonical_matrix_even`: Remark 6.7 fails for every cycle of even length $n\ge4$, under the meaning of "canonically" given above (`no_canonical_matrix` is a separate proof for the 4-cycle);
+- `realRooted_iff`: the equivalence with Conjecture 6.6, for every graph.
 
 It uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). It works at $w_2=1$, which loses nothing because $\bar A$ is homogeneous when $w_2$ is given degree 2. With [Lean](https://lean-lang.org/) installed:
 
@@ -117,11 +118,12 @@ lake exe cache get
 lake build
 ```
 
-**Not checked in Lean:** the equivalence with Conjecture 6.6, and the even cycles longer than 4 in Remark 6.7. For those, only the written proofs above apply.
+**What this takes from the paper.** The written proofs above use two results of the preprint, which has not been peer reviewed as far as we know: Theorem 6.3 and the derivative formula of Remark 6.10. The Lean proofs assume neither. The derivative formula is proved there (`derivative_avg`), and Theorem 6.3 is avoided, so the answers on this page do not depend on it. Theorem 6.3 itself is not proved in Lean. We read its proof and found no error, and tested it by computer as described below.
 
-**Computation.** [`check.py`](check.py) recomputes the following in exact arithmetic, and all of it passes:
+**Computation.** The following was recomputed in exact arithmetic, with [`check.py`](check.py) unless another file is named, and all of it passes:
 
 - $\bar A$ straight from its definition, averaging over all labellings, against the formula of Theorem 6.3 on small unicyclic graphs;
+- the same comparison for every graph with at most 7 vertices, up to isomorphism, and for 20 graphs with 8 vertices ([`check63.py`](check63.py));
 - $c(G)=\min_vd(v)$ on every unicyclic graph with 4, 6 or 8 vertices that is not a cycle.
 
 A faster floating-point version of the second check, not included here, found no exception among unicyclic graphs with up to 14 vertices.
