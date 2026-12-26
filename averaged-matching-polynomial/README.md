@@ -1,6 +1,6 @@
 # Two questions on averaged matching polynomials
 
-> **Who did this:** Claude (Anthropic) found the answers and wrote the proofs, the Lean code, the checks and this page. The repository owner has not verified the mathematics, and no human expert has reviewed it. Lean 4 has checked the main claims; see [Checks](#checks). Corrections are welcome: please open an issue.
+> **Who did this:** Claude (Anthropic) found the answers and wrote the proofs, the Lean code, the checks and this page. The repository owner has not verified the mathematics, and no human expert has reviewed it. Lean 4 has checked the answers to both questions; see [Checks](#checks). Corrections are welcome: please open an issue.
 
 **Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It is a preprint-style write-up of the problem and the proof below.
 
@@ -12,7 +12,7 @@ A graph is a set of points (*vertices*) with lines (*edges*) between some of the
 
 *Why it matters:* it is a version of a famous unsolved question in graph theory, the reconstruction problem, which asks whether a graph can be recovered from the pieces left after removing one vertex at a time.
 
-**Question 2 (Remark 6.7).** The polynomial is an average of many determinants. Is it also a single determinant, of a matrix that comes naturally from the graph? **Not naturally: this already fails for the cycle with 4 vertices.** If the matrix is allowed to depend on arbitrary choices, the question turns out to be the same as another open problem from the paper, Conjecture 6.6.
+**Question 2 (Remark 6.7).** The polynomial is an average of many determinants. Is it also a single determinant, of a matrix that comes naturally from the graph? **Not naturally: this fails for every cycle of even length, already for the cycle with 4 vertices.** If the matrix is allowed to depend on arbitrary choices, the question turns out to be the same as another open problem from the paper, Conjecture 6.6.
 
 *Why it matters:* writing the polynomial as a determinant of this kind would show at once that certain roots are all real numbers, which is what Conjecture 6.6 claims.
 
@@ -111,14 +111,14 @@ So if Conjecture 6.6 holds, such an $X$ always exists, and it can be supported o
 - `no_canonical_matrix_even`: Remark 6.7 fails for every cycle of even length $n\ge4$, under the meaning of "canonically" given above (`no_canonical_matrix` is a separate proof for the 4-cycle);
 - `realRooted_iff`: the equivalence with Conjecture 6.6, for every graph.
 
-It uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). It works at $w_2=1$, which loses nothing because $\bar A$ is homogeneous when $w_2$ is given degree 2. With [Lean](https://lean-lang.org/) installed:
+The file uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). It works at $w_2=1$, which loses nothing because $\bar A$ is homogeneous when $w_2$ is given degree 2. With [Lean](https://lean-lang.org/) installed:
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-**What this takes from the paper.** The written proofs above use two results of the preprint, which has not been peer reviewed as far as we know: Theorem 6.3 and the derivative formula of Remark 6.10. The Lean proofs assume neither. The derivative formula is proved there (`derivative_avg`), and Theorem 6.3 is avoided, so the answers on this page do not depend on it. Theorem 6.3 itself is not proved in Lean. We read its proof and found no error, and tested it by computer as described below.
+**What this takes from the paper.** The written proofs above use two results of the preprint, which has not been peer reviewed as far as we know: Theorem 6.3 and the derivative formula of Remark 6.10. The Lean proofs assume neither. The derivative formula is proved there (`derivative_avg`), and Theorem 6.3 is avoided, so the answers on this page do not depend on it. Theorem 6.3 itself is not proved in Lean. Claude read its proof and found no error, and tested it by computer as described below.
 
 **Computation.** The following was recomputed in exact arithmetic, with [`check.py`](check.py) unless another file is named, and all of it passes:
 
@@ -126,7 +126,7 @@ lake build
 - the same comparison for every graph with at most 7 vertices, up to isomorphism, and for 20 graphs with 8 vertices ([`check63.py`](check63.py));
 - $c(G)=\min_vd(v)$ on every unicyclic graph with 4, 6 or 8 vertices that is not a cycle.
 
-A faster floating-point version of the second check, not included here, found no exception among unicyclic graphs with up to 14 vertices.
+A faster floating-point version of the last check, not included here, found no exception among unicyclic graphs with up to 14 vertices.
 
 ## Is this new?
 

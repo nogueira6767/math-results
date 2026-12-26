@@ -55,7 +55,7 @@ Lean is a program that checks proofs step by step.
 
 The facts used from earlier papers are proved in the same file: $\Sigma\le\mathring s$ (`chromSum_le_slow`), and that adding edges never lowers $\mathring s$ (`slow_mono`). So nothing is taken on trust from another paper.
 
-It uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). With [Lean](https://lean-lang.org/) installed:
+The file uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). With [Lean](https://lean-lang.org/) installed:
 
 ```sh
 lake exe cache get

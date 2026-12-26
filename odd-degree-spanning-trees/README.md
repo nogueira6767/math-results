@@ -35,7 +35,7 @@ Wang and Wu prove this under the extra assumption that the inequality also holds
 
 We start with a tree that has the right degrees but may miss some vertices of $S$. If it misses any, we show that it can be rebuilt to take in two more. Repeating this gives a tree that misses nothing.
 
-The first part (a starting tree exists) is taken from the paper. The new part is the rebuilding step, called the key lemma below. There we assume that no rebuilding works, and count the edges that are then missing from $G$. So many would be missing that the degree condition would fail.
+The starting tree comes from the paper. The new part is the rebuilding step, called the key lemma below. There we assume that no rebuilding works, and count the edges that are then missing from $G$. So many would be missing that the degree condition would fail.
 
 ## What is used from the paper
 
@@ -97,7 +97,7 @@ Let $T$ be an admissible tree with as many vertices as possible, and suppose $r\
 
 ## Checks
 
-**Lean** is a program that checks proofs step by step. [`OddDegreeTrees.lean`](OddDegreeTrees.lean) proves the theorem above as `OddTree.main`, stated only with Mathlib's own definitions. It also proves that an admissible tree exists (`OddTree.exists_admissible`), so it does not rely on the paper for any step. Fact 2 above, the consequence of their Lemma 3.1, is proved separately as `OddTree.leaf_facts`, so both facts this page takes from the preprint are checked. For the theorem itself, the Lean file extends trees by a different argument from the one on this page, so the key lemma above is not checked in Lean. It uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). With [Lean](https://lean-lang.org/) installed:
+**Lean** is a program that checks proofs step by step. [`OddDegreeTrees.lean`](OddDegreeTrees.lean) proves the theorem above as `OddTree.main`, stated only with Mathlib's own definitions. It also proves that an admissible tree exists (`OddTree.exists_admissible`), so it does not rely on the paper for any step. Fact 2 above, the consequence of their Lemma 3.1, is proved separately as `OddTree.leaf_facts`, so both facts this page takes from the preprint are checked. For the theorem itself, the Lean file extends trees by a different argument from the one on this page, so the key lemma above is not checked in Lean. The file uses no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). With [Lean](https://lean-lang.org/) installed:
 
 ```sh
 lake exe cache get

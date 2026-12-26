@@ -14,7 +14,7 @@
 \date{Draft, December 26, 2026. Not checked by a human expert.}
 \begin{document}
 \begin{abstract}
-Mira-Alban\'es defined a polynomial $\bar A(G)$ of a graph $G$ as the average of the determinants of its matching matrices over all labellings of the vertices, and left two questions open. We show that for unicyclic graphs $\bar A(G)$ is determined by the polynomials $\bar A(G-v)$ of the vertex-deleted subgraphs. We also show that $\bar A(G)$ is not in general the determinant of a matrix attached to $G$ canonically, already for the $4$-cycle. Without the word ``canonically'', such a matrix exists if and only if $\bar A(G;x,-1)$ has only real roots.
+Mira-Alban\'es defined a polynomial $\bar A(G)$ of a graph $G$ as the average of the determinants of its matching matrices over all labellings of the vertices, and left two questions open. We show that for unicyclic graphs $\bar A(G)$ is determined by the polynomials $\bar A(G-v)$ of the vertex-deleted subgraphs. We also show that $\bar A(G)$ is not in general the determinant of a matrix attached to $G$ canonically: this fails for every cycle of even length. Without the word ``canonically'', such a matrix exists if and only if $\bar A(G;x,-1)$ has only real roots.
 \end{abstract}
 \maketitle
 
@@ -30,7 +30,7 @@ Is $\bar A(G)$ itself a determinant, of a matrix that is attached to $G$ in a ca
 
 The first is a version of the reconstruction problem, which asks whether a graph can be recovered from the pieces left after removing one vertex at a time. We show that the answer is \textbf{yes} (Theorem \ref{deck}). For graphs in general it is no: \cite{MA} gives $C_6$ and two disjoint triangles as an example.
 
-A positive answer to the second question would prove Conjecture 6.6 of \cite{MA}, which says that $\bar A(G;x,-1)$ has only real roots. We show that the answer is \textbf{no} already for the cycle with $4$ vertices, if ``canonical'' means at least that symmetries of $G$ preserve the matrix up to signs (Theorem \ref{nocan}). If the matrix may depend on arbitrary choices, then it exists exactly when the conjecture holds for $G$ (Proposition \ref{equiv}).
+A positive answer to the second question would prove Conjecture 6.6 of \cite{MA}, which says that $\bar A(G;x,-1)$ has only real roots. We show that the answer is \textbf{no} for every cycle of even length, already for the cycle with $4$ vertices, if ``canonical'' means at least that symmetries of $G$ preserve the matrix up to signs (Theorem \ref{nocan}). If the matrix may depend on arbitrary choices, then it exists exactly when the conjecture holds for $G$ (Proposition \ref{equiv}).
 
 We do not prove Conjecture 6.6. Another project has \href{https://github.com/the-omega-institute/trureturing/issues/46279}{announced a proof with a Lean formalization}, and says there that it leaves Remark 6.7 open. On December 26, 2026, that announcement was still under review by the project itself.
 
