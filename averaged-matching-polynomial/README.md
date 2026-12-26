@@ -85,7 +85,7 @@ So $c$ is never negative, and every nonzero value of $c$ is at least 1.
 
 ## Remark 6.7: a determinant, but not a canonical one
 
-The question in the paper is whether $\bar A(G;\mathbf w)=\det(w_1I_n+sX)$ for some real skew-symmetric matrix $X=X(G)$ that is *supported on the edges of $G$* (its entry $X_{uv}$ is 0 unless $uv$ is an edge) and *canonically attached to $G$*. The answer depends on whether we insist on the word "canonically".
+The question in the paper is whether $\bar A(G;\mathbf w)=\det(w_1I_n+sX)$ for some real skew-symmetric matrix $X=X(G)$ that is *supported on the edges* of $G$ (its entry $X_{uv}$ is 0 unless $uv$ is an edge) and *canonically attached* to $G$. The answer depends on whether we insist on the word "canonically".
 
 **Without "canonically".** For any graph $G$, a real skew-symmetric $X$ supported on edges of $G$ with $\bar A(G;\mathbf w)=\det(w_1I_n+sX)$ exists if and only if $\bar A(G;x,-1)$ has only real roots.
 
