@@ -1,12 +1,11 @@
 \documentclass[11pt]{amsart}
-\usepackage[margin=1.1in]{geometry}
-\usepackage{amssymb,booktabs,hyperref,xcolor}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amssymb,booktabs,hyperref}
 \hypersetup{hidelinks}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 
 \renewcommand{\L}{\Lambda}
-\definecolor{RED}{rgb}{0.8,0,0}\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 \title[Contraction-stable spectral sequences and toral rank]{The toral rank conjecture for nilpotent Lie algebras of small dimension or with center of small codimension}
 \author{nogueira6767}
 \date{Draft, December 23, 2026; explanations added December 26, 2026. Not yet checked by a human expert.}
@@ -185,14 +184,14 @@ Choose ideals $Z=I_0\subset I_1\subset\dots\subset I_m=L$ of $L$ with $\dim I_{j
 The arguments, the code and the text of this note were produced by Claude (Anthropic), working from the author's prompts. The author has not verified the mathematics, and no human expert has checked it. The linear programs were implemented twice, the second time from the mathematical statement alone, and both versions certify every case. The inequalities (C1)--(C4) were also tested against the actual spectral sequences of more than a thousand explicit nilpotent Lie algebras.
 
 \begin{thebibliography}{9}
-\bibitem{ACC} G. Ames, L. Cagliero, M. Cruz, \emph{Some remarks on graded nilpotent Lie algebras and the Toral Rank Conjecture}, J. Algebra Appl. 14 (2015), 1550024; arXiv:1208.6588.
-\bibitem{CJ} G. Cairns, B. Jessup, \emph{New bounds on the Betti numbers of nilpotent Lie algebras}, Comm. Algebra 25 (1997), no.~2, 415--430.
-\bibitem{DS} Ch. Deninger, W. Singhof, \emph{On the cohomology of nilpotent Lie algebras}, Bull. Soc. Math. France 116 (1988), no.~1, 3--14.
+\bibitem{ACC} G. Ames, L. Cagliero, M. Cruz, \emph{Some remarks on graded nilpotent Lie algebras and the Toral Rank Conjecture}, J. Algebra Appl. 14 (2015), no.~2, 1550024, \href{https://doi.org/10.1142/S0219498815500243}{doi:10.1142/S0219498815500243}, \href{https://arxiv.org/abs/1208.6588}{arXiv:1208.6588}.
+\bibitem{CJ} G. Cairns, B. Jessup, \emph{New bounds on the Betti numbers of nilpotent Lie algebras}, Comm. Algebra 25 (1997), no.~2, 415--430, \href{https://doi.org/10.1080/00927879708825863}{doi:10.1080/00927879708825863}.
+\bibitem{DS} Ch. Deninger, W. Singhof, \emph{On the cohomology of nilpotent Lie algebras}, Bull. Soc. Math. France 116 (1988), no.~1, 3--14, \href{https://doi.org/10.24033/bsmf.2087}{doi:10.24033/bsmf.2087}.
 \bibitem{D} J. Dixmier, \emph{Cohomologie des alg\`ebres de Lie nilpotentes}, Acta Sci. Math. (Szeged) 16 (1955), 246--250.
-\bibitem{H} S. Halperin, \emph{Rational homotopy and torus actions}, in: Aspects of Topology (I.~M. James and E.~H. Kronheimer, eds.), London Math. Soc. Lecture Note Ser. 93, Cambridge Univ. Press, 1985, pp.~293--306.
-\bibitem{P} H. Pouseele, \emph{Betti number behavior for nilpotent Lie algebras}, Geom. Dedicata 122 (2006), 77--88.
-\bibitem{PW1} Q. Peng, P. Wu, \emph{Halperin's toral rank conjecture in rank four}, preprint, version 1.1.0, December 13, 2026, doi:10.5281/zenodo.25142216. See Theorem 1.4 and Section 8.
-\bibitem{PW2} P. Wu, Q. Peng, \emph{The toral rank conjecture for c-symplectic spaces through dimension 16 and rank 6}, preprint, December 13, 2026, doi:10.5281/zenodo.25132266.
-\bibitem{SW} A. Scott, E. Wilmer, \emph{Combinatorics in the exterior algebra and the Bollob\'as Two Families Theorem}, J. London Math. Soc. (2021), doi:10.1112/jlms.12484; arXiv:1907.06019.
+\bibitem{H} S. Halperin, \emph{Rational homotopy and torus actions}, in: Aspects of Topology (I.~M. James and E.~H. Kronheimer, eds.), London Math. Soc. Lecture Note Ser. 93, Cambridge Univ. Press, 1985, pp.~293--306, \href{https://doi.org/10.1017/CBO9781107359925.015}{doi:10.1017/CBO9781107359925.015}.
+\bibitem{P} H. Pouseele, \emph{Betti number behavior for nilpotent Lie algebras}, Geom. Dedicata 122 (2006), 77--88, \href{https://doi.org/10.1007/s10711-005-9029-9}{doi:10.1007/s10711-005-9029-9}.
+\bibitem{PW1} Q. Peng, P. Wu, \emph{Halperin's toral rank conjecture in rank four}, preprint, version 1.1.0, December 13, 2026, \href{https://doi.org/10.5281/zenodo.25142216}{doi:10.5281/zenodo.25142216}. See Theorem 1.4 and Section 8.
+\bibitem{PW2} P. Wu, Q. Peng, \emph{The toral rank conjecture for c-symplectic spaces through dimension 16 and rank 6}, preprint, December 13, 2026, \href{https://doi.org/10.5281/zenodo.25132266}{doi:10.5281/zenodo.25132266}.
+\bibitem{SW} A. Scott, E. Wilmer, \emph{Combinatorics in the exterior algebra and the Bollob\'as Two Families Theorem}, J. London Math. Soc. (2) 104 (2021), no.~4, 1812--1839, \href{https://doi.org/10.1112/jlms.12484}{doi:10.1112/jlms.12484}, \href{https://arxiv.org/abs/1907.06019}{arXiv:1907.06019}.
 \end{thebibliography}
 \end{document}

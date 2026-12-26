@@ -26,7 +26,7 @@ It also claims that, for every nilpotent $L$, the inequality holds up to a const
 
 ## What was known before
 
-Cairns and Jessup (*Comm. Algebra* 25, 1997) proved the conjecture when $\dim Z \le 5$, when $\dim L/Z \le 7$, when $\dim L/Z = 8$ and $\dim Z \le 7$, and when $\dim L \le 14$. This note builds on their method.
+Cairns and Jessup ([*Comm. Algebra* 25, 1997](https://doi.org/10.1080/00927879708825863)) proved the conjecture when $\dim Z \le 5$, when $\dim L/Z \le 7$, when $\dim L/Z = 8$ and $\dim Z \le 7$, and when $\dim L \le 14$. This note builds on their method.
 
 Two preprints by Qian Peng and Peiwei Wu, both dated December 13, 2026, overlap with this note:
 

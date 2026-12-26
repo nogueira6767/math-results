@@ -31,7 +31,7 @@ where $I$ runs over all nonempty independent subsets of $M$. Here $M$ is the set
 \medskip
 \noindent\textbf{The chromatic sum.} A \emph{proper coloring} gives each vertex a color so that joined vertices get different colors. Here the colors are the numbers $1,2,3,\dots$. The \emph{chromatic sum} $\Sigma(G)$ is the least possible total of the colors over all proper colorings of $G$.
 
-Suppose Lister always marks everything that is left. A vertex that Painter colors in round $k$ has then scored exactly $k$ points, so the total score is the sum of the colors in a proper coloring. Hence $\mathring s(G)\ge\Sigma(G)$ for every graph \cite{MPW}. On some graphs Lister can do better. For the \emph{claw} (Figure \ref{claw}) the chromatic sum is $5$ and the value of the game is $6$ \cite{I}. A graph is \emph{claw-free} if no vertex has three neighbors that are pairwise not joined.
+Suppose Lister always marks everything that is left. A vertex that Painter colors in round $k$ has then scored exactly $k$ points, so the total score is the sum of the colors in a proper coloring. Hence $\mathring s(G)\ge\Sigma(G)$ for every graph \cite[Theorem 2.2]{MPW}. On some graphs Lister can do better. For the \emph{claw} (Figure \ref{claw}) the chromatic sum is $5$ and the value of the game is $6$ \cite{I}. A graph is \emph{claw-free} if no vertex has three neighbors that are pairwise not joined.
 
 \begin{figure}[h]
 \begin{tikzpicture}
@@ -56,7 +56,7 @@ In a \emph{rook graph} the vertices are cells of a board, and two cells are join
 \end{enumerate}
 \end{corollary}
 \begin{proof}
-Part (2) follows from Theorem \ref{main}, because rook graphs are claw-free. For part (1), color the cell in row $i$ and column $j$ of the full board with the number in $\{1,\dots,n\}$ that is congruent to $i+j$ modulo $n$. Since $m\le n$, this is a proper coloring of $K_m\mathbin{\square}K_n$. It uses each of the $n$ colors $m$ times, so $\Sigma(K_m\mathbin{\square}K_n)\le m\cdot\frac{n(n+1)}2$. The graph $H\mathbin{\square}K_n$ is a subgraph of $K_m\mathbin{\square}K_n$, and it contains $m$ copies of $K_n$ with no vertex in common. Each copy needs $n$ different colors, so its colors add up to at least $\frac{n(n+1)}2$. The value of the game does not go up when we pass to a subgraph \cite{MPW}. Together,
+Part (2) follows from Theorem \ref{main}, because rook graphs are claw-free. For part (1), color the cell in row $i$ and column $j$ of the full board with the number in $\{1,\dots,n\}$ that is congruent to $i+j$ modulo $n$. Since $m\le n$, this is a proper coloring of $K_m\mathbin{\square}K_n$. It uses each of the $n$ colors $m$ times, so $\Sigma(K_m\mathbin{\square}K_n)\le m\cdot\frac{n(n+1)}2$. The graph $H\mathbin{\square}K_n$ is a subgraph of $K_m\mathbin{\square}K_n$, and it contains $m$ copies of $K_n$ with no vertex in common. Each copy needs $n$ different colors, so its colors add up to at least $\frac{n(n+1)}2$. The value of the game does not go up when we pass to a subgraph \cite[Observation 1.4]{MPW}. Together,
 \[m\cdot\tfrac{n(n+1)}2\le\Sigma(H\mathbin{\square}K_n)\le\mathring s(H\mathbin{\square}K_n)\le\mathring s(K_m\mathbin{\square}K_n)=\Sigma(K_m\mathbin{\square}K_n)\le m\cdot\tfrac{n(n+1)}2.\qedhere\]
 \end{proof}
 The value of $\Sigma(K_m\mathbin{\square}K_n)$ was already noted in \cite{MR}.
@@ -120,7 +120,7 @@ Claude found a similar proof on December 25, 2026, before finding Ireland's pape
 \begin{thebibliography}{9}
 \bibitem{G} J. Graves, \emph{The slow-coloring game on path power graphs}, master's thesis, Auburn University, 2022, \url{https://etd.auburn.edu/handle/10415/8443}.
 \bibitem{I} D. Ireland, \emph{Slow coloring of $k$-trees and of claw-free graphs}, preprint, December 24, 2026, \href{https://hexagonmath.org/2612.07336}{Hexagon 2612.07336}.
-\bibitem{MPW} T. Mahoney, G. J. Puleo, D. B. West, \emph{Online sum-paintability: the slow-coloring game}, Discrete Math. 341 (2018), 1084--1093, \href{https://arxiv.org/abs/1507.06513}{arXiv:1507.06513}.
-\bibitem{MR} T. Mahoney, J. Rose IV, \emph{Slow coloring of Ferrers rook graphs}, preprint, 2026, \href{https://arxiv.org/abs/2612.32287}{arXiv:2612.32287}.
+\bibitem{MPW} T. Mahoney, G. J. Puleo, D. B. West, \emph{Online sum-paintability: the slow-coloring game}, Discrete Math. 341 (2018), no.~4, 1084--1093, \href{https://doi.org/10.1016/j.disc.2018.01.001}{doi:10.1016/j.disc.2018.01.001}, \href{https://arxiv.org/abs/1507.06513}{arXiv:1507.06513}.
+\bibitem{MR} T. Mahoney, J. Rose IV, \emph{Slow coloring of Ferrers rook graphs}, preprint, December 19, 2026, \href{https://arxiv.org/abs/2612.32287}{arXiv:2612.32287}.
 \end{thebibliography}
 \end{document}
