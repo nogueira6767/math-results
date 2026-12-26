@@ -11,7 +11,7 @@ set `A ⊆ Z_n` with `0 ∉ hA` is
 `v_h(n,h) = max { (⌊(d-1-gcd(d,h))/h⌋+1)·n/d : d ∣ n }` (`v_g(n,h)` is defined on p. 84).
 
 COVERS: `conjecture_F5` and `conjecture_F5_isGreatest`, the full conjecture for all `n, h ≥ 1`,
-both bounds, with no hypothesis. Kneser's theorem is proved here (`kneser`, as in `Kneser.lean`).
+both bounds, with no hypothesis. Kneser's theorem is proved here (`kneser`, as in `F22.lean`).
 
 METHOD. As in the paper: Kneser's theorem and "atoms" (sets `X` with `|X+B|-|X|` minimal, a method of
 Hamidoune, arXiv:1011.1797), then `holes`, `holesF`, `pair_one`, `pair_two`, `three`. No preprint is

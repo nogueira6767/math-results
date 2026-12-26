@@ -21,8 +21,8 @@ COVERS (no extra hypotheses):
 * `not_conjecture_D38`: the conjecture is false;
 * `family`: for every `s ≥ 1` and prime `p > 4s`, `ρ±(Z_{2p},4,[0,s]) ≤ 4s < 4s+1 = u±(2p,4,[0,s])`.
 
-DOES NOT COVER: the corrected formula in the paper, the minimality of `n = 22`, or exact values
-of `ρ±` (only the upper bounds `≤ 8`, `≤ 4s`).
+DOES NOT COVER: the corrected formula (see `D38Formula.lean`), the minimality of `n = 22`, or exact values
+of `ρ±` (only the upper bounds `≤ 8`, `≤ 4s`; `D38Formula.lean` has the exact values).
 -/
 
 open Finset

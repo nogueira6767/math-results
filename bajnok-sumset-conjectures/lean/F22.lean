@@ -19,7 +19,7 @@ DOES NOT COVER: Conjecture F.5, the closed form of `v_3(n,3)`, or non-cyclic gro
 
 KNESER'S THEOREM. Mathlib v4.37.1 does not contain it (`grep -ri kneser` finds only a blog link in
 `Mathlib/Combinatorics/Additive/VerySmallDoubling.lean`). It is NOT assumed here: `theorem kneser`
-below proves it for every finite abelian group. The same proof is in `Kneser.lean`.
+below proves it for every finite abelian group.
 -/
 
 open Finset

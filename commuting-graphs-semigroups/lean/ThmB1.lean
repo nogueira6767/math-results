@@ -4,7 +4,7 @@ import Mathlib.Algebra.Ring.Parity
 import Mathlib.Tactic
 
 /-!
-# Theorem B1: odd girths >= 5 do not occur for completely regular semigroups
+# The girth theorem: odd girths >= 5 do not occur for completely regular semigroups
 
 Source: T. Paulista, "Commuting graphs of inverse semigroups and completely regular semigroups",
 arXiv 2511.10612v1, Problem 7.3. Definitions follow Section 2.2-2.3 of that paper.
@@ -16,7 +16,7 @@ semigroups) is NOT used and NOT assumed: the facts needed (F1, `F1'`, `prod_eq`)
 from the definition. `isCompletelyRegular_iff_subgroup` proves that the definition used is
 equivalent to "every element lies in a subgroup".
 
-DOES NOT COVER: that girth 3 and the even girths >= 4 do occur; Theorem B2 (knit degree).
+DOES NOT COVER: that girth 3 and the even girths >= 4 do occur.
 -/
 
 namespace CR
@@ -478,7 +478,7 @@ lemma nc_iff {x : S} : x ∉ Set.center S ↔ NC x := by
   rw [Semigroup.mem_center_iff, NC, not_forall]
   exact ⟨fun ⟨y, h⟩ => ⟨y, fun e => h e.symm⟩, fun ⟨y, h⟩ => ⟨y, fun e => h e.symm⟩⟩
 
-/-- **Theorem B1.** If the commuting graph of a completely regular semigroup has (finite) girth
+/-- **The girth theorem.** If the commuting graph of a completely regular semigroup has (finite) girth
 at least 5, the girth is even. (`SimpleGraph.girth` is `0` for an acyclic graph, so
 `5 ≤ girth` forces a cycle to exist. Finiteness of `S` is not needed.) -/
 theorem even_girth (hS : IsCompletelyRegular S) (h5 : 5 ≤ (commutingGraph S).girth) :

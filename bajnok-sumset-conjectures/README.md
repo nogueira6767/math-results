@@ -11,7 +11,7 @@ This settles five conjectures from B. Bajnok, *Additive Combinatorics: A Menu of
 | F.5: sets with no $h$ elements adding up to 0 | **True** | Yes, in full |
 | F.22: the same for three elements, with minus signs allowed | **True** | Yes, in full |
 | G.55: sets that avoid their own sums and 0 | **True** | Yes, in full |
-| F.190: independent elements in large sets | **False**, first at $n=17$ | Yes, that it is false |
+| F.190: independent elements in large sets | **False**, first at $n=17$ | Yes, that it is false for infinitely many $n$ |
 | D.38 (Matzke): the smallest number of signed sums | **False**, first at $n=22$. The paper gives the right formula | Yes, both that it is false and the right formula |
 
 ## In plain words
@@ -38,7 +38,7 @@ Conjecture F.5 gives the answer for every clock and for any number of summands i
 | F.5, F.22 and G.55, for every $n$ (and every $h$ in F.5) | Lean 4, in full. Kneser's theorem is proved in the files because Mathlib does not have it |
 | F.190 and D.38 are false, with infinitely many examples each | Lean 4 |
 | The corrected formula for D.38, for every $n$, $m$ and $s\ge2$ | Lean 4 |
-| F.5 for $n\le48$, and the D.38 formula for $n\le30$ | Also compared with an exact computer search |
+| F.5 for $n\le48$, in the cases the book leaves open, and the D.38 formula for $n\le30$ | Also compared with an exact computer search |
 
 Nothing in these results relies on an unchecked preprint. The first version of this page used [arXiv:1709.09285](https://arxiv.org/abs/1709.09285) for F.5 and for the D.38 formula. Both now have proofs that do not need it.
 

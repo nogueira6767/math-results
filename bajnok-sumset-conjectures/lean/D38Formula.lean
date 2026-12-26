@@ -7,8 +7,8 @@ import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 
 Source: B. Bajnok, *Additive Combinatorics: A Menu of Research Problems*, arXiv:1705.07444v2,
 Section D.2.2 (printed page 189), Conjecture D.38. The conjecture is false (`D38.lean`); this file
-proves the corrected formula, the second part of the theorem labelled `D38` in
-`papers/sumsets/paper.tex`, following the proof given there.
+proves the corrected formula, the second part of the theorem on D.38 in
+`paper.tex`, following the proof given there.
 
 Here `ρ±(Z_n,m,[0,s]) = min { |[0,s]± A| : A ⊆ Z_n, |A| = m }`, `v` is the 2-adic valuation, and
 `cdiv m d = ⌈m/d⌉` (`cdiv_eq`). `signedSums`, `rho`, `v`, `cdiv` are the same as in `D38.lean`.
@@ -24,7 +24,7 @@ DOES NOT COVER: Matzke's function `u±` and the refutation of the conjecture (se
 the minimality of `n = 22`, non-cyclic groups, or the sets that attain the minimum.
 
 KNESER'S THEOREM is not in Mathlib v4.37.1. It is NOT assumed: it is proved below (`kneser`, same
-proof as in `Kneser.lean`). The lower bound uses its core `W_add`, through `kneser_aper`.
+proof as in `F22.lean`). The lower bound uses its core `W_add`, through `kneser_aper`.
 -/
 
 open Finset

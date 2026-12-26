@@ -18,7 +18,7 @@ DOES NOT COVER: `s ≥ 3`, the closed form of `v_2(n,4)`, or non-cyclic groups.
 
 KNESER'S THEOREM. Mathlib v4.37.1 does not contain it (`grep -ri kneser` finds only a blog link in
 `Mathlib/Combinatorics/Additive/VerySmallDoubling.lean`). It is NOT assumed here: `theorem kneser`
-below proves it for every finite abelian group. The same proof is in `Kneser.lean`.
+below proves it for every finite abelian group. The same proof is in `F22.lean`.
 -/
 
 open Finset

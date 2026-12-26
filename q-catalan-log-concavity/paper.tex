@@ -1,7 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[utf8]{inputenc}
 \usepackage[margin=1.1in]{geometry}
-\usepackage{amssymb,tikz}
+\usepackage{amssymb}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -216,6 +216,8 @@ For $n\le2000$ all coefficients were computed exactly from $C_{n+1}=C_n\,(1+q^{n
 \item \textbf{Interval arithmetic.} The bounds in Sections \ref{A} and \ref{B} were computed with two separately written programs, both using the ball arithmetic of the Arb library through \texttt{python-flint}. The first program, as originally written, checked the constant $\alpha$ only for $t\ge t_1$ at $n=2000$, which is not enough for larger $n$. This was found on review and corrected.
 \item \textbf{Exact computation.} The program for $n\le2000$ uses integer arithmetic (GMP), with floating point only to skip cases that are clear by a safe margin. A second program that shares no code with it agrees for $n\le400$.
 \item \textbf{Lean.} The proof assistant Lean 4 checked three pieces: part (ii) of Theorem \ref{main} for every $n\ge72$; the inequality in part (i) for $21\le n\le26$ and $72\le k\le N/2$; and the last step in the proof of Lemma \ref{key}, from $2p_k>p_{k-1}+p_{k+1}$ to $a_k^2>a_{k-1}a_{k+1}$. \emph{The analytic part of the proof, for $n\ge2000$, and the computation for $27\le n\le2000$ are not checked in Lean.}
+\item \textbf{Review.} A further Claude agent, which had not seen the proof before, tried to break the final version and found no gap.
+\item \textbf{Earlier work.} We searched arXiv, GitHub and the web on December 26, 2026, and found no earlier proof of Conjecture 4.2. Some databases could not be searched, so an earlier proof may exist.
 \end{itemize}
 
 \begin{thebibliography}{9}

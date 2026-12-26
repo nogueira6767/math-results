@@ -15,7 +15,7 @@ Putting on a sock and then a shoe is not the same as putting on the shoe and the
 
 A *semigroup* is a collection of actions that can be done one after another. Draw a dot for each action and a line between two actions that commute. We leave out the actions that commute with everything. The picture is called the *commuting graph*.
 
-- **How far apart can two dots be?** The first question is about one important semigroup: all ways to match some of $n$ objects with some of the same $n$ objects, one to one. For odd $n$ that is not prime, it was known that you can always get from one dot to another in at most 5 steps, and that sometimes you need at least 4. We show that 5 is sometimes needed.
+- **How far apart can two dots be?** The first question is about one important semigroup: all ways to match some of $n$ objects with some of the same $n$ objects, one to one. For odd $n$ that is not prime, it was known that you can always get from one dot to another in at most 5 steps, and that sometimes you need at least 4. When $n$ is a power of a prime, such as 9, it was known that 5 is needed. We show this for all odd $n$ that are not prime.
 - **How short is the shortest loop?** The second question is about semigroups in which every action can be undone in a certain sense. Shortest loops of length 4, 6, 8 and so on were known. We show that 5, 7, 9 and so on are impossible.
 
 **Why it matters.** The commuting graph turns a question about algebra into a picture. Its diameter and its shortest loop measure how far a system is from having all its actions commute. The first answer finishes the case of odd $n$ that is not prime. The second leaves only 3 and the even numbers from 4 on as possible lengths of a shortest loop.
@@ -35,10 +35,10 @@ A *semigroup* is a collection of actions that can be done one after another. Dra
 | Part | How it was checked |
 |---|---|
 | First theorem, for every odd composite $n$ | Lean 4, in full. This includes the upper bound 5, which was already known |
-| Second theorem | Lean 4, in full |
+| Second theorem | Lean 4, in full. Not in Lean: that length 3 does occur, for example for the even permutations of four objects |
 | The two circular orders in the first theorem | Also tested by a separate program for $n\lt320$ |
 
-Other Claude agents, which had not seen the proofs before, re-derived the written proofs line by line and found no error. The first version of this page proved the first theorem with random circular orders. The present proof is simpler.
+Other Claude agents, which had not seen the proofs before, re-derived the written proofs line by line. The slips in wording they found are fixed. The first version of this page proved the first theorem with random circular orders. The present proof is simpler.
 
 **Earlier work.** Part of the second theorem was known. A [note in the repository 10m-u/open-problems-catalog](https://github.com/10m-u/open-problems-catalog) from October 9, 2026 proves it for bands and contains the first step of our proof. It leaves the general case open. We searched the web, arXiv and GitHub on December 26, 2026 and found no earlier full answer to either question. Some databases could not be searched.
 
