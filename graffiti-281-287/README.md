@@ -16,10 +16,11 @@ Others had disproved the conjecture before, with a smaller graph. What this page
 
 From [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html) ([full list, PDF](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf)), the list of Graffiti.pc conjectures kept by Ermelinda DeLaViña:
 
-> If $G$ is connected on $n\gt 2$ vertices, then $\gamma_t(G) \le k + \mu(\overline{G})$, where $k$ is the first step at which a zero appears in the Havel-Hakimi process.
+> If $G$ is a simple connected graph such that $n(G)\gt 2$, then $\gamma_t(G) \le k + \mu(\overline{G})$, where $k$ is the first step in which a zero appears in the Havel-Hakimi process.
 
 What the symbols mean:
 
+- $n(G)$ is the number of vertices of $G$.
 - $\gamma_t(G)$ is the *total domination number*: the size of the smallest set $D$ of vertices such that every vertex of $G$, including those in $D$, has a neighbor in $D$.
 - $\mu$ is the *matching number*: the largest number of edges with no vertex in common. A graph with $n$ vertices has $\mu\le n/2$, since each edge uses two vertices.
 - $\overline{G}$ is the *complement* of $G$: it has the same vertices, and two of them are joined exactly when they are not joined in $G$.
@@ -45,7 +46,7 @@ The first version of this page, posted earlier the same day, was wrong in two wa
 ## Earlier work
 
 - **281:** Akhmedakzhan Zholdasbek, a Lean proof with a 19-vertex counterexample ([repository](https://github.com/ZhAkhZ/graffiti-conjectures-lean), December 6, 2026). A [15-vertex counterexample](https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti281TotalDominationCounterexample.md) followed on December 15, 2026, and credits a still earlier one from July 30.
-- **287:** a [27-vertex tree](https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti287HavelHakimiCounterexample.md), December 15, 2026. That page also points to earlier disproofs reported by August 25, 2026.
+- **287:** a [27-vertex tree](https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti287HavelHakimiCounterexample.md), December 15, 2026. That page also points to earlier disproofs reported by August 25, 2026. A [29-vertex tree with its own Lean proof](https://github.com/google-deepmind/formal-conjectures/issues/11795) was posted on December 24, 2026.
 
 ## Checking the proof
 

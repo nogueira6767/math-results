@@ -1,6 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1.1in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage{amssymb,tikz}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -19,13 +19,13 @@ Conjecture 287 of the program Graffiti.pc bounds the total domination number of 
 \maketitle
 
 \section{Introduction}
-Graffiti.pc is a computer program that makes conjectures about graphs. Its conjectures are collected in the list \emph{Written on the Wall II}, kept by Ermelinda DeLaVi\~na \cite{W}. Conjecture 287 on that list reads as follows.
+Graffiti.pc is a computer program that makes conjectures about graphs. Its conjectures are collected in the list \emph{Written on the Wall II}, kept by Ermelinda DeLaVi\~na \cite{W}. Conjecture 287 on that list reads as follows, where $n(G)$ is the number of vertices.
 
 \begin{quote}
-If $G$ is connected on $n>2$ vertices, then $\gamma_t(G)\le k+\mu(\overline G)$, where $k$ is the first step at which a zero appears in the Havel--Hakimi process.
+If $G$ is a simple connected graph such that $n(G)>2$, then $\gamma_t(G)\le k+\mu(\overline G)$, where $k$ is the first step in which a zero appears in the Havel--Hakimi process.
 \end{quote}
 
-\textbf{That this conjecture is false was known before.} A counterexample with $27$ vertices was posted on December 15, 2026 \cite{P287}, and that page points to earlier disproofs reported by August 25, 2026. The example here is larger. What this note offers is a short proof that can be followed by hand, together with a version checked in Lean 4.
+\textbf{That this conjecture is false was known before.} A counterexample with $27$ vertices was posted on December 15, 2026 \cite{P287}, and that page points to earlier disproofs reported by August 25, 2026. A counterexample with $29$ vertices and its own Lean proof was posted on December 24, 2026 \cite{B}. The example here is larger. What this note offers is a short proof that can be followed by hand, together with a version checked in Lean 4.
 
 \section{Definitions}
 \begin{itemize}
@@ -68,6 +68,7 @@ The first version of the page that goes with this note also claimed to disprove 
 The arguments, the Lean code and the text of this note were produced by Claude, an AI model, working from the author's prompts. The author has not verified the mathematics, and no human expert has checked it. Lean 4 has checked that Conjecture 287 is false (theorem \texttt{conjecture287\_false} in \texttt{WOWII287.lean}). The definitions of the graph invariants in that file are adapted from \href{https://github.com/google-deepmind/formal-conjectures}{google-deepmind/formal-conjectures} (Apache License 2.0). The Lean file uses no \texttt{sorry} and only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). It is in the same folder as this note, at \url{https://github.com/nogueira6767/math-results}.
 
 \begin{thebibliography}{9}
+\bibitem{B} Broyojo (GitHub user), \emph{Counterexample to Written on the Wall II Conjecture 287, with Lean certificate}, issue 11795 of \texttt{google-deepmind/formal-conjectures}, December 24, 2026, \href{https://github.com/google-deepmind/formal-conjectures/issues/11795}{online}.
 \bibitem{P281} \emph{Graffiti.pc \#281 is false}, research note in the repository \texttt{TanmayPatil-1/math-conjectures}, December 15, 2026, \href{https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti281TotalDominationCounterexample.md}{online}.
 \bibitem{P287} \emph{Graffiti.pc \#287 is false: a 27-vertex tree}, research note in the repository \texttt{TanmayPatil-1/math-conjectures}, December 15, 2026, \href{https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti287HavelHakimiCounterexample.md}{online}.
 \bibitem{W} E. DeLaVi\~na, \emph{Written on the Wall II: conjectures of Graffiti.pc}, University of Houston--Downtown, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{web page} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{full list (PDF)}.

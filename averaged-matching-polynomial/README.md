@@ -18,7 +18,7 @@ A graph is a set of points (*vertices*) with lines (*edges*) between some of the
 
 **Source:** J. J. Mira-Albanés, *On matching polynomials and matching matrices of graphs* ([arXiv:2612.29742v1](https://arxiv.org/abs/2612.29742v1), December 17, 2026).
 
-**Not claimed here:** Conjecture 6.6 itself, that $\bar A(G;x,-1)$ has only real roots. Another project has [announced a proof with a Lean formalization](https://github.com/the-omega-institute/trureturing/issues/46279), and says there that it leaves Remark 6.7 open.
+**Not claimed here:** Conjecture 6.6 itself, that $\bar A(G;x,-1)$ has only real roots. Another project has [announced a proof with a Lean formalization](https://github.com/the-omega-institute/trureturing/issues/46279), and says there that it leaves Remark 6.7 open. On December 26, 2026, that announcement was still under review by the project itself.
 
 ## Definitions and facts from the paper
 
