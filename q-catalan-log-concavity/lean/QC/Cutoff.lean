@@ -3,25 +3,11 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.IntervalCases
 
 /-!
-# Log-concavity of q-Catalan coefficients: the parts checked in Lean
+# The cut-off cannot be below 71
 
-`IsQCatalan n C` says that the power series `C` satisfies
-`C * ∏_{j=2}^n (1 - X^j) = ∏_{j=2}^n (1 - X^(n+j))`,
-which is the usual formula `C_n(q) = ∏_{j=2}^n (1-q^(n+j))/(1-q^j)` for MacMahon's q-Catalan
-number with the denominators cleared. It determines `C` uniquely.
-
-Checked here:
-* `cutoff_lower_bound`: for every `n ≥ 72` log-concavity FAILS at `k = 71`, so no cut-off `t < 71`
-  works in Conjecture 4.2 of Chen, Wang and Wang.
-* `logConcave_small`: for `21 ≤ n ≤ 26` log-concavity HOLDS at every `72 ≤ k ≤ n(n-1)/2`.
-* `logConcave_of_midpoint`: the last algebraic step of the reduction lemma (Lemma 5 of the paper).
-* `exists_isQCatalan`: a series `C` as above exists for every `n`.
-
-NOT checked here: log-concavity for `n > 26`. That is the main theorem. It is proved in the
-paper with integral estimates, interval arithmetic and exact computation up to `n = 2000`.
+For every `n ≥ 72`, log-concavity of the coefficients of the q-Catalan number fails at `k = 71`.
 -/
 
 open PowerSeries Finset
@@ -254,80 +240,4 @@ theorem cutoff_lower_bound {n : ℕ} (hn : 72 ≤ n) {C : ℤ⟦X⟧} (hC : IsQC
   rw [← h 70 (by omega), ← h 71 (by omega), ← h 72 (by omega)]
   decide +kernel
 
-/-! ### Log-concavity for `21 ≤ n ≤ 26` -/
-
-/-- checks `b^2 ≥ a c` along consecutive entries -/
-def lcCheck : List ℤ → Bool
-  | a :: b :: c :: l => decide (a * c ≤ b * b) && lcCheck (b :: c :: l)
-  | _ => true
-
-theorem lcCheck_spec : ∀ (l : List ℤ), lcCheck l = true → ∀ i, i + 2 < l.length →
-    l.getD i 0 * l.getD (i + 2) 0 ≤ l.getD (i + 1) 0 * l.getD (i + 1) 0
-  | a :: b :: c :: l, h, i, hi => by
-    simp only [lcCheck, Bool.and_eq_true, decide_eq_true_eq] at h
-    cases i with
-    | zero => simpa using h.1
-    | succ i =>
-      have := lcCheck_spec (b :: c :: l) h.2 i (by simpa using hi)
-      simpa [List.getD_cons_succ] using this
-  | [], _, i, hi => by simp at hi
-  | [_], _, i, hi => by simp at hi
-  | [_, _], _, i, hi => by simp at hi
-
-theorem logConcave_of_check {m L : ℕ} (hL : 1 ≤ L) {C : ℤ⟦X⟧} (hC : IsQCatalan (m + 1) C)
-    (hc : lcCheck ((cat m L).drop 71) = true) {k : ℕ} (hk : 72 ≤ k) (hk2 : k + 1 < L) :
-    coeff (k - 1) C * coeff (k + 1) C ≤ coeff k C ^ 2 := by
-  obtain ⟨hl, hr⟩ := cat_spec hL hC
-  have h := lcCheck_spec _ hc (k - 72) (by rw [List.length_drop, hl]; omega)
-  simp only [List.getD_eq_getElem?_getD, List.getElem?_drop] at h
-  simp only [← List.getD_eq_getElem?_getD] at h
-  rw [show 71 + (k - 72) = k - 1 by omega, show 71 + (k - 72 + 2) = k + 1 by omega,
-    show 71 + (k - 72 + 1) = k by omega, hr _ (by omega), hr _ (by omega), hr _ (by omega)] at h
-  rw [sq]; exact h
-
-theorem check21 : lcCheck ((cat 20 212).drop 71) = true := by decide +kernel
-theorem check22 : lcCheck ((cat 21 233).drop 71) = true := by decide +kernel
-theorem check23 : lcCheck ((cat 22 255).drop 71) = true := by decide +kernel
-theorem check24 : lcCheck ((cat 23 278).drop 71) = true := by decide +kernel
-theorem check25 : lcCheck ((cat 24 302).drop 71) = true := by decide +kernel
-theorem check26 : lcCheck ((cat 25 327).drop 71) = true := by decide +kernel
-
-/-- For `21 ≤ n ≤ 26`, `a_(k-1) a_(k+1) ≤ a_k ^ 2` whenever `72 ≤ k ≤ n(n-1)/2`. By the symmetry
-`a_k = a_(n(n-1)-k)` (not formalised here) this is the whole range `72 ≤ k ≤ n(n-1) - 72`. -/
-theorem logConcave_small {n : ℕ} (h1 : 21 ≤ n) (h2 : n ≤ 26) {C : ℤ⟦X⟧} (hC : IsQCatalan n C)
-    {k : ℕ} (hk : 72 ≤ k) (hk2 : k ≤ n * (n - 1) / 2) :
-    coeff (k - 1) C * coeff (k + 1) C ≤ coeff k C ^ 2 := by
-  interval_cases n
-  · exact logConcave_of_check (m := 20) (L := 212) (by norm_num) hC check21 hk (by norm_num at hk2; omega)
-  · exact logConcave_of_check (m := 21) (L := 233) (by norm_num) hC check22 hk (by norm_num at hk2; omega)
-  · exact logConcave_of_check (m := 22) (L := 255) (by norm_num) hC check23 hk (by norm_num at hk2; omega)
-  · exact logConcave_of_check (m := 23) (L := 278) (by norm_num) hC check24 hk (by norm_num at hk2; omega)
-  · exact logConcave_of_check (m := 24) (L := 302) (by norm_num) hC check25 hk (by norm_num at hk2; omega)
-  · exact logConcave_of_check (m := 25) (L := 327) (by norm_num) hC check26 hk (by norm_num at hk2; omega)
-
-/-! ### The algebraic step of the reduction lemma (Lemma 5 of the paper) -/
-
-/-- If the tilted coefficients `p_j = a_j x^j` satisfy `2 p_k > p_(k-1) + p_(k+1)`, then
-`a_k^2 > a_(k-1) a_(k+1)`. It is stated over any ordered field, so it covers the real `x = e^(-s)` of the paper. -/
-theorem logConcave_of_midpoint {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (a b c x : K) (k : ℕ) (hx : 0 < x) (ha : 0 ≤ a) (hc : 0 ≤ c)
-    (h : a * x ^ k + c * x ^ (k + 2) < 2 * (b * x ^ (k + 1))) : a * c < b ^ 2 := by
-  have hxk : 0 < x ^ k := pow_pos hx k
-  have h1 : a + c * x ^ 2 < 2 * (b * x) := by
-    have : x ^ k * (a + c * x ^ 2) < x ^ k * (2 * (b * x)) := by
-      calc _ = a * x ^ k + c * x ^ (k + 2) := by ring
-        _ < _ := h
-        _ = _ := by ring
-    exact lt_of_mul_lt_mul_left this hxk.le
-  have h0 : 0 ≤ a + c * x ^ 2 := by positivity
-  have h2 : 4 * (a * c * x ^ 2) ≤ (a + c * x ^ 2) ^ 2 := by nlinarith [sq_nonneg (a - c * x ^ 2)]
-  have h3 : (a + c * x ^ 2) ^ 2 < (2 * (b * x)) ^ 2 := by nlinarith
-  have h4 : a * c * x ^ 2 < b ^ 2 * x ^ 2 := by nlinarith
-  exact lt_of_mul_lt_mul_right h4 (by positivity)
-
 end QCatalan
-
-#print axioms QCatalan.exists_isQCatalan
-#print axioms QCatalan.cutoff_lower_bound
-#print axioms QCatalan.logConcave_small
-#print axioms QCatalan.logConcave_of_midpoint

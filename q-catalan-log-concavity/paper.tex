@@ -13,10 +13,10 @@
 \DeclareMathOperator{\var}{Var}
 \title[Log-concavity of $q$-Catalan coefficients]{The coefficients of the $q$-Catalan numbers are log-concave away from the ends}
 \author{nogueira6767}
-\date{Draft, December 26, 2026. Not checked by a human expert.}
+\date{Draft, December 31, 2026. Checked in Lean. Not checked by a human expert.}
 \begin{document}
 \begin{abstract}
-Let $C_n(q)=\frac{1}{[n+1]}\qb{2n}{n}$ be MacMahon's $q$-Catalan number, a polynomial of degree $N=n(n-1)$ with coefficients $a_0,\dots,a_N$. We prove that $a_k^2\ge a_{k-1}a_{k+1}$ for all $n\ge21$ and $72\le k\le N-72$, and that this fails at $k=71$ for every $n\ge72$. This settles a conjecture of Chen, Wang and Wang from 2008, with best cut-off $71$ in place of the suggested $75$. The proof is a saddle-point argument with explicit constants for $n\ge2000$, where two inequalities are verified with interval arithmetic, and an exact computation for $n\le2000$.
+Let $C_n(q)=\frac{1}{[n+1]}\qb{2n}{n}$ be MacMahon's $q$-Catalan number, a polynomial of degree $N=n(n-1)$ with coefficients $a_0,\dots,a_N$. We prove that $a_k^2\ge a_{k-1}a_{k+1}$ for all $n\ge21$ and $72\le k\le N-72$, and that this fails at $k=71$ for every $n\ge72$. This settles a conjecture of Chen, Wang and Wang from 2008, with best cut-off $71$ in place of the suggested $75$. The proof is a saddle-point argument with explicit constants for $n\ge2000$, where two inequalities are verified with interval arithmetic, and an exact computation for $n\le2000$. The theorem is also proved in full in the proof assistant Lean 4, by a variant of the same argument.
 \end{abstract}
 \maketitle
 
@@ -57,7 +57,7 @@ For $n\ge16$, $a_1\le a_2\le\dots\le a_{N/2}\ge\dots\ge a_{N-1}$.
 Phan's proof \cite{Phan} is also a saddle-point argument, for the differences $a_k-a_{k-1}$. Qin \cite{Qin} used such estimates for a related family of polynomials, and our Lemma \ref{far} uses the same device as Lemma 3.3 there.
 
 \medskip
-\noindent\textbf{How this paper was made.} The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert has reviewed them. Section \ref{checks} says what was checked and how.
+\noindent\textbf{How this paper was made.} The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert has reviewed them. Theorem \ref{main} is proved in full in Lean, by the variant described in Section \ref{lean}. Section \ref{checks} says what was checked and how.
 
 \section{The coefficients near the ends}
 Let $r(k)$ be the number of partitions of $k$ into parts of size at least $2$, so that $\sum r(k)q^k=\prod_{j\ge2}(1-q^j)^{-1}$.
@@ -211,12 +211,24 @@ For the corollary, $r(k)\le r(k+1)$ for $k\ge1$ (add $1$ to the largest part), s
 For $n\le2000$ all coefficients were computed exactly from $C_{n+1}=C_n\,(1+q^{n+1})(1-q^{2n+1})/(1-q^{n+2})$. For each $21\le n\le2000$ log-concavity holds for $72\le k\le N/2$, and for each $16\le n\le2000$ the coefficients do not decrease for $1\le k\le N/2$.
 \end{proof}
 
+\section{The proof in Lean}\label{lean}
+Theorem \ref{main} is proved in full in the proof assistant Lean 4, with strict inequality in part (i). The proof uses the library Mathlib and only the three standard axioms of Lean. The files are in the folder \texttt{lean} next to this paper, and the final statement is \texttt{QCat.qCatalan\_main}. There $C_n(q)$ is the power series $C$ with integer coefficients that satisfies $C\prod_{j=2}^n(1-q^j)=\prod_{j=2}^n(1-q^{n+j})$.
+
+The Lean proof is a variant of the proof above, chosen so that a computer can check it more easily. It does not check Sections \ref{A} and \ref{B} word for word. It differs as follows.
+\begin{itemize}
+\item \textbf{Where the cases split.} Exact arithmetic inside Lean covers $72\le k\le N/2$ for $21\le n\le500$, and $72\le k\le2647$ for every $n\ge501$. For the second part, $C_n(q)$ is computed modulo $q^{2649}$, one $n$ after another, until $n=2649$. After that these coefficients do not depend on $n$. The integral is needed only for $n\ge501$ and $2648\le k\le N/2$.
+\item \textbf{Near $\theta=0$.} With $s$ as in Section \ref{red}, let $X$ be half the variance of the position. The Lean proof writes $\varphi(\theta)e^{-ik\theta}=\exp(-X\theta^2+iY\theta^3+\delta)$ with $Y$ real and $|\delta|\le\Delta\theta^4$, and compares $I_k$ with Gaussian moments. The bounds for $X$, $Y$ and $\Delta$ are explicit. For large $u=ns$ they come from the series $\log(1-z)=-\sum z^l/l$, and for small $u$ from Euler's product for the sine.
+\item \textbf{Three ranges.} They are $u\ge5$ with $s\le\frac1{40}$; $u\ge3.5$ with $s\le\frac1{100}$; and $u\le3.5$. Every numerical inequality is one between rational numbers, so no interval arithmetic is needed.
+\item \textbf{Far from $\theta=0$.} For $u\ge3.5$ the bound is the term $l=1$ of the series for $Q$ in Section \ref{A}. For $u\le3.5$ it is a form of Lemma \ref{far}. In place of the probabilities $P(T=r)$ it uses only that the largest of $2n+1$ terms is at least their average.
+\item \textbf{Positive coefficients.} Lemma \ref{key} uses $a_{k\pm1}\ge0$. This is known, but the Lean proof derives what it needs. If $a_k$ were the first number $\le0$ after a positive one, the inequalities $2p_j>p_{j-1}+p_{j+1}$ would make all later numbers up to the middle negative and falling. That contradicts the same inequality at $j=N/2$, where the two neighbours are equal.
+\end{itemize}
+
 \section{What was checked, and how}\label{checks}
 \begin{itemize}
 \item \textbf{Interval arithmetic.} The bounds in Sections \ref{A} and \ref{B} were computed with two separately written programs, both using the ball arithmetic of the Arb library through \texttt{python-flint}. The first program, as originally written, checked the constant $\alpha$ only for $t\ge t_1$ at $n=2000$, which is not enough for larger $n$. This was found on review and corrected.
 \item \textbf{Exact computation.} The program for $n\le2000$ uses integer arithmetic (GMP), with floating point only to skip cases that are clear by a safe margin. A second program that shares no code with it agrees for $n\le400$.
-\item \textbf{Lean.} The proof assistant Lean 4 checked three pieces: part (ii) of Theorem \ref{main} for every $n\ge72$; the inequality in part (i) for $21\le n\le26$ and $72\le k\le N/2$; and the last step in the proof of Lemma \ref{key}, from $2p_k>p_{k-1}+p_{k+1}$ to $a_k^2>a_{k-1}a_{k+1}$. \emph{The analytic part of the proof, for $n\ge2000$, and the computation for $27\le n\le2000$ are not checked in Lean.}
-\item \textbf{Review.} A further Claude agent, which had not seen the proof before, tried to break the final version and found no gap.
+\item \textbf{Lean.} Lean checked all of Theorem \ref{main}, by the variant in Section \ref{lean}. It did not check Corollary \ref{uni}, or the constants and tables of Sections \ref{A} and \ref{B}. The theorem does not depend on them, because the Lean proof does not use them.
+\item \textbf{Review.} A further Claude agent, which had not seen the proof before, tried to break the proof in Sections 2 to 6 and found no gap. Section \ref{lean} was added later.
 \item \textbf{Earlier work.} We searched arXiv, GitHub and the web on December 26, 2026, and found no earlier proof of Conjecture 4.2. Some databases could not be searched, so an earlier proof may exist.
 \end{itemize}
 
