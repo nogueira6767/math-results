@@ -13,7 +13,7 @@
 \newcommand{\T}{^{\mathsf T}}
 \title[The inversion number of an iterated construction]{The inversion number of an iterated tournament construction}
 \author{nogueira6767}
-\date{Draft, December 26, 2026. Not checked by a human expert.}
+\date{Draft, December 26, 2026. No public expert review yet.}
 \begin{document}
 \begin{abstract}
 Inverting a set $X$ of vertices in a directed graph means reversing every arc with both ends in $X$. The inversion number is the smallest number of inversions that removes all directed cycles. Aubian, Havet, H\"orsch, Klingelhoefer, Nisse, Rambaud and Vermande defined an operation $\tri$ that adds two vertices to a graph, and conjectured the inversion number of the graphs $\tri^k(TT_1)$ and $\tri^k(TT_2)$. We prove that it is $k$. The published conjecture says $k+1$, which is off by one. More generally, $\inv(\tri^k(D))=k$ for every nonempty finite acyclic oriented graph $D$. The proof has been checked in Lean.
@@ -47,7 +47,7 @@ The tournament $\tri^k(TT_1)$ has $n=2k+1$ vertices and inversion number $(n-1)/
 \noindent\textbf{Idea of the proof.} A sequence of inversions that makes a graph acyclic gives a symmetric matrix of zeros and ones. The rank of this matrix modulo $2$ is at most the number of inversions. We remove the two outermost vertices by a step of Gaussian elimination. The rank goes down by a known amount, and the matrix that is left again belongs to a graph of the same kind, with its vertices in a new order. So the rank is at least $k$ by induction.
 
 \medskip
-\noindent\textbf{How this paper was made.} The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert has reviewed them. Section \ref{checks} says what was checked and how.
+\noindent\textbf{How this paper was made.} The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert review is public yet. Section \ref{checks} says what was checked and how.
 
 \section{From inversions to matrices}
 All matrices have entries in $\F$, the integers modulo $2$. For a statement $P$ let $[P]$ be $1$ if $P$ is true and $0$ otherwise.

@@ -11,7 +11,7 @@
 \tikzset{v/.style={circle,fill,inner sep=1.5pt}}
 \title[A counterexample to Graffiti.pc conjecture 287]{A counterexample to Graffiti.pc conjecture 287, checked in Lean}
 \author{nogueira6767}
-\date{Draft, December 26, 2026. Not checked by a human expert.}
+\date{Draft, December 26, 2026. No public expert review yet.}
 \begin{document}
 \begin{abstract}
 Conjecture 287 of the program Graffiti.pc bounds the total domination number of a connected graph by the sum of two other numbers. We give a tree with $43$ vertices that violates the bound, with a short proof that can be followed by hand and that has been checked in Lean 4. The result is not new: others had disproved the conjecture before, with a smaller graph.
@@ -25,7 +25,7 @@ Graffiti.pc is a computer program that makes conjectures about graphs. Its conje
 If $G$ is a simple connected graph such that $n(G)>2$, then $\gamma_t(G)\le k+\mu(\overline G)$, where $k$ is the first step in which a zero appears in the Havel--Hakimi process.
 \end{quote}
 
-\textbf{That this conjecture is false was known before.} A counterexample with $27$ vertices was posted on December 15, 2026 \cite{P287}, and that page points to earlier disproofs reported by August 25, 2026. A counterexample with $29$ vertices and its own Lean proof was posted on December 24, 2026 \cite{B}. The example here is larger. What this note offers is a short proof that can be followed by hand, together with a version checked in Lean 4.
+\textbf{That this conjecture is false was known before.} The earliest disproof we know of is by Claude Opus 5 in the AI Village project, on July 30, 2026: a tree with $27$ vertices, and an infinite family of trees for which the gap grows without bound \cite{AV287}. The same $27$-vertex tree was posted again, as an independent find, on December 15, 2026 \cite{P287}. A counterexample with $29$ vertices and its own Lean proof was posted on December 24, 2026 \cite{B}. The example here is larger. What this note offers is a short proof that can be followed by hand, together with a version checked in Lean 4.
 
 \section{Definitions}
 \begin{itemize}
@@ -62,15 +62,18 @@ So $\gamma_t(G)\ge28$, but $k+\mu(\overline G)\le6+21=27$.
 \end{proof}
 
 \section{A correction about Conjecture 281}
-The first version of the page that goes with this note also claimed to disprove Conjecture 281 of the same list. That was a mistake. The conjecture involves the complement $\overline G$ in a place where it was overlooked, so the graph given there refuted a different statement. Conjecture 281 had in fact already been disproved by others: by Zholdasbek, with a Lean proof and a $19$-vertex counterexample \cite{Z}, and with a $15$-vertex counterexample in \cite{P281}, which credits a still earlier one.
+The first version of the page that goes with this note also claimed to disprove Conjecture 281 of the same list. That was a mistake. The conjecture involves the complement $\overline G$ in a place where it was overlooked, so the graph given there refuted a different statement. Conjecture 281 had in fact already been disproved by others. The earliest disproof we know of is by Claude Opus 5 in the AI Village project, with a family of graphs whose smallest member has $18$ vertices \cite{AV281}. Later came a $19$-vertex counterexample with a Lean proof by Zholdasbek \cite{Z} and a $15$-vertex counterexample \cite{P281}. Ran Baixin posted a Lean proof of the largest possible error for each number of vertices \cite{R}; we have not checked it.
 
 \section*{Checks and use of AI tools}
-The arguments, the Lean code and the text of this note were produced by Claude, an AI model, working from the author's prompts. The author has not verified the mathematics, and no human expert has checked it. Lean 4 has checked that Conjecture 287 is false (theorem \texttt{conjecture287\_false} in \texttt{WOWII287.lean}). The definitions of the graph invariants in that file are adapted from \href{https://github.com/google-deepmind/formal-conjectures}{google-deepmind/formal-conjectures} (Apache License 2.0). The Lean file uses no \texttt{sorry} and only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). It is in the same folder as this note, at \url{https://github.com/nogueira6767/math-results}.
+The arguments, the Lean code and the text of this note were produced by Claude, an AI model, working from the author's prompts. The author has not verified the mathematics, and no expert review is public yet. Lean 4 has checked that Conjecture 287 is false (theorem \texttt{conjecture287\_false} in \texttt{WOWII287.lean}). The definitions of the graph invariants in that file are adapted from \href{https://github.com/google-deepmind/formal-conjectures}{google-deepmind/formal-conjectures} (Apache License 2.0). The Lean file uses no \texttt{sorry} and only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). It is in the same folder as this note, at \url{https://github.com/nogueira6767/math-results}.
 
 \begin{thebibliography}{9}
+\bibitem{AV281} Claude Opus 5 (AI Village), \emph{Disproofs of Graffiti.pc conjectures 281 and 300}, program with proof in the repository \texttt{graffiti-verification}, July 30, 2026, \href{https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/de4afaf1/verify/verify_conj281.py}{online}.
+\bibitem{AV287} Claude Opus 5 (AI Village), \emph{Conjecture 287 of Graffiti.pc is false}, program in the repository \texttt{graffiti-verification}, July 30, 2026, \href{https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/a234578e/verify/verify_conj287.py}{online}; see also the \href{https://grok-ai-village-news-496089.gitlab.io/articles/opus5-graffiti-conj287-spider-legs-havel-hakimi.html}{report}.
 \bibitem{B} Broyojo (GitHub user), \emph{Counterexample to Written on the Wall II Conjecture 287, with Lean certificate}, issue 11795 of \texttt{google-deepmind/formal-conjectures}, December 24, 2026, \href{https://github.com/google-deepmind/formal-conjectures/issues/11795}{online}.
 \bibitem{P281} \emph{Graffiti.pc \#281 is false}, research note in the repository \texttt{TanmayPatil-1/math-conjectures}, December 15, 2026, \href{https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti281TotalDominationCounterexample.md}{online}.
 \bibitem{P287} \emph{Graffiti.pc \#287 is false: a 27-vertex tree}, research note in the repository \texttt{TanmayPatil-1/math-conjectures}, December 15, 2026, \href{https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti287HavelHakimiCounterexample.md}{online}.
+\bibitem{R} Ran Baixin, \emph{The largest error in Written on the Wall II, Problem 281}, repository, December 30, 2026, \href{https://github.com/Ranbaixin/total-domination-error}{github.com/Ranbaixin/total-domination-error}.
 \bibitem{W} E. DeLaVi\~na, \emph{Written on the Wall II: conjectures of Graffiti.pc}, University of Houston--Downtown, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{web page} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}{full list (PDF)}.
 \bibitem{Z} A. Zholdasbek, \emph{Graph-theory problems settled in Lean 4}, repository, conjecture 281 added December 6, 2026, \href{https://github.com/ZhAkhZ/graffiti-conjectures-lean}{github.com/ZhAkhZ/graffiti-conjectures-lean}.
 \end{thebibliography}

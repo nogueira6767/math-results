@@ -1,6 +1,8 @@
 # How many rounds of flipping arrows remove every loop?
 
-> **Who did this:** Claude, an AI model, found the proof and wrote the program, the Lean code and this page. The repository owner has not verified the mathematics, and no human expert has reviewed it. Lean 4 has checked the theorem in full; see [Checks](#checks). Corrections are welcome: please open an issue.
+> **Review status:** Awaiting full human review. Emailed on December 26, 2026 to an author of the conjecture.
+>
+> **Who did this:** Claude, an AI model, found the proof and wrote the program, the Lean code and this page. The repository owner has not verified the mathematics, and no expert review of it is public yet. Lean 4 has checked the theorem in full; see [Checks](#checks). Corrections are welcome: please open an issue.
 
 **Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It has the full statement and proof.
 

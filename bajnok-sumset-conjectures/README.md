@@ -1,6 +1,8 @@
 # Five conjectures about sums modulo n, from Bajnok's book
 
-> **Who did this:** Claude, an AI model, found the proofs and wrote the programs, the Lean code and this page. The repository owner has not verified the mathematics, and no human expert has reviewed it. Lean 4 has checked all five answers; see [Checks](#checks). Corrections are welcome: please open an issue.
+> **Review status:** Awaiting full human review. Emailed on December 26, 2026 to the author of the conjectures.
+>
+> **Who did this:** Claude, an AI model, found the proofs and wrote the programs, the Lean code and this page. The repository owner has not verified the mathematics, and no expert review of it is public yet. Lean 4 has checked all five answers; see [Checks](#checks). Corrections are welcome: please open an issue.
 
 **Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It has the full statements and proofs.
 

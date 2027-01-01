@@ -11,7 +11,7 @@
 \newcommand{\floor}[1]{\lfloor #1\rfloor}
 \title[Five conjectures on sumsets]{Five conjectures from Bajnok's book on additive combinatorics}
 \author{nogueira6767}
-\date{Draft, December 26, 2026. Not checked by a human expert.}
+\date{Draft, December 26, 2026. No public expert review yet.}
 \begin{document}
 \begin{abstract}
 We settle five conjectures about sums in the cyclic group $\Z_n$ from B.~Bajnok's book \emph{Additive Combinatorics: A Menu of Research Problems}. Three are true. The main one gives the largest size of a set in $\Z_n$ in which no $h$ elements, repetitions allowed, add up to $0$. The other two are false. For one of these, due to Matzke, we also find the correct formula. All proofs use only Kneser's theorem and results from the book, and the proof assistant Lean has checked that three of the conjectures are true and two are false, and the correct formula.
@@ -67,7 +67,7 @@ Only the third line differs from Matzke's formula, which has $(s\sigma+1)d$ ther
 has $8$ elements, while $u(22,4,2)=9$.
 
 \subsection*{How this paper was made}
-The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert has reviewed them. Section \ref{checks} says what was checked and how.
+The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert review is public yet. Section \ref{checks} says what was checked and how.
 
 \section{Tools}
 The \emph{stabilizer} of a set $X$ in a finite abelian group is the subgroup of all $g$ with $g+X=X$. The set is \emph{aperiodic} if its stabilizer is $\lbrace0\rbrace$, and \emph{$H$-periodic} if it is a union of cosets of the subgroup $H$.

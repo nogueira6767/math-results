@@ -1,6 +1,8 @@
 # Two questions about which elements commute in a semigroup
 
-> **Who did this:** Claude, an AI model, found the proofs and wrote the programs, the Lean code and this page. The repository owner has not verified the mathematics, and no human expert has reviewed it. Lean 4 has checked both theorems in full; see [Checks](#checks). Corrections are welcome: please open an issue.
+> **Review status:** No human review yet.
+>
+> **Who did this:** Claude, an AI model, found the proofs and wrote the programs, the Lean code and this page. The repository owner has not verified the mathematics, and no expert review of it is public yet. Lean 4 has checked both theorems in full; see [Checks](#checks). Corrections are welcome: please open an issue.
 
 **Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It has the full statements and proofs.
 

@@ -8,7 +8,7 @@
 \renewcommand{\L}{\Lambda}
 \title[Contraction-stable spectral sequences and toral rank]{The toral rank conjecture for nilpotent Lie algebras of small dimension or with center of small codimension}
 \author{nogueira6767}
-\date{Draft, December 23, 2026; explanations added December 26, 2026. Not yet checked by a human expert.}
+\date{Draft, December 23, 2026; explanations added December 26, 2026. No public expert review yet.}
 \begin{document}
 \begin{abstract}
 Let $L$ be a finite-dimensional nilpotent Lie algebra over a field of characteristic $0$, with center $Z$. The toral rank conjecture predicts $\dim H^*(L)\ge 2^{\dim Z}$. We prove this when $\dim L/Z\le 10$ and when $\dim L\le 18$, which extends work of Cairns and Jessup. For nilpotency class at most three these cases are already covered by a recent preprint of Peng and Wu, so the contribution here is in class four and higher. The proof is computer assisted. Contraction by central elements acts on the Hochschild--Serre spectral sequence of $Z\subset L$, and this forces a normalized matching inequality on the ranks of its differentials. Together with standard facts this gives a family of linear programs, whose lower bounds we certify in exact arithmetic. We also show that $\dim H^*(L)\ge c_m 2^{\dim Z}$, where $c_m>0$ depends only on $m=\dim L/Z$.
@@ -181,7 +181,7 @@ Choose ideals $Z=I_0\subset I_1\subset\dots\subset I_m=L$ of $L$ with $\dim I_{j
 \end{proof}
 
 \section*{Computations and use of AI tools}
-The arguments, the code and the text of this note were produced by Claude (Anthropic), working from the author's prompts. The author has not verified the mathematics, and no human expert has checked it. The certificates and programs are in the same folder as this note, at \url{https://github.com/nogueira6767/math-results}. That folder also has Lean proofs of some lemmas for graded Lie algebras. They are not used here, and Theorem \ref{main} has not been checked in Lean. The linear programs were implemented twice, the second time from the mathematical statement alone, and both versions certify every case. The inequalities (C1)--(C4) were also tested against the actual spectral sequences of more than a thousand explicit nilpotent Lie algebras.
+The arguments, the code and the text of this note were produced by Claude (Anthropic), working from the author's prompts. The author has not verified the mathematics, and no expert review is public yet. The certificates and programs are in the same folder as this note, at \url{https://github.com/nogueira6767/math-results}. That folder also has Lean proofs of some lemmas for graded Lie algebras. They are not used here, and Theorem \ref{main} has not been checked in Lean. The linear programs were implemented twice, the second time from the mathematical statement alone, and both versions certify every case. The inequalities (C1)--(C4) were also tested against the actual spectral sequences of more than a thousand explicit nilpotent Lie algebras.
 
 \begin{thebibliography}{9}
 \bibitem{ACC} G. Ames, L. Cagliero, M. Cruz, \emph{Some remarks on graded nilpotent Lie algebras and the Toral Rank Conjecture}, J. Algebra Appl. 14 (2015), no.~2, 1550024, \href{https://doi.org/10.1142/S0219498815500243}{doi:10.1142/S0219498815500243}, \href{https://arxiv.org/abs/1208.6588}{arXiv:1208.6588}.

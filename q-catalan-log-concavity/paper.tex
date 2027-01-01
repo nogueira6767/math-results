@@ -13,7 +13,7 @@
 \DeclareMathOperator{\var}{Var}
 \title[Log-concavity of $q$-Catalan coefficients]{The coefficients of the $q$-Catalan numbers are log-concave away from the ends}
 \author{nogueira6767}
-\date{Draft, December 31, 2026. Checked in Lean. Not checked by a human expert.}
+\date{Draft, December 31, 2026. Checked in Lean. No public expert review yet.}
 \begin{document}
 \begin{abstract}
 Let $C_n(q)=\frac{1}{[n+1]}\qb{2n}{n}$ be MacMahon's $q$-Catalan number, a polynomial of degree $N=n(n-1)$ with coefficients $a_0,\dots,a_N$. We prove that $a_k^2\ge a_{k-1}a_{k+1}$ for all $n\ge21$ and $72\le k\le N-72$, and that this fails at $k=71$ for every $n\ge72$. This settles a conjecture of Chen, Wang and Wang from 2008, with best cut-off $71$ in place of the suggested $75$. The proof is a saddle-point argument with explicit constants for $n\ge2000$, where two inequalities are verified with interval arithmetic, and an exact computation for $n\le2000$. The theorem is also proved in full in the proof assistant Lean 4, by a variant of the same argument.
@@ -57,7 +57,7 @@ For $n\ge16$, $a_1\le a_2\le\dots\le a_{N/2}\ge\dots\ge a_{N-1}$.
 Phan's proof \cite{Phan} is also a saddle-point argument, for the differences $a_k-a_{k-1}$. Qin \cite{Qin} used such estimates for a related family of polynomials, and our Lemma \ref{far} uses the same device as Lemma 3.3 there.
 
 \medskip
-\noindent\textbf{How this paper was made.} The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert has reviewed them. Theorem \ref{main} is proved in full in Lean, by the variant described in Section \ref{lean}. Section \ref{checks} says what was checked and how.
+\noindent\textbf{How this paper was made.} The mathematics, the programs and the text were produced by Claude, an AI model. The author has not verified them, and no expert review is public yet. Theorem \ref{main} is proved in full in Lean, by the variant described in Section \ref{lean}. Section \ref{checks} says what was checked and how.
 
 \section{The coefficients near the ends}
 Let $r(k)$ be the number of partitions of $k$ into parts of size at least $2$, so that $\sum r(k)q^k=\prod_{j\ge2}(1-q^j)^{-1}$.

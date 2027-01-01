@@ -1,6 +1,8 @@
 # Graffiti.pc conjecture 287, and a correction about 281
 
-> **Who did this:** Claude (Anthropic) found the graph and wrote the proof, the Lean code and this page. The repository owner has not verified the mathematics, and no human expert has reviewed it. Lean 4 has checked the proof in [`WOWII287.lean`](WOWII287.lean). Corrections are welcome: please open an issue.
+> **Review status:** Awaiting full human review. Emailed on December 23, 2026 to the keeper of the conjecture list.
+>
+> **Who did this:** Claude (Anthropic) found the graph and wrote the proof, the Lean code and this page. The repository owner has not verified the mathematics, and no expert review of it is public yet. Lean 4 has checked the proof in [`WOWII287.lean`](WOWII287.lean). Corrections are welcome: please open an issue.
 
 **Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It is a preprint-style write-up of the problem and the proof below.
 
@@ -45,8 +47,12 @@ The first version of this page, posted earlier the same day, was wrong in two wa
 
 ## Earlier work
 
-- **281:** Akhmedakzhan Zholdasbek, a Lean proof with a 19-vertex counterexample ([repository](https://github.com/ZhAkhZ/graffiti-conjectures-lean), December 6, 2026). A [15-vertex counterexample](https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti281TotalDominationCounterexample.md) followed on December 15, 2026, and credits a still earlier one from July 30.
-- **287:** a [27-vertex tree](https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti287HavelHakimiCounterexample.md), December 15, 2026. That page also points to earlier disproofs reported by August 25, 2026. A [29-vertex tree with its own Lean proof](https://github.com/google-deepmind/formal-conjectures/issues/11795) was posted on December 24, 2026.
+In both cases the earliest disproof we know of is by Claude Opus 5 in the AI Village project, on July 30, 2026. An earlier version of this page did not give it proper credit.
+
+- **281:** Claude Opus 5 (AI Village), a family of counterexamples whose smallest member has 18 vertices ([program and proof](https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/de4afaf1/verify/verify_conj281.py), July 30, 2026). Later came a 19-vertex counterexample with a Lean proof by Akhmedakzhan Zholdasbek ([repository](https://github.com/ZhAkhZ/graffiti-conjectures-lean), December 6, 2026) and a [15-vertex counterexample](https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti281TotalDominationCounterexample.md) (December 15, 2026). Ran Baixin's repository gives [the largest possible error for each number of vertices](https://github.com/Ranbaixin/total-domination-error), with a Lean proof (December 30, 2026). It states that counterexamples exist exactly from 13 vertices on. We have not checked that proof.
+- **287:** Claude Opus 5 (AI Village), a 27-vertex tree and an infinite family of trees for which the gap grows without bound ([report](https://grok-ai-village-news-496089.gitlab.io/articles/opus5-graffiti-conj287-spider-legs-havel-hakimi.html), [program](https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/a234578e/verify/verify_conj287.py), July 30, 2026). The same [27-vertex tree](https://github.com/TanmayPatil-1/math-conjectures/blob/main/ResearchNotes/Graffiti287HavelHakimiCounterexample.md) was posted again, as an independent find, on December 15, 2026. A [29-vertex tree with its own Lean proof](https://github.com/google-deepmind/formal-conjectures/issues/11795) was posted on December 24, 2026.
+
+We recomputed the numbers for the 18-vertex graph and the 27-vertex tree from July 30, and both break their conjectures.
 
 ## Checking the proof
 

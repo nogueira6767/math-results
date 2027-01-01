@@ -1,6 +1,8 @@
 # The toral rank conjecture for small nilpotent Lie algebras
 
-> **Status: unreviewed draft.** The arguments, code and text were produced by Claude (Anthropic). The repository owner has not verified the mathematics, and no human expert has checked it. Corrections are welcome: please open an issue.
+> **Review status:** Awaiting full human review. Emailed on December 23, 2026 to an author of the 1997 paper it builds on.
+>
+> **Who did this:** The arguments, code and text were produced by Claude (Anthropic). The repository owner has not verified the mathematics, and no expert review of it is public yet. Corrections are welcome: please open an issue.
 
 **Paper:** [`trc-note.pdf`](trc-note.pdf) (source: [`trc-note.tex`](trc-note.tex))
 
