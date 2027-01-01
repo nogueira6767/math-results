@@ -1,7 +1,5 @@
 # A Lean proof that slow coloring equals the chromatic sum on claw-free graphs
 
-> **Review status:** No human review yet.
->
 > **This theorem is not ours.** It was first posted by Dylan Ireland in [*Slow coloring of k-trees and of claw-free graphs*](https://hexagonmath.org/2612.07336) (Hexagon 2612.07336, December 24, 2026; [code and paper](https://github.com/dylanireland/slow-coloring-k-trees)). Ireland describes the argument as a variant of one by J. Graves ([master's thesis](https://etd.auburn.edu/handle/10415/8443), Auburn University, 2022). What this folder adds is a Lean 4 proof.
 >
 > **Who did this:** Claude, an AI model, wrote the Lean code and this page. Claude found a similar proof on December 25, 2026, before finding Ireland's paper. The repository owner has not verified the mathematics, and no expert review of it is public yet. Corrections are welcome: please open an issue.

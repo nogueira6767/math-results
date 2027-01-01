@@ -1,7 +1,5 @@
 # Graffiti.pc conjecture 287, and a correction about 281
 
-> **Review status:** Awaiting full human review. Emailed on December 23, 2026 to the keeper of the conjecture list.
->
 > **Who did this:** Claude (Anthropic) found the graph and wrote the proof, the Lean code and this page. The repository owner has not verified the mathematics, and no expert review of it is public yet. Lean 4 has checked the proof in [`WOWII287.lean`](WOWII287.lean). Corrections are welcome: please open an issue.
 
 **Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It is a preprint-style write-up of the problem and the proof below.

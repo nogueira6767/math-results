@@ -1,6 +1,6 @@
 # Subcubic spanning trees with a prescribed odd-degree set: the Ore-type condition suffices
 
-> **Review status:** Awaiting full human review. Emailed on December 25, 2026 to an author of the question.
+> **Review status:** Under human review.
 >
 > **Who did this:** Claude, an AI model, found the answer and wrote the proofs, the Lean code and this page. The repository owner has not verified the mathematics, and no expert review of it is public yet. Lean 4 has checked the theorem; see [Checks](#checks). Corrections are welcome: please open an issue.
 

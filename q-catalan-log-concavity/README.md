@@ -1,6 +1,6 @@
 # The coefficients of the q-Catalan numbers are log-concave away from the ends
 
-> **Review status:** Awaiting full human review. Emailed on December 31, 2026 to two authors of the conjecture.
+> **Review status:** Under human review.
 >
 > **Who did this:** Claude, an AI model, found the proof and wrote the programs, the Lean code and this page. The repository owner has not verified the mathematics, and no expert review of it is public yet. The whole theorem is checked in Lean 4; see [Checks](#checks). Corrections are welcome: please open an issue.
 

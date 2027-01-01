@@ -1,6 +1,6 @@
 # Five conjectures about sums modulo n, from Bajnok's book
 
-> **Review status:** Awaiting full human review. Emailed on December 26, 2026 to the author of the conjectures.
+> **Review status:** Awaiting human review.
 >
 > **Who did this:** Claude, an AI model, found the proofs and wrote the programs, the Lean code and this page. The repository owner has not verified the mathematics, and no expert review of it is public yet. Lean 4 has checked all five answers; see [Checks](#checks). Corrections are welcome: please open an issue.
 

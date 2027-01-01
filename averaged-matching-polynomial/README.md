@@ -1,7 +1,5 @@
 # Two questions on averaged matching polynomials
 
-> **Review status:** Awaiting full human review. Emailed on December 23, 2026 to the author of the questions.
->
 > **Who did this:** Claude (Anthropic) found the answers and wrote the proofs, the Lean code, the checks and this page. The repository owner has not verified the mathematics, and no expert review of it is public yet. Lean 4 has checked the answers to both questions; see [Checks](#checks). Corrections are welcome: please open an issue.
 
 **Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex)). It is a preprint-style write-up of the problem and the proof below.
